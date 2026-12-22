@@ -1,0 +1,5 @@
+{"_header": {"source": "authored example (schema record; no real data yet)", "date": "2026-11-14", "method": "hand-written", "notes": "2-3 example records only"},
+ "data": [
+  {"dex": 133, "level": [{"lv": 1, "move": "quick-attack"}, {"lv": 9, "move": "thunder-wave"}], "tm": ["hyper-beam"]},
+  {"dex": 4, "level": [{"lv": 1, "move": "quick-attack"}], "tm": []}
+ ]}

@@ -1,0 +1,11 @@
+{
+  "name": "conquest-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "In-browser data pack builder for the unofficial Pokemon Conquest fan port. Reads a player-supplied ROM; contains no game data.",
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "build": "node build.mjs"
+  }
+}

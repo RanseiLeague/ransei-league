@@ -1,0 +1,64 @@
+{
+ "format": "conquest-map-structure-chunks",
+ "version": 1,
+ "note": "Design choice, not ROM. Chunk rectangles (cell coordinates of the original arena) the user approved in labs/mapbuilder/structure_chunks.html. status: good | change | no | proposed. intent = what the user likes about the arena. mask = optional rows of 1/0 for non-rectangular chunks.",
+ "exported": "2026-12-06",
+ "arenas": {
+  "38_00": { "size": "11x11", "family": "38", "intent": "block fort", "chunks": [
+    { "x": 2, "y": 5, "w": 4, "h": 5, "mask": ["0110", "1111", "1111", "1111", "0110"], "label": "Block Structure", "status": "good" },
+    { "x": 2, "y": 1, "w": 7, "h": 1, "label": "Slide", "status": "good" } ] },
+  "38_01": { "size": "10x10", "family": "38", "intent": "block fort and blue wide bridge", "chunks": [
+    { "x": 1, "y": 4, "w": 3, "h": 2, "label": "Blue Bridge", "status": "good" },
+    { "x": 6, "y": 4, "w": 2, "h": 2, "label": "Small Block Fort", "status": "good" } ] },
+  "38_02": { "size": "9x9", "family": "38", "intent": "red balance beam", "chunks": [
+    { "x": 4, "y": 2, "w": 1, "h": 5, "label": "Balance Beam", "status": "good" } ] },
+  "33_00": { "size": "11x11", "family": "33", "intent": "pools of water, lava, poison", "chunks": [
+    { "x": 2, "y": 3, "w": 2, "h": 3, "label": "Lava Pool", "status": "good" },
+    { "x": 5, "y": 3, "w": 3, "h": 3, "label": "Poison Pool", "status": "good" },
+    { "x": 5, "y": 7, "w": 3, "h": 2, "label": "Lava Pool", "status": "good" } ] },
+  "33_01": { "size": "10x10", "family": "33", "intent": "pools of water, lava, poison", "chunks": [
+    { "x": 4, "y": 3, "w": 4, "h": 5, "mask": ["0001", "0011", "0011", "0011", "1111"], "label": "Poison Pool", "status": "good" },
+    { "x": 1, "y": 7, "w": 2, "h": 2, "mask": ["11", "01"], "label": "Lava Pool", "status": "good" } ] },
+  "33_02": { "size": "9x9", "family": "33", "intent": "pools of water, lava, poison", "chunks": [
+    { "x": 2, "y": 2, "w": 1, "h": 3, "label": "Water Pool", "status": "good" },
+    { "x": 4, "y": 2, "w": 1, "h": 3, "label": "Lava Pool", "status": "good" },
+    { "x": 6, "y": 2, "w": 1, "h": 3, "label": "Water Pool", "status": "good" } ] },
+  "35_00": { "size": "11x11", "family": "35", "intent": "the plant fields in the corner", "chunks": [
+    { "x": 8, "y": 2, "w": 2, "h": 5, "label": "Rice Field", "status": "good" },
+    { "x": 6, "y": 8, "w": 4, "h": 2, "label": "Rice Field", "status": "good" },
+    { "x": 2, "y": 8, "w": 3, "h": 2, "label": "Rice Field", "status": "good" },
+    { "x": 1, "y": 1, "w": 4, "h": 4, "label": "Plant Field", "status": "good" } ] },
+  "35_02": { "size": "9x9", "family": "35", "intent": "building", "chunks": [
+    { "x": 3, "y": 3, "w": 2, "h": 3, "label": "House", "status": "good" } ] },
+  "00_00": { "size": "9x9", "family": "35", "intent": "rice fields 4x3 and 4x2", "chunks": [
+    { "x": 5, "y": 0, "w": 4, "h": 2, "label": "Rice Field", "status": "good" },
+    { "x": 5, "y": 3, "w": 4, "h": 3, "label": "Rice Field", "status": "good" } ] },
+  "32_00": { "size": "11x11", "family": "32", "intent": "waterfalls, rivers and ponds up and downstream (might need breaking up)", "chunks": [
+    { "x": 5, "y": 1, "w": 4, "h": 3, "mask": ["1111", "1111", "0011"], "label": "Waterfall", "status": "good" } ] },
+  "32_01": { "size": "10x10", "family": "32", "intent": "waterfall and bridges across water", "chunks": [
+    { "x": 1, "y": 3, "w": 3, "h": 2, "label": "Waterfall", "status": "good" } ] },
+  "32_02": { "size": "9x9", "family": "32", "intent": "waterfall and bridges across water", "chunks": [
+    { "x": 2, "y": 1, "w": 3, "h": 5, "mask": ["100", "110", "110", "111", "011"], "label": "Waterfalls", "status": "good" } ] },
+  "34_00": { "size": "11x11", "family": "34", "intent": "crystal walls and formations (make crystal tiles feel special)", "chunks": [
+    { "x": 3, "y": 3, "w": 5, "h": 5, "mask": ["00100", "01110", "11111", "01110", "00100"], "label": "Crystal Middle", "status": "good" } ] },
+  "34_01": { "size": "10x10", "family": "34", "intent": "crystal walls and formations", "chunks": [
+    { "x": 3, "y": 3, "w": 4, "h": 4, "label": "Crystal Plateu", "status": "good" } ] },
+  "34_02": { "size": "9x9", "family": "34", "intent": "crystal walls and formations", "chunks": [
+    { "x": 2, "y": 2, "w": 5, "h": 5, "mask": ["01110", "11011", "10001", "11011", "01110"], "label": "Crystal Chasm", "status": "good" } ] },
+  "08_00": { "size": "14x14", "family": "gym-desert", "intent": "building + lift", "note": "make sure you get the lift gimmicks for this to work", "chunks": [
+    { "x": 5, "y": 5, "w": 4, "h": 4, "label": "Tall Building with Lift", "status": "good" } ] },
+  "13_00": { "size": "16x16", "family": "gym-dark", "intent": "house structures", "chunks": [
+    { "x": 3, "y": 0, "w": 3, "h": 2, "label": "Building", "status": "good" },
+    { "x": 12, "y": 4, "w": 4, "h": 3, "mask": ["0111", "1111", "1111"], "label": "Building", "status": "good" },
+    { "x": 0, "y": 6, "w": 2, "h": 3, "label": "Building", "status": "good" },
+    { "x": 8, "y": 8, "w": 3, "h": 3, "mask": ["110", "111", "111"], "label": "Building", "status": "good" },
+    { "x": 12, "y": 12, "w": 2, "h": 3, "label": "Building", "status": "good" },
+    { "x": 9, "y": 0, "w": 2, "h": 3, "label": "Building", "status": "good" },
+    { "x": 4, "y": 13, "w": 2, "h": 2, "label": "Building", "status": "good" } ] },
+  "14_00": { "size": "16x16", "family": "gym-dark", "intent": "the walls that border the hallways", "chunks": [
+    { "x": 4, "y": 11, "w": 8, "h": 1, "label": "Wall", "status": "good" },
+    { "x": 4, "y": 4, "w": 8, "h": 1, "label": "Wall", "status": "good" } ] },
+  "15_00": { "size": "16x12", "family": "gym-dark", "intent": "the walls that border the arena (not the roulette area)", "chunks": [
+    { "x": 5, "y": 0, "w": 10, "h": 1, "label": "Wall", "status": "good" } ] }
+ }
+}

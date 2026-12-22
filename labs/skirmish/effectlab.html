@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect Lab</title>
+<style>
+  html,body{margin:0;height:100%;background:#14161b;color:#e6e8ee;font:12px/1.35 system-ui,sans-serif}
+  #wrap{display:grid;grid-template-columns:260px 1fr;height:100%}
+  #side{border-right:1px solid #3a4160;display:flex;flex-direction:column;min-height:0}
+  #side .top{padding:6px;display:flex;flex-direction:column;gap:4px}
+  #list{overflow:auto;flex:1}
+  #list div{padding:2px 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #list div:hover{background:#262d44}#list div.sel{background:#3a4a8a}
+  #list small{color:#8c93a6}
+  #main{overflow:auto;padding:8px;min-width:0}
+  select,input,button{font:inherit;color:#fff;background:#262a35;border:1px solid #3a3f4d;border-radius:5px;padding:2px 6px}
+  button{cursor:pointer}button:hover{background:#34405f}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0}
+  .views{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+  .views>div{position:relative;line-height:0}
+  canvas{background:#0d0f14;border:1px solid #3a4160;image-rendering:pixelated}
+  .ov{position:absolute;left:0;top:0;pointer-events:none;border:0;background:none}
+  .cap{line-height:1.3;color:#9097a6;font-size:11px;margin-bottom:2px}
+  table{border-collapse:collapse;font:11px ui-monospace,monospace}td,th{border:1px solid #2c3350;padding:1px 5px;text-align:right}th{background:#1c2030;position:sticky;top:0}
+  #tbl{max-height:300px;overflow:auto;margin-top:6px}
+  .dim{color:#9097a6}
+  label{display:flex;gap:4px;align-items:center}
+</style></head><body>
+<div id="wrap"><div id="side"><div class="top"><b>Effect Lab</b>
+  <select id="kind"><option value="move">Moves (Waza.dat keys)</option><option value="coverage">Coverage audit (all real moves)</option><option value="gimmick">Stage gimmicks (w18_b / w18_c)</option><option value="raw">Raw effect.bin ids 0..208</option></select>
+  <input id="q" placeholder="search name / id / key"><select id="covf" style="display:none"><option value="all">all classes</option><option value="nothing">nothing (no real effect)</option><option value="partial">partial</option><option value="inert">has an inert timer slot</option><option value="full">full</option></select><div id="covsum" class="dim"></div></div><div id="list"></div></div>
+<div id="main"><div id="err" style="color:#f88"></div><div id="info" class="dim"></div>
+<div class="row"><button id="prev">&#9664; -1</button><button id="play">&#9654; Play</button><button id="next">+1 &#9654;</button><button id="restart">&#9198; Restart</button>
+  <label>speed <select id="speed"><option value="0.125">1/8</option><option value="0.25">1/4</option><option value="0.5" selected>1/2</option><option value="1">1x</option></select></label>
+  <label><input type="checkbox" id="loop" checked>loop</label>
+  <label title="Original order: stage 1 key1, stage 2 key2, stage 3 key3+key4; each stage waits until the previous effect has no live particles"><input type="checkbox" id="serial" checked>ROM order (key1 &rarr; key2 &rarr; key3+4, each waits for the last)</label>
+  <span id="fc"></span><input type="range" id="scrub" min="0" max="100" value="0" style="width:200px"></div>
+<div class="row" id="orbit"><b>Orbit</b> <label>yaw <input type="range" id="yaw" min="0" max="360" step="0.5" value="22.5" style="width:220px"> <span id="yawv">22.5</span></label>
+  <label>pitch <input type="range" id="pitch" min="15" max="80" value="45" style="width:90px"></label>
+  <button data-snap="0">ROM view 0</button><button data-snap="1">1</button><button data-snap="2">2</button><button data-snap="3">3</button>
+  <label>attacker faces <select id="dir"><option value="0">N (-z)</option><option value="1" selected>E (+x)</option><option value="2">S (+z)</option><option value="3">W (-x)</option></select></label>
+  <label title="spawn style 8 uses its own rect table instead of the default one"><input type="checkbox" id="s8">style 8 table</label>
+  <button id="spin">Auto-orbit while playing</button> <span class="dim" id="oinfo"></span></div>
+<div class="row dim">overlays:
+  <label><input type="checkbox" id="o-cells" checked>cell boxes</label><label><input type="checkbox" id="o-nums" checked>part numbers</label>
+  <label><input type="checkbox" id="o-anchor" checked>anchor</label><label><input type="checkbox" id="o-grid">atlas 8px tile grid</label>
+  <label><input type="checkbox" id="o-legacy">atlas: legacy 256-wide (old bug)</label>
+  <label>view <select id="view"><option value="both" selected>ours (3D) + raw DS px</option><option value="3d">ours (3D)</option><option value="raw">raw cell data (DS px, nearest)</option></select></label>
+  <label>raw zoom <select id="rz"><option>2</option><option selected>3</option><option>4</option></select></label></div>
+<div class="views"><div id="v3"><div class="cap">OURS: Particles (three.js sprites, the battle's code path)</div><div style="position:relative;line-height:0"><canvas id="c3" width="560" height="420"></canvas><canvas id="o3" class="ov" width="560" height="420"></canvas></div></div>
+  <div id="vr"><div class="cap">RAW: every particle's atlas rect drawn 1:1 on a 256x192 DS screen, no filtering, no UV maths</div><canvas id="cr"></canvas></div>
+  <div id="va"><div class="cap" id="acap">ATLAS: current frame's rects highlighted</div><canvas id="ca"></canvas></div></div>
+<div id="tbl"></div></div></div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module" src="effectlab.js"></script></body></html>

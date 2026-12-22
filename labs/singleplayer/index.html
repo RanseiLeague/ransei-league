@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="../shared/debuglog.js"></script><script src="../shared/errorbox.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script type="module" src="../shared/fitscale.js"></script>
+<title>Ransei League</title><meta name="application-name" content="Ransei League"><meta name="apple-mobile-web-app-title" content="Ransei League"><meta property="og:title" content="Ransei League">
+<style>
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:#101a3a;color:#fff;overflow:auto;font:13px/1.4 system-ui,sans-serif}
+  /* ROM background (uiart bg_usual_lo), tiled and pixelated */
+  body{background:#2a3c78 url(../../_out/viewer/uiart/bg_usual_lo.png) 0 0/512px auto;image-rendering:pixelated}
+  /* world backdrop layer (backdrops.js): a ROM event backdrop, whole-number scale, behind #app */
+  #bg{position:fixed;inset:0;z-index:0;background:center/auto no-repeat;image-rendering:pixelated;pointer-events:none}
+  #app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box}
+  /* DS window: blue frame palette of the Tip (labs/skirmish/tip.js PANELS.blue) */
+  .win{background:#1c2c66;border:3px solid #e8eef8;outline:3px solid #4a6ab8;border-radius:6px;padding:10px 12px;box-shadow:0 4px 14px #0008}
+  .win.cream{background:#f4ecd0;border-color:#6a5a3a;outline-color:#c9b27a;color:#2a2010}
+  .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+  .card{width:236px;box-sizing:border-box;max-width:100%;cursor:default;display:flex;flex-direction:column;align-items:center;gap:5px}
+  /* RULE: only clickable things react to the mouse. Cards that pick something carry data-ds-click; every other card / row is static (.ds-static). */
+  .card[data-ds-click]{cursor:pointer;transition:transform .08s}
+  .card[data-ds-click]:focus-visible{transform:translateY(-3px);outline-color:#ffd24a}@media (hover:hover) and (pointer:fine){.card[data-ds-click]:hover{transform:translateY(-3px);outline-color:#ffd24a}}
+  .ds-static{cursor:default}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;width:100%}.statgrid>.line{justify-content:flex-start}/* TILE GRID RULE: cards are sized by cardWidthFor(3) (3 across); the Team grid may hold 3 columns from 1200 px wide, 2 below (1024x600 keeps the old 940 cap) */.armygrid{max-width:min(1500px,100%)}@media (max-width:1199px){.armygrid{max-width:min(940px,96vw)}}
+  .line{display:flex;align-items:center;gap:6px;min-height:20px;flex-wrap:wrap;justify-content:center;max-width:100%;min-width:0}
+  .card>*,.optbody,.optbody>*{min-width:0;max-width:100%;box-sizing:border-box}.optbody{width:100%}
+  .pick{opacity:.65}.pick.cur{opacity:1;background:#2a3c78;border-color:#ffd24a}.pick .ck{font-size:16px;width:18px;text-align:center}.pick.cur .ck{color:#7fe08f}
+  .dstext{overflow-wrap:anywhere}
+  .grid{display:grid;grid-template-columns:auto auto;gap:1px 14px;justify-content:center}
+  .grid>span:nth-child(odd){opacity:.75}
+  canvas.t{image-rendering:pixelated;display:block}
+  /* MB5: invisible hit area of at least --hit (44 screen px in layout px, 0px with a mouse; labs/shared/fitscale.js) around DS buttons, chips and info marks; the art is untouched */
+  .dsbtn,.dsHero,.chip,i.info,.node{position:relative}
+  .dsbtn::after,.dsHero::after,.chip::after,i.info::after,.node::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:var(--hit,0px);min-height:var(--hit,0px);transform:translate(-50%,-50%)}
+  /* MB3: taps never double-tap-zoom, no grey tap flash, no long-press image menu / selection on the drawn (canvas) text and art */
+  html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  i.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e8eef8;color:#1c2c66;cursor:help;border:1px solid #4a6ab8}
+  button,input,select,textarea{font:inherit;color:#fff;background:#10204e;border:2px solid #4a6ab8;border-radius:4px;padding:4px 8px}
+  button{cursor:pointer;max-width:100%;box-sizing:border-box}@media (hover:hover) and (pointer:fine){button:hover{border-color:#ffd24a}}button{touch-action:manipulation}
+  button.go{background:#e8eef8;color:#1c2c66;font-weight:700;padding:6px 18px}
+  .note{position:fixed;z-index:70;pointer-events:none;max-width:280px}
+  .err{color:#ffb0a0;text-align:center}
+  textarea{width:100%;box-sizing:border-box;font:11px monospace;min-height:70px}
+  .hdr{width:min(900px,96vw);box-sizing:border-box}.sp{flex:1}
+  .overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:60}
+  /* a panel taller than the window (Settings > Display / Controls at 1280x720) scrolls inside the overlay instead of being cut off at both ends: margin:auto centres it when it fits and keeps the top reachable when it does not */
+  /* Settings: anchored to the TOP so the tab buttons never move when the tab changes (the panel used to be centred and jumped with each tab's height); the panel scrolls inside the window, tab bar sticky at its top, Close sticky at its bottom */
+  .overlay.anchor-top{align-items:flex-start;overflow:hidden;padding-top:max(10px,env(safe-area-inset-top))}.overlay.anchor-top>.win{margin:0 auto;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:hidden;box-sizing:border-box}
+  /* QA F7: the window is title / tab bar / scroll area / Close footer. Only .setbody scrolls (reset on a tab switch); the tab bar and Close are fixed, so Close never covers a row and the tabs never move */
+  .overlay.anchor-top .setroot{flex:1 1 auto;min-height:0;max-width:100%}.overlay.anchor-top .setroot>.tabbar{flex:none}.overlay.anchor-top .setbody>*{flex:none}/* rows keep their own height: .line has min-height:20px, so as a shrinkable flex item it collapsed to 20px in a scrolling .setbody and the Advanced fold button drew over the next row */.overlay.anchor-top .setbody{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4a6ab8 #10204e;box-sizing:border-box}
+  .overlay.anchor-top .setwrap{flex:1 1 auto;min-height:0;max-width:100%;width:100%;align-items:stretch;box-sizing:border-box}   /* a wrapper around the panel (map / world / mapui add Abandon run + Debug note below it) must shrink too, else it keeps its content height and .win clips the lower rows */
+  .overlay.anchor-top>.win>:last-child{flex:none;align-self:center}
+  .overlay.anchor-top .setwrap>:not(.setroot){flex:none;align-self:center}
+  .stickybar{position:sticky;bottom:0;z-index:5;justify-content:center;box-shadow:0 0 0 8px #1c2c66cc}   /* flow.js actionBar: Fight / Back, Skip stay reachable on a tall screen (QA F4 / F5) */
+  html.ui-mobile .overlay.anchor-top .line{gap:14px;row-gap:12px}
+  /* MOBILE PROFILE (labs/shared/uiprofile.js): neighbouring buttons at least 8 screen px apart (audit: 1-5 px), larger info marks, taller list rows; layout px, the phone scale is about 0.65-0.8; desktop never matches html.ui-mobile */
+  html.ui-mobile .menubar,html.ui-mobile .menu,html.ui-mobile .strip{gap:14px}html.ui-mobile .shrow{gap:20px}html.ui-mobile .line{column-gap:14px}   /* horizontal only: vertical gaps would push the starter / wild cards off the 600 px phone layout */
+  html.ui-mobile .am .back{min-width:var(--hit,44px);min-height:var(--hit,44px)}   /* the area map's world-map icon button: 44 SCREEN px (was 44 layout px = 29 on a phone) */
+  html.ui-mobile i.info{width:24px;height:24px}html.ui-mobile .ln{padding:9px 0;min-height:var(--hit,48px)}html.ui-mobile button.mrow.pick{height:var(--hit,48px)}   /* pickers (forget / learn a move, lessons): rows at least 48 screen px; those screens scroll */html.ui-mobile .mtab .mrow:not(.mhead){height:max(var(--rh),var(--hit,48px))}   /* every move row is a whole-row tap target (its Tip) of at least 48 screen px; cards grow taller and the page scrolls (touch) */
+  .overlay{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4a6ab8 #10204e}.overlay>.win{margin:auto;max-width:100%;flex:none}
+  .strip{gap:4px;flex-wrap:wrap;justify-content:center}.chip{min-width:26px;text-align:center;padding:3px 4px;border:2px solid #4a6ab8;border-radius:4px;opacity:.6}
+  .chip.done{background:#4a6ab8;opacity:1}.chip.cur{border-color:#ffd24a;opacity:1;background:#2a3c78}
+  .nodes{min-width:300px}.node{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:4px;margin-top:3px;border:2px solid transparent}
+  .node.done{opacity:.5}.node.cur{border-color:#ffd24a;background:#2a3c78}.glyph{width:22px;height:22px;border-radius:50%;background:#e8eef8;display:flex;align-items:center;justify-content:center}
+  .nodeinfo{min-width:300px;max-width:420px;display:flex;flex-direction:column;gap:6px}
+  .list{width:min(430px,92vw);max-height:60vh;max-height:60dvh;overflow:auto}.ln{display:flex;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #4a6ab8}.top{align-items:flex-start}.qty{min-width:26px;padding:0 6px}.qn{min-width:22px;text-align:center}
+  .list.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-content:start}.list.cols2>:not(.ln){grid-column:1/-1}
+  .line.fit{flex:1 1 0;flex-wrap:nowrap;justify-content:flex-start;min-width:0;overflow:visible}.shrow{flex-wrap:nowrap;min-height:0}.shrow>.dsbtn{flex:none}
+  button:disabled{opacity:.4;cursor:default}.dsbtn:disabled{opacity:.75}
+  .optbody{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.scene{display:flex;gap:14px;align-items:center;width:min(760px,92vw);box-sizing:border-box}
+  img.ev{width:128px;height:128px;image-rendering:pixelated;background:#2a3c78;border-radius:4px}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+  .dbg label{display:flex;gap:6px;align-items:center;margin:3px 0}
+  .dbg input[type=number]{width:70px}
+  .splash{width:max-content;max-width:96vw;display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 4px;filter:drop-shadow(0 4px 0 #000a);animation:splashIn .7s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes splashIn{from{opacity:0;transform:translateY(-24px) scale(.96)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.splash{animation:none}}
+  .menu{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+  .dsbtn:focus-visible{outline:none}
+</style><link rel="stylesheet" href="mapui.css">
+<!-- bare `three` for the Dex move animation (labs/dex/moveanim.js, loaded in this page); same pin as dex/skirmish pages. make_site.py swaps the CDN for the vendored copy. sp_lint checks every bare import reachable from main.js is mapped here. -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body><div id="bg"></div><div id="app"><div class="win" id="boot">Loading...</div></div>
+<script type="module" src="main.js"></script></body></html>

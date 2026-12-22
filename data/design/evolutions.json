@@ -1,0 +1,7 @@
+{"_header": {"source": "authored example (schema record; no real data yet)", "date": "2026-11-14", "method": "hand-written", "notes": "2-3 example records only"},
+ "data": [
+  {"from": 4, "to": 5, "kind": "level", "level": 16},
+  {"from": 133, "to": 196, "kind": "happiness", "group": "eevee-psy-dark", "chance": 0.5},
+  {"from": 133, "to": 197, "kind": "happiness", "group": "eevee-psy-dark", "chance": 0.5},
+  {"from": 75, "to": 76, "kind": "cable"}
+ ]}

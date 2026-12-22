@@ -1,0 +1,201 @@
+{
+ "_header": {
+  "source": "authoring script (authored tables + the built _out/design/moves.json)",
+  "date": "2026-11-23",
+  "method": "warlord per type and coverage types are DESIGN CHOICES (not ROM); only ids committed (leader signature moves were removed 2026-12-21)",
+  "notes": "The species pool is derived from the species types at run time (core: leader type, coverage_types, include, exclude). Leader units get their moves from the species own Gen V learnset like every other enemy."
+ },
+ "rules": {
+  "version": 1,
+  "core_share": 0.6,
+  "champion": {
+   "warlord": 6,
+   "mixed": true
+  },
+  "leaders": [
+   {
+    "type": "Normal",
+    "warlord": 45,
+    "coverage_types": [
+     "Fighting",
+     "Water",
+     "Ground"
+    ]
+   },
+   {
+    "type": "Fire",
+    "warlord": 53,
+    "coverage_types": [
+     "Ground",
+     "Rock",
+     "Dragon",
+     "Fighting"
+    ]
+   },
+   {
+    "type": "Water",
+    "warlord": 13,
+    "coverage_types": [
+     "Ground",
+     "Ice",
+     "Dragon",
+     "Psychic"
+    ],
+    "power": 0.9,
+    "core_share": 0.8
+   },
+   {
+    "type": "Electric",
+    "warlord": 15,
+    "coverage_types": [
+     "Water",
+     "Ice",
+     "Flying",
+     "Steel"
+    ],
+    "power": 0.85,
+    "core_share": 0.8
+   },
+   {
+    "type": "Grass",
+    "warlord": 17,
+    "coverage_types": [
+     "Poison",
+     "Ground",
+     "Rock",
+     "Dragon"
+    ]
+   },
+   {
+    "type": "Ice",
+    "warlord": 19,
+    "coverage_types": [
+     "Water",
+     "Ground",
+     "Flying",
+     "Dragon"
+    ],
+    "power": 0.72,
+    "core_share": 1.0
+   },
+   {
+    "type": "Fighting",
+    "warlord": 21,
+    "coverage_types": [
+     "Dark",
+     "Rock",
+     "Ground",
+     "Ghost"
+    ]
+   },
+   {
+    "type": "Poison",
+    "warlord": 23,
+    "coverage_types": [
+     "Dark",
+     "Flying",
+     "Bug",
+     "Ghost"
+    ]
+   },
+   {
+    "type": "Ground",
+    "warlord": 25,
+    "coverage_types": [
+     "Fire",
+     "Flying",
+     "Rock",
+     "Dragon"
+    ],
+    "power": 0.98,
+    "core_share": 0.8
+   },
+   {
+    "type": "Flying",
+    "warlord": 27,
+    "coverage_types": [
+     "Steel",
+     "Dragon",
+     "Ground",
+     "Fighting"
+    ],
+    "power": 0.9,
+    "core_share": 0.8
+   },
+   {
+    "type": "Psychic",
+    "warlord": 57,
+    "coverage_types": [
+     "Fighting",
+     "Steel",
+     "Ice",
+     "Flying"
+    ],
+    "power": 0.9,
+    "core_share": 0.8
+   },
+   {
+    "type": "Bug",
+    "warlord": 31,
+    "coverage_types": [
+     "Rock",
+     "Steel",
+     "Water",
+     "Fighting"
+    ]
+   },
+   {
+    "type": "Rock",
+    "warlord": 33,
+    "coverage_types": [
+     "Fire",
+     "Flying",
+     "Ice",
+     "Dragon"
+    ]
+   },
+   {
+    "type": "Ghost",
+    "warlord": 35,
+    "coverage_types": [
+     "Fighting",
+     "Psychic",
+     "Poison",
+     "Fire"
+    ]
+   },
+   {
+    "type": "Dragon",
+    "warlord": 67,
+    "coverage_types": [
+     "Steel",
+     "Fire",
+     "Fighting",
+     "Water"
+    ],
+    "power": 0.75,
+    "core_share": 1.0
+   },
+   {
+    "type": "Dark",
+    "warlord": 37,
+    "coverage_types": [
+     "Flying",
+     "Psychic",
+     "Fire",
+     "Poison"
+    ]
+   },
+   {
+    "type": "Steel",
+    "warlord": 39,
+    "coverage_types": [
+     "Water",
+     "Flying",
+     "Psychic",
+     "Ground"
+    ]
+   }
+  ]
+ }
+}

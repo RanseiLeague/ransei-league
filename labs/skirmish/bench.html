@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Benchmark</title>
+<style>
+  :root { --bg:#0e1015; --fg:#d9dde8; --dim:#8a91a3; --line:#2b303d; --acc:#ffb347; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:18px; margin:0 0 4px; } .dim { color:var(--dim); }
+  fieldset { border:1px solid var(--line); border-radius:6px; margin:10px 0; padding:8px 12px; display:inline-block; vertical-align:top; }
+  label { margin-right:10px; white-space:nowrap; } button { font:inherit; color:var(--fg); background:#1b1f2a; border:1px solid var(--line); border-radius:5px; padding:5px 12px; cursor:pointer; }
+  button.primary { background:var(--acc); color:#1a1306; border-color:var(--acc); font-weight:600; } button:disabled { opacity:.4; }
+  table { border-collapse:collapse; margin-top:10px; font-variant-numeric:tabular-nums; } th, td { border:1px solid var(--line); padding:3px 8px; text-align:right; } th { color:var(--dim); font-weight:600; } td:first-child, th:first-child { text-align:left; }
+  #stage { width:640px; height:360px; overflow:hidden; border:1px solid var(--line); margin-top:10px; position:relative; }
+  #stage iframe { position:absolute; left:0; top:0; border:0; transform-origin:0 0; }
+  textarea { width:100%; height:120px; background:#0a0c10; color:var(--fg); border:1px solid var(--line); font:11px ui-monospace,monospace; }
+</style>
+</head>
+<body>
+<h1>Battle Benchmark</h1>
+<div class="dim">Loads the Skirmish battle page in a frame of a fixed size, starts a heavy battle (largest map, 6 v 6, particle effects, cell layers, weather fields) and records frames for each setting below.
+Results and how to read them. Console: <code>await __bench({sizes:[[1280,720]], dprs:[1], tiers:['high','low'], seconds:6})</code>.</div>
+<div>
+  <fieldset><legend>Window sizes</legend><label><input type="checkbox" name="size" value="1280x720" checked> 1280x720</label><label><input type="checkbox" name="size" value="1920x1080"> 1920x1080</label><label><input type="checkbox" name="size" value="2560x1440"> 2560x1440</label></fieldset>
+  <fieldset><legend>Pixel ratio (emulated)</legend><label><input type="checkbox" name="dpr" value="1" checked> 1</label><label><input type="checkbox" name="dpr" value="1.5"> 1.5</label><label><input type="checkbox" name="dpr" value="2"> 2</label><label><input type="checkbox" name="dpr" value="3"> 3</label><label><input type="checkbox" name="dpr" value="device"> device (<span id="dev"></span>)</label></fieldset>
+  <fieldset><legend>Quality</legend><label><input type="checkbox" name="tier" value="high" checked> High</label><label><input type="checkbox" name="tier" value="medium" checked> Medium</label><label><input type="checkbox" name="tier" value="low" checked> Low</label></fieldset>
+  <fieldset><legend>Seconds per run</legend><input id="secs" type="number" min="2" max="60" value="6" style="width:50px"></fieldset>
+</div>
+<div><button class="primary" id="run">Run benchmark</button> <button id="copy" disabled>Copy JSON</button> <span id="msg" class="dim"></span></div>
+<div id="stage"></div>
+<div id="out"></div>
+<textarea id="json" readonly placeholder="JSON result appears here"></textarea>
+<script type="module" src="bench.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+{
+ "format": "conquest-map-structure-rules",
+ "version": 1,
+ "note": "Design choice, not ROM. Per chunk label (data/design/map_structure_chunks.json) the themes that may carry it, where it sits, how the ground around it is built, board size, count and rate; set in labs/mapbuilder/structure_rules.html. ring: flat | ramp | source. ringLevels = how many height levels the ground around it may differ. off = chunk ids (arena#index) the user does not want used. ringLevels / ring set 2026-12-06 from the measured ring of each kind's donor arena (widest height spread of its one-cell source ring, rounded up): flat when the spread is <= 1 level, ramp otherwise; the user adjusts.",
+ "exported": "2026-12-06",
+ "labels": {
+  "Balance Beam": {
+   "themes": [
+    "32",
+    "35",
+    "38",
+    "gym-chrysalia"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 2,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "38_02#0"
+   ],
+   "touched": true
+  },
+  "Block Structure": {
+   "themes": [
+    "38",
+    "gym-chrysalia",
+    "gym-city"
+   ],
+   "where": "any",
+   "ring": "flat",
+   "ringLevels": 1,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "38_00#0"
+   ],
+   "touched": true
+  },
+  "Blue Bridge": {
+   "themes": [
+    "32",
+    "38",
+    "gym-chrysalia"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 2,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "38_01#0"
+   ],
+   "touched": true
+  },
+  "Building": {
+   "themes": [
+    "34",
+    "35",
+    "36",
+    "gym-chrysalia",
+    "gym-city",
+    "gym-dark",
+    "gym-electric",
+    "gym-grass-traps"
+   ],
+   "where": "any",
+   "ring": "flat",
+   "ringLevels": 0,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "13_00#0",
+    "13_00#1",
+    "13_00#2",
+    "13_00#3",
+    "13_00#4",
+    "13_00#5",
+    "13_00#6"
+   ],
+   "touched": true
+  },
+  "Crystal Chasm": {
+   "themes": [
+    "34",
+    "gym-chrysalia",
+    "gym-dark"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 10,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "34_02#0"
+   ],
+   "touched": true
+  },
+  "Crystal Middle": {
+   "themes": [
+    "34",
+    "gym-chrysalia",
+    "gym-dark"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 4,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "34_00#0"
+   ],
+   "touched": true
+  },
+  "Crystal Plateu": {
+   "themes": [
+    "34",
+    "gym-chrysalia",
+    "gym-dark"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 4,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "34_01#0"
+   ],
+   "touched": true
+  },
+  "House": {
+   "themes": [
+    "32",
+    "35",
+    "38"
+   ],
+   "where": "any",
+   "ring": "flat",
+   "ringLevels": 1,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "35_02#0"
+   ],
+   "touched": true
+  },
+  "Lava Pool": {
+   "themes": [
+    "33",
+    "34",
+    "gym-city",
+    "gym-dark",
+    "gym-dojo",
+    "gym-volcano"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 2,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "33_00#0",
+    "33_00#2",
+    "33_01#1",
+    "33_02#1"
+   ],
+   "touched": true
+  },
+  "Plant Field": {
+   "themes": [
+    "35",
+    "38",
+    "gym-chrysalia",
+    "gym-grass-traps"
+   ],
+   "where": "any",
+   "ring": "flat",
+   "ringLevels": 1,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "35_00#3"
+   ],
+   "touched": true
+  },
+  "Poison Pool": {
+   "themes": [
+    "33",
+    "34",
+    "36",
+    "gym-chrysalia",
+    "gym-city",
+    "gym-dark",
+    "gym-dojo"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 6,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "33_00#1",
+    "33_01#0"
+   ],
+   "touched": true
+  },
+  "Rice Field": {
+   "themes": [
+    "32",
+    "35",
+    "36",
+    "38",
+    "gym-chrysalia"
+   ],
+   "where": "any",
+   "ring": "flat",
+   "ringLevels": 1,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "35_00#0",
+    "35_00#1",
+    "35_00#2",
+    "00_00#0",
+    "00_00#1"
+   ],
+   "touched": true
+  },
+  "Slide": {
+   "themes": [
+    "35",
+    "38",
+    "gym-chrysalia",
+    "gym-city",
+    "gym-dojo",
+    "gym-grass-traps"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 4,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "38_00#1"
+   ],
+   "touched": true
+  },
+  "Small Block Fort": {
+   "themes": [
+    "32",
+    "35",
+    "36",
+    "38",
+    "gym-chrysalia",
+    "gym-city",
+    "gym-dojo"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 4,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "38_01#1"
+   ],
+   "touched": true
+  },
+  "Tall Building with Lift": {
+   "themes": [
+    "gym-chrysalia",
+    "gym-city",
+    "gym-desert"
+   ],
+   "where": "centre",
+   "ring": "flat",
+   "ringLevels": 0,
+   "minBoard": 13,
+   "max": 1,
+   "rate": "normal",
+   "note": "Needs the lift gimmick objects of 08_00 placed with it (the building is not usable without them). Source sits in the centre of a 14x14 arena.",
+   "off": [],
+   "chunks": [
+    "08_00#0"
+   ],
+   "touched": true
+  },
+  "Wall": {
+   "themes": [
+    "gym-city",
+    "gym-dark",
+    "gym-dojo",
+    "gym-electric"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 8,
+   "minBoard": 13,
+   "max": 1,
+   "rate": "normal",
+   "note": "Long thin wall (8-10 cells) that borders a hallway (14_00) or the arena rim (15_00); keep a walkable lane beside it. Placement 'anywhere' kept: 14_00 walls are inside the board, 15_00 touches the rim.",
+   "off": [],
+   "chunks": [
+    "14_00#0",
+    "14_00#1",
+    "15_00#0"
+   ],
+   "touched": true
+  },
+  "Water Pool": {
+   "themes": [
+    "33",
+    "37",
+    "gym-chrysalia",
+    "gym-volcano"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 2,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "33_02#0",
+    "33_02#2"
+   ],
+   "touched": true
+  },
+  "Waterfall": {
+   "themes": [
+    "32",
+    "35",
+    "38",
+    "gym-chrysalia"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 20,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "32_00#0",
+    "32_01#0"
+   ],
+   "touched": true
+  },
+  "Waterfalls": {
+   "themes": [
+    "32",
+    "35",
+    "38",
+    "gym-chrysalia"
+   ],
+   "where": "any",
+   "ring": "ramp",
+   "ringLevels": 16,
+   "minBoard": 11,
+   "max": 1,
+   "rate": "normal",
+   "note": "",
+   "off": [],
+   "chunks": [
+    "32_02#0"
+   ],
+   "touched": true
+  }
+ }
+}

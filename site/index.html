@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Ransei League"><meta property="og:image" content="social-card-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="social-card-1200x630.png">
+<script>
+  // Plain http on a real host: go to https (GitHub Pages serves both). Never on localhost / loopback / file:, so no loops.
+  if (location.protocol === 'http:' && !/^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|.*\.localhost)$/.test(location.hostname) && !/^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)) location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+</script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ransei League</title><meta name="application-name" content="Ransei League"><meta name="apple-mobile-web-app-title" content="Ransei League">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js"></script>
+</head><body><main><div class="mobline">Beta: desktop Chrome or Edge is the best-tested setup. Phones work in landscape (tested on iPhone in Chrome); the first build takes a few minutes and needs free storage.</div>
+<div class="win">
+  <h1>Ransei League</h1>
+  <p>An unofficial fan-made tactics game. Not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or Koei Tecmo. You need your own legal copy of the original game; no game files are provided.</p>
+  <p class="dim">Work in progress &middot; testers wanted</p>
+  <p>A browser tactics game in the style of a Nintendo DS strategy game, with a new single-player roguelite mode: build a squad, climb the map through trainers, wild Pokémon, shops and rests, beat eight Gym leaders, then face the Elite Four and the Champion.</p>
+  <div class="row"><a class="btn" href="start.html">Set up and play</a><span class="dim">You need your own ROM (see below)</span></div>
+</div>
+
+<div class="win">
+  <h2>No game files here</h2>
+  <p>This site contains <b>only original code</b>. It contains no ROM, no graphics, no text, no models, no music and no data taken from the game, and it never will. Everything you see in the game is generated <b>inside your own browser</b> from a ROM file that <b>you</b> provide.</p>
+  <ul>
+    <li><b>Browser:</b> a current Chrome or Edge on a desktop is the tested setup. Firefox is not supported yet; phones: see the beta note at the top.</li>
+    <li><b>Bring your own ROM:</b> Pokémon Conquest, USA / Australia release, <b>Rev 1</b> (game code <code>VPYT</code>), dumped from a cartridge you own. This site does not tell you where to get one.</li>
+    <li><b>Your ROM never leaves your device.</b> It is read by a script on the page and never uploaded. The page does not process your ROM on any server. Nothing from it leaves your browser. The site has no tracking and no cookies; the only data it can send is an optional anonymous run report, off unless you choose Yes (see Privacy below).</li>
+    <li>The data built from your ROM is kept in <b>your browser's storage</b> only, and you can delete it any time from the setup page.</li>
+  </ul>
+</div>
+
+<div class="win">
+  <h2>Status of this test build</h2>
+  <ul>
+    <li><b>What you can do:</b> build the game data from your own ROM in your browser, then start the single-player run mode (the levels rules) from the setup page.</li>
+    <li><b>Early test build:</b> this is an unofficial work in progress. Expect bugs, missing polish and changes between versions.</li>
+    <li><b>Rebuild after updates:</b> when a new version changes how the data is built, you need to run the build from your ROM again; it takes a short while.</li>
+    <li><b>Privacy:</b> the ROM and everything built from it stay in your browser. Nothing from them is uploaded.</li>
+  </ul>
+</div>
+
+<nav class="win navrow" aria-label="About this project"><a href="#about">How it works</a> &middot; <a href="#legal">Legal and privacy</a> &middot; <a href="#ai-use">AI use disclosure</a> &middot; <a href="#licenses">Licenses</a></nav>
+
+<div class="win" id="about">
+  <h2>How it works</h2>
+  <p>The page contains only the new code. When you give it your own ROM file, a builder script on the page reads the ROM and generates the game data inside your browser; the game then runs from that local data. Nothing from the ROM is uploaded and the site stores none of it. If the ROM is missing or a different release, the setup page tells you.</p>
+  <p class="dim">Version: see the build stamp in the footer.</p>
+</div>
+
+<div class="win cream" id="legal">
+  <h2>Legal and privacy</h2>
+  <p>This is an unofficial, non-commercial fan project. It is <b>not affiliated with, endorsed by or sponsored by</b> Nintendo, Game Freak, Creatures, TECMO KOEI (Koei Tecmo), The Pokémon Company or any related company. Pokémon, Pokémon Conquest and all related names, characters and trademarks belong to their respective owners.</p>
+  <p>No ROM, no ROM-derived asset and no copyrighted game data is distributed or hosted here. You must own a legal copy of the game and supply your own ROM dump. It is processed locally on your device. Do not send ROM files, extracted game assets or save data to anyone through this project.</p>
+  <p><b>Privacy.</b> The ROM and everything built from it stay on your device. The site stores in your browser: the built game data (browser file storage and IndexedDB), saved runs, settings and the legal checkbox (localStorage), and a service worker with its cache for loading. "Delete my local data" in the footer removes all of it from this browser. Your ROM, your built game data and your saves are never sent anywhere. The site has no advertising, no third-party analytics and no tracking, and sets no cookies. It does have one optional feature, <b>anonymous run reports, which are OFF unless you choose Yes</b> (the first-launch question preselects No; you can change it any time in Settings). If you turn it on, the game sends one small report when a run ends, and one more at your next visit if you left a run unfinished. A report holds only numbers and fixed words: the site version, the difficulty, the rules mode, how the run ended, how many warriors you had, and for each battle its kind and number, win or loss, turns, army size, your units' levels and their type numbers, and the moves your units used: each move as a number only, with how many times it was used, how many of those uses hit and the total damage it did in that battle. At the end of the run it also lists the move numbers each of your units knows. It holds no names of Pokémon, moves, items or warriors (a move is only a number), no text you typed, no save, no seed, no device details and no ID that belongs to you. Settings has a "View what will be sent" window that shows the exact report. The reports go to this site's own server and are stored by the project without your IP address; the host still sees ordinary web-server request data, such as an IP address, in its own logs (this project has not checked how long the host keeps those logs). Reports are kept while they are useful for balancing the game, and are archived or deleted when storage fills up; there is no fixed retention date. Because reports are anonymous, nobody can find which ones are yours, so they cannot be deleted one person at a time: to stop them, choose Off. "Delete my local data" removes your choice and any unsent report from this browser, but it cannot delete reports that were already sent.</p>
+  <p class="dim">A project policy statement, not legal advice.</p>
+</div>
+
+<div class="win" id="ai-use">
+  <h2>AI use disclosure</h2>
+  <p><b>No AI-generated art or sound.</b> No AI image generation and no AI upscaling is used on any art, sprite, icon, background, font, sound, music or voice. The logo is hand-drawn by the project owner (original characters).</p>
+  <p>The game's art and sound come from the ROM you supply and are processed on your own device, in your browser. They are not redistributed. The processing steps are simple and documented: crop, whole-number scaling, mirroring, palette swaps, and placing pieces together with simple shapes, plus the display filters.</p>
+  <p>Some interface shapes and effects (rings, arrows, medal rims, badges, check marks, small icons and effects) are drawn by code. That code was written with AI assistance, under the owner's direction. It is the same as drawing lines and simple shapes. It is not generated artwork. The document <code>docs/ART_PROVENANCE.md</code> in the project's public source (&ldquo;No AI-generated art: how every asset is made, step by step&rdquo;) documents every asset step by step, so you can see exactly what was done to each one.</p>
+  <p>The project's code, tools, tests, documentation and design and balance data were written with AI assistance: Claude, made by Anthropic, used through Claude Code, under the direction of the project owner. The owner makes the design decisions. The character lines are written by the owner.</p>
+  <p>Some game data (Generation V stats, move facts and learnsets, gender ratios) are factual numbers derived from the PokeAPI dataset (pokeapi.co); there is no PokeAPI art, sound or text in the game.</p>
+</div>
+
+<div class="win" id="licenses">
+  <h2>Licenses</h2>
+  <ul>
+    <li><b>Project source code:</b> the Unlicense, a public-domain dedication with no warranty. See <a href="LICENSE.txt">LICENSE.txt</a>. It covers the code only.</li>
+    <li><b>Third-party code:</b> three.js (MIT), served from this site with its license; see <a href="THIRD_PARTY_LICENSES.txt">THIRD_PARTY_LICENSES.txt</a>.</li>
+    <li><b>Game data from PokeAPI:</b> factual numbers (Generation V stats, move facts and learnsets, gender ratios) derived from the PokeAPI data CSVs (<a href="https://github.com/PokeAPI/pokeapi">github.com/PokeAPI/pokeapi</a>, <code>data/v2/csv</code>, retrieved 2026-11). Copyright &copy; 2013&ndash;2023 Paul Hallett and PokéAPI contributors, BSD 3-Clause License; the full notice is in <a href="THIRD_PARTY_LICENSES.txt">THIRD_PARTY_LICENSES.txt</a>. Pokémon and Pokémon character names are trademarks of Nintendo. This project is not endorsed by PokéAPI.</li>
+    <li><b>The game itself</b> (graphics, text, music, data and everything Nintendo, Game Freak, Creatures, TECMO KOEI and The Pokémon Company own) is not part of this project and is not licensed by it.</li>
+  </ul>
+</div>
+
+<footer class="foot"><span>Build <span id="stamp">…</span></span> &middot; <a href="index.html#legal">Legal</a> &middot; <a href="index.html#ai-use">AI use</a> &middot; <a href="index.html#licenses">Licenses</a> &middot; <button class="linkbtn" id="deleteLocal" type="button">Delete my local data</button><br><small>No tracking, no cookies; anonymous run reports are off unless you turn them on; your ROM never leaves this browser.</small></footer>
+</main>
+</body></html>

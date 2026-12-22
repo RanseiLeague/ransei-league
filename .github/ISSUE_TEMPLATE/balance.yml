@@ -1,0 +1,23 @@
+name: Balance
+description: Too hard, too easy, a move, a Pokemon or an item that feels off.
+labels: ["balance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do NOT attach ROM files, game art extracted from a ROM, or other people's saves. Screenshots of gameplay are your choice: only post what you are happy to have public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What feels off, and where in the run?
+      description: Stage, difficulty, team, the fight or item involved.
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed (optional)
+  - type: input
+    id: version
+    attributes:
+      label: Version

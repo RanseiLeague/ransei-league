@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="../shared/debuglog.js"></script><script src="../shared/errorbox.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ransei League: Dex</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#2a3c78 url(../../_out/viewer/uiart/bg_usual_lo.png) 0 0/512px auto;image-rendering:pixelated}
+  #app{position:fixed;inset:0;image-rendering:auto}
+</style></head>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<body><div id="app"></div>
+<script type="module">
+import '../shared/touchGuard.js';
+import '../shared/dsui/dsAudit.js';
+import { mountDex } from './dex.js';
+const p = new URLSearchParams(location.search);
+mountDex(document.getElementById('app'), { standalone: true, tab: p.get('tab') || 'dex', species: p.get('species') != null ? +p.get('species') : undefined, move: p.get('move') || undefined, mechanic: p.get('mechanic') || undefined, data: p.get('data') || undefined })
+  .catch(async e => { if (window.__errorbox && await window.__errorbox.loadFailed(e)) return; const d = document.createElement('div'); d.dataset.dsFontOk = 'load failure message: the ROM font may be what failed'; d.style.cssText = 'color:#fff;padding:20px;font:14px system-ui'; d.textContent = 'Dex could not load: ' + e.message; document.body.append(d); });
+</script></body></html>

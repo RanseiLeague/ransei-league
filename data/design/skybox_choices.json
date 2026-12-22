@@ -1,0 +1,5 @@
+{
+  "_header": { "source": "authored in labs/skybox (the Skybox lab); ids and numbers only", "note": "design choice, not ROM; not wired into the game yet" },
+  "version": 1,
+  "arenas": {}
+}

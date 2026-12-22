@@ -1,0 +1,443 @@
+{
+ "_header": {
+  "source": "design choice (approved by the user 2026-11-21); skill ids (Saihai index) only; ROM skill names are read at runtime from the player ROM, never stored",
+  "date": "2026-11-21",
+  "method": "authoring script (rework table authored, text = DRAFT for review)",
+  "notes": "Rows without text keep the ROM description at build time. rework rows: our own mechanics wording (DRAFT), applied only under the levels rules. Design choice, not ROM."
+ },
+ "data": [
+  {
+   "skill": 0,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 1 stage for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 1,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Defense and Sp. Def by 1 stage for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 2,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 3,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises the Attack and Sp. Atk of this unit and the allies next to it by 1 stage for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 4,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 5,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "heal_hp 50 (absolute HP) -> heal_pct 25",
+   "text": "Restores 25% of max HP to all allies.",
+   "args": {
+    "heal_pct": 25
+   }
+  },
+  {
+   "skill": 6,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 2 stages for 1 turn.",
+   "args": {}
+  },
+  {
+   "skill": 7,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises the Defense and Sp. Def of this unit and the allies next to it by 1 stage for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 8,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 9,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 10,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 11,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 12,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 13,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 14,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 15,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "heal_hp 100 (absolute HP) -> heal_pct 50",
+   "text": "Restores 50% of max HP to an ally and the allies next to it.",
+   "args": {
+    "heal_pct": 50
+   }
+  },
+  {
+   "skill": 16,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 17,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 18,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 19,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 20,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 21,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 22,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "double_treasure (no treasure boxes) -> +50% gold from the battle",
+   "text": "For 3 turns, gold won in this battle is increased by 50%.",
+   "args": {
+    "gold_pct": 50
+   }
+  },
+  {
+   "skill": 23,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 2 stages and Move range by 2 for 1 turn.",
+   "args": {}
+  },
+  {
+   "skill": 24,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 1 stage for 1 turn, and the unit acts twice.",
+   "args": {}
+  },
+  {
+   "skill": 25,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 26,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 27,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "heal_hp 100 (absolute HP) -> heal_pct 50",
+   "text": "Restores 50% of max HP to all allies and cures their status ailments.",
+   "args": {
+    "heal_pct": 50
+   }
+  },
+  {
+   "skill": 28,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "energy + double_treasure (both removed) -> Atk +1, Def +1",
+   "text": "Raises Attack, Sp. Atk, Defense and Sp. Def by 1 stage for 3 turns.",
+   "args": {
+    "attack_up": 1,
+    "defense_up": 1
+   }
+  },
+  {
+   "skill": 29,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack_up + energy + double_treasure -> Atk +1, Def +1",
+   "text": "Raises Attack, Sp. Atk, Defense and Sp. Def by 1 stage for 3 turns.",
+   "args": {
+    "attack_up": 1,
+    "defense_up": 1
+   }
+  },
+  {
+   "skill": 30,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 31,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises the Attack and Sp. Atk of all allies by 1 stage and their Move range by 1 for 1 turn.",
+   "args": {}
+  },
+  {
+   "skill": 32,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 33,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 34,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 3 stages and lowers Defense and Sp. Def by 2 stages, for this unit and the allies next to it, for 1 turn.",
+   "args": {}
+  },
+  {
+   "skill": 35,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 36,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises the Attack, Sp. Atk, Defense and Sp. Def of all allies by 1 stage for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 37,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 38,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises the Attack and Sp. Atk of all allies by 1 stage and their Move range by 1 for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 39,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 40,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "energy + block_crits -> block_crits + Def +1",
+   "text": "For 3 turns, allies cannot be hit by critical hits and their Defense and Sp. Def rise by 1 stage.",
+   "args": {
+    "defense_up": 1
+   }
+  },
+  {
+   "skill": 41,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "viper_bite reads the warlord's gender -> reads the Pokemon's gender",
+   "text": "For 3 turns, moves deal extra damage to male Pokemon (genderless Pokemon are not affected).",
+   "args": {
+    "viper_bite": 80,
+    "gender_of": "pokemon"
+   }
+  },
+  {
+   "skill": 42,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 43,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Defense and Sp. Def by 3 stages for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 44,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 45,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 46,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises the Attack and Sp. Atk of all allies by 1 stage and their Move range by 1 for 1 turn.",
+   "args": {}
+  },
+  {
+   "skill": 47,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 48,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 49,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 50,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 51,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "skill 51 (m2) counts female warlords -> counts female Pokemon on the field, and m2 scales Attack and Sp. Atk damage (was Attack only)",
+   "text": "Boosts Attack and Sp. Atk one stage for a turn, adds damage for each female Pokemon on the field, and makes the next attack sure to hit.",
+   "args": {
+    "attack_up": 1,
+    "always_hit": 1,
+    "count": "female_pokemon"
+   }
+  },
+  {
+   "skill": 52,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "heal_hp 80 (absolute HP) -> heal_pct 40",
+   "text": "Raises Attack and Sp. Atk by 2 stages for 1 turn and restores 40% of max HP to an ally and the allies next to it.",
+   "args": {
+    "attack_up": 2,
+    "heal_pct": 40
+   }
+  },
+  {
+   "skill": 53,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "heal_hp 80 (absolute HP) -> heal_pct 40",
+   "text": "Raises Defense and Sp. Def by 2 stages for 1 turn and restores 40% of max HP to an ally and the allies next to it.",
+   "args": {
+    "defense_up": 2,
+    "heal_pct": 40
+   }
+  },
+  {
+   "skill": 54,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 55,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack_up + energy -> attack_up only",
+   "text": "Raises the Attack and Sp. Atk of all allies by 1 stage for 1 turn.",
+   "args": {
+    "attack_up": 1
+   }
+  },
+  {
+   "skill": 56,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 57,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack, Sp. Atk, Defense and Sp. Def by 1 stage for 4 turns.",
+   "args": {}
+  },
+  {
+   "skill": 58,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 59,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 1 stage and gives attacks a 50% chance to make the target flinch, for 4 turns.",
+   "args": {}
+  },
+  {
+   "skill": 60,
+   "uses_per_battle": 1,
+   "rework": false
+  },
+  {
+   "skill": 61,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Defense and Sp. Def one stage and shields the unit from status ailments for 3 turns.",
+   "args": {}
+  },
+  {
+   "skill": 62,
+   "uses_per_battle": 1,
+   "rework": true,
+   "change": "attack / defense effect -> ordinary stages on both stats (wording; the effect itself is unchanged)",
+   "text": "Raises Attack and Sp. Atk by 2 stages and Move range by 2 for 1 turn; the unit's HP drops to 1.",
+   "args": {}
+  }
+ ]
+}

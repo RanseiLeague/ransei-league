@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "note": "Telemetry schema v1 (client copy). The Worker keeps its own copy worker/telemetry/schema.v1.json: a test (labs/shared/telemetry/telemetry.test.mjs) fails when the two differ.",
+  "diff": [
+    "easy",
+    "normal",
+    "hard"
+  ],
+  "rules": [
+    "levels",
+    "classic"
+  ],
+  "end": [
+    "won",
+    "lost",
+    "abandoned"
+  ],
+  "kinds": [
+    "trainer",
+    "gym",
+    "elite",
+    "champion",
+    "event"
+  ],
+  "limits": {
+    "maxBytes": 16384,
+    "maxBattles": 120,
+    "maxArmy": 6,
+    "levelMin": 1,
+    "levelMax": 100,
+    "turnsMin": 1,
+    "turnsMax": 300,
+    "slotMax": 999,
+    "warriorsMax": 999,
+    "typeCount": 18,
+    "typeIdMax": 17,
+    "buildMaxLen": 16,
+    "packMax": 100000
+  }
+}

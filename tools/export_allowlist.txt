@@ -1,0 +1,194 @@
+# Public export allowlist (docs/EXPORT_TOOL_DESIGN.md section 1). Default deny: a tracked file is exported only if an include rule names it and no exclude rule
+# (and nothing in the tool's compiled hard denylist) matches. Format: <include|exclude> <class> <glob> [limit=N]  # reason (the reason is required)
+# First cut written 2026-12-20 from the design table 1.3; the ROM-name gate (E7) is expected to FAIL on core/ and others until the W5 scrub sessions finish.
+
+# ---- engine
+include code core/src/**                     # battle rules engine
+include test core/test/**                    # engine tests
+include code core/package.json               # build config
+include code core/build.mjs                  # build script
+include doc  README.md                       # public README (owner-approved draft, gate G8)
+include doc  core/README.md                  # engine readme (reviewed per export)
+
+# ---- ROM reader in the browser
+include code builder/src/**                  # in-browser ROM reader (embeds no ROM data)
+include test builder/test/**                 # builder tests
+include code builder/build.mjs               # build script
+include code builder/package.json            # build config
+
+# ---- authored design data (shipped by make_site.py)
+include data data/design/*.json              # authored design data (learnsets, move effects, items, leaders)
+exclude data data/design/map_object_kinds.json   # ROM-only names as keys until re-keyed by id (design 1.3)
+exclude data data/design/terrain_themes.json     # ROM-only names as keys until re-keyed by id (design 1.3)
+exclude data data/design/proposals/**        # working log, not shipped
+
+# ---- labs: only what make_site.py packages (design Q1 default: package only)
+include code labs/singleplayer/**            # shipped game page
+include code labs/shared/**                  # shared game code
+include code worker/telemetry/index.js        # opt-in telemetry Worker (privacy page points to it)
+include code worker/telemetry/schema.js       # Worker payload validation
+include code worker/telemetry/schema.v1.json  # payload schema
+exclude any worker/telemetry/schema.sql     # storage schema; .sql is not an allowed export type (E3), schema.v1.json documents the fields
+include code worker/telemetry/schema.v2.json  # payload schema v2
+exclude any worker/telemetry/migrate_v2.sql   # storage migration; .sql is not an allowed export type (E3)
+include test worker/telemetry/test_worker.mjs # Worker tests
+exclude any labs/shared/textlint.test.mjs     # dev/test only (imports tools/text_lint.mjs, not exported; E12)
+exclude any labs/shared/textscreens.test.mjs   # dev/test only (imports tools/text_lint.mjs, not exported; E12)
+include code labs/skirmish/**                # shipped battle page
+include code labs/dex/**                     # shipped dex
+include code fx/**                           # rendering effects loaded by the game
+exclude any labs/index.html                  # dev lab index (make_site DEV_ONLY)
+exclude any labs/index.js                    # dev lab index (make_site DEV_ONLY)
+exclude any labs/restart.html                # dev only (make_site DEV_ONLY)
+exclude any labs/shared/gallery*             # dev only (make_site DEV_ONLY)
+exclude any labs/shared/propmock*            # dev only (make_site DEV_ONLY)
+exclude any labs/singleplayer/maplab.*       # dev only (make_site DEV_ONLY)
+exclude any labs/singleplayer/backdrops.html # dev only (make_site DEV_ONLY)
+exclude any labs/singleplayer/e2e*.js        # dev only (make_site DEV_ONLY)
+exclude any labs/singleplayer/stress.js      # dev only (make_site DEV_ONLY)
+exclude any labs/skirmish/*mock*             # dev only (make_site DEV_ONLY)
+exclude any labs/skirmish/speedcheck.js      # dev only (make_site DEV_ONLY)
+exclude any labs/skirmish/statuslab.js       # dev only (make_site DEV_ONLY)
+exclude any labs/skirmish/clarity.js         # dev only (make_site DEV_ONLY)
+exclude any builder/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any builder/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any core/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any core/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any data/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any data/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any docs/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any docs/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any fx/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any fx/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any labs/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any labs/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any tools/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any tools/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any worker/**/*.png  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any worker/**/*.ico  # images only ship through the provenance manifest (W7); only the brand files in site/ are on it
+exclude any *.png  # same (repo root)
+exclude any *.ico  # same (repo root)
+exclude any core/test/fuzz_quick.test.ts                  # dev/test only (imports files that are not exported, E12)
+exclude any core/test/ai_stance_death.test.ts             # dev/test only (imports files that are not exported, E12)
+exclude any core/test/route_branching.test.ts             # dev/test only (imports files that are not exported, E12)
+exclude any labs/singleplayer/arealayout.test.mjs         # dev/test only (imports files that are not exported, E12)
+exclude any labs/singleplayer/cover.test.mjs              # dev/test only (imports files that are not exported, E12)
+exclude any labs/singleplayer/coverfix.mjs                # dev/test only (imports files that are not exported, E12)
+exclude any labs/shared/sound/fidelity_test.mjs           # dev/test only (imports files that are not exported, E12)
+exclude any labs/singleplayer/pathmatch.test.mjs          # dev/test only (imports coverfix.mjs, which is excluded; E12)
+
+# ---- site shell (text files only; the brand images wait for the provenance manifest)
+include code site/*.html                     # landing and start pages
+include code site/*.js                       # shell scripts
+include code site/*.css                      # shell styles
+include asset site/*.png                    # owner's hand-drawn logo derivatives, on the provenance manifest (E4), pinned by hash in make_site
+include asset site/favicon.ico              # same
+include meta .github/ISSUE_TEMPLATE/*.yml    # public issue forms (Bug, Feedback, Balance); the in-game Report a bug button links bug.yml
+include meta .github/labels.yml              # issue labels
+include code tools/public_gate/*.py            # public CI gate: keyed name scan and runner (W4d)
+include data tools/public_gate/name_digests.json   # HMAC digests only, useless without the CI secret key
+include test tools/test_public_gate.py       # canary tests of the public gate
+include legal site/LICENSE.txt               # licence text shown by the site
+
+# ---- tools: a small subset (design 1.3). Reverse-engineering tools stay private (user decision Q6, 2026-12-20).
+include code tools/make_site.py              # package builder
+include test tools/test_make_site.py         # its tests
+include code tools/release.py                # version tool
+include code tools/rom_text_leak_check.mjs   # the leak gate itself (read only)
+include code tools/rom_text_leak_allow.txt   # reviewed generic words for that gate
+include code tools/export_public.py          # this tool
+include code tools/export_gates.py           # gate library
+include test tools/test_export_public.py     # canary suite
+include meta tools/export_allowlist.txt      # this file
+include meta tools/export_provenance.json    # provenance manifest
+include meta tools/export_public_contacts.txt  # allowed public contact addresses
+include meta tools/export_gates.lock         # gate file hashes
+
+# ---- docs: curated, written for the public
+include legal docs/LEGAL.md                  # legal statement
+include legal docs/LEGAL_PAGE_TEXT.md        # legal page text
+include doc   docs/DATA_PROVENANCE.md        # where the authored data comes from
+include doc   docs/ART_PROVENANCE.md        # step-by-step record of every asset (AI-use disclosure links it)
+include doc   docs/third_party/**            # third party licences
+
+# ---- generator RUNTIME subset (candidate)
+include code labs/cells/catalog.js                    # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/cells/render.js                     # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/design/effects_text.js              # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/design/shapes.js                    # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/design/stats.js                     # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/evolab/reveal.js                    # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/animbind.js              # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/arenapick.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/boardbuild.js            # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/ctxpack.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/cwall.js                 # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/edgesig.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/family.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/feature.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/gen.js                   # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/genjob.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/genworker.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/graph.js                 # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/ladder.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/layout.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/layout2.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/layout3.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/lipfilter.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/liquidart.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/measure.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/mechobjects.js           # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/objects.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/objfinal.js              # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/originals_review.js      # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/overlay.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/relief.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/score.js                 # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/seams.js                 # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/shifttile.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/sizing.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/structchunks.js          # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/structlib.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/structrules.js           # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/structure.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/tiles.js                 # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/tilesolve.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/voidfill.js              # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/wallcheck.js             # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/wallprof.js              # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mapbuilder/xf.js                    # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mechanics/affinity.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mechanics/entries.js                # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/mechanics/movegroups.js             # imported by entries.js (E12)
+include code labs/prebattle/splash.js                 # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/viewer/grid.js                      # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/viewer/mapanim.js                   # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/viewer/mapschedule.js               # runtime file packaged by make_site.py (import graph of the game page)
+include code labs/viewer/meshload.js                  # runtime file packaged by make_site.py (import graph of the game page)
+include code tools/lib/maptiles.mjs  # bundled into builder.js (builder/src/maplib.ts imports it)
+include code tools/lib/mapedges.mjs  # bundled into builder.js (builder/src/maplib.ts imports it)
+
+# ---- generator workbench tests (candidate): import workbench-only files that are not exported
+exclude any core/test/mapbuilder_diversity.test.ts           # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_edges_golden.test.ts        # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_fitshare.test.ts            # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_flatstep.test.ts            # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_genjob.test.ts              # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_markers.test.ts             # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_mechthemes.test.ts          # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_nearGate.test.ts            # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_objfinal.test.ts            # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_propthemes.test.ts          # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_rimridge.test.ts            # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_shifttile.test.ts           # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_sourcelegal.test.ts         # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_structlib.test.ts           # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_structure.test.ts           # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_zoneconn.test.ts            # imports files of the excluded map-generator workbench (tools/layouts_lib.mjs, tools/lib/pngdecode.mjs, labs/mapbuilder/{diversity,markers}.js)
+exclude any core/test/mapbuilder_feature.test.ts  # dev/test only: reads files that are not exported (E12 test run)
+exclude any core/test/mapbuilder_overlay.test.ts  # dev/test only: reads files that are not exported (E12 test run)
+exclude any core/test/proposal_shapes.test.ts  # dev/test only: reads files that are not exported (E12 test run)
+exclude any labs/singleplayer/windowframe.test.mjs  # dev/test only: reads files that are not exported (E12 test run)
+exclude any labs/shared/pickers_font.test.mjs  # dev/test only: reads files that are not exported (E12 test run)
+exclude any core/test/mapbuilder_arenapick_e4.test.ts  # dev/test only: reads files that are not exported (E12 test run)
+exclude any labs/shared/settingsdef.test.mjs  # dev/test only: reads files that are not exported (E12 test run)

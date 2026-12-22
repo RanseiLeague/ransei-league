@@ -1,0 +1,7463 @@
+{
+ "_header": {
+  "source": "authored by us from Gen V FACTS (type / category / power / accuracy / stat change / target of data/design/gen5_moves.json, PokeAPI data CSVs, docs/DATA_PROVENANCE.md); names are the dataset identifiers title-cased; no descriptive text",
+  "date": "2026-11-17",
+  "method": "authoring script: Gen V level-up moves at level <= 25 of the 200 species that the ROM does not have, kept when a plain damaging attack or a one-stat stat-stage move (rule in the tool header)",
+  "notes": "M1 EARLY MOVES (design choice, not ROM). shape_from_rom_move = a ROM move name whose range shape is reused (resolved at build time); effect.kind stat_stage {stat, stages, target user | enemy, chance 100} is applied by core when stat stages exist, until then the move does no damage and no effect. Rows without m1: \"early\" are schema examples (not built). M1 PLACEHOLDERS (design choice, not ROM): rows with m1 \"placeholder\" are Gen V moves outside the pool kept as plain hits, effects dropped, to be replaced in Phase 4 (an authoring script).",
+  "placeholder_date": "2026-11-17"
+ },
+ "data": [
+  {
+   "id": "bounce",
+   "name": "Bounce",
+   "type": "Flying",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "airborne"
+    },
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "freeze-shock",
+   "name": "Freeze Shock",
+   "type": "Ice",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cross-r2"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "ice-burn",
+   "name": "Ice Burn",
+   "type": "Ice",
+   "category": "special",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "quick-attack",
+   "name": "Quick Attack",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "shape": {
+    "kind": "rom",
+    "id": 1
+   },
+   "rom_move": "Quick Attack",
+   "effects": [],
+   "drawbacks": []
+  },
+  {
+   "id": "acid",
+   "name": "Acid",
+   "type": "Poison",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 30
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "acid-armor",
+   "name": "Acid Armor",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "acid-spray",
+   "name": "Acid Spray",
+   "type": "Poison",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": -2,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "shape_from_rom_move": "Ember"
+  },
+  {
+   "id": "agility",
+   "name": "Agility",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spe",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Teleport"
+  },
+  {
+   "id": "air-cutter",
+   "name": "Air Cutter",
+   "type": "Flying",
+   "category": "special",
+   "power": 55,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "air-slash",
+   "name": "Air Slash",
+   "type": "Flying",
+   "category": "special",
+   "power": 70,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 15
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   }
+  },
+  {
+   "id": "amnesia",
+   "name": "Amnesia",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spd",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Teleport"
+  },
+  {
+   "id": "ancient-power",
+   "name": "Ancient Power",
+   "type": "Rock",
+   "category": "special",
+   "power": 55,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "atk",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cross-r2"
+   }
+  },
+  {
+   "id": "arm-thrust",
+   "name": "Arm Thrust",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 15,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "aurora-beam",
+   "name": "Aurora Beam",
+   "type": "Ice",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "atk",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 10
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line4-pierce"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "autotomize",
+   "name": "Autotomize",
+   "type": "Steel",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spe",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "barrier",
+   "name": "Barrier",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Teleport"
+  },
+  {
+   "id": "bone-rush",
+   "name": "Bone Rush",
+   "type": "Ground",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ],
+   "shape_from_rom_move": "Mud-Slap"
+  },
+  {
+   "id": "bug-buzz",
+   "name": "Bug Buzz",
+   "type": "Bug",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 20
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "bullet-seed",
+   "name": "Bullet Seed",
+   "type": "Grass",
+   "category": "physical",
+   "power": 22,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "twin-lanes"
+   }
+  },
+  {
+   "id": "captivate",
+   "name": "Captivate",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spa",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "charge",
+   "name": "Charge",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "shape_from_rom_move": "Splash",
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spd",
+    "stages": 1,
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "charge-beam",
+   "name": "Charge Beam",
+   "type": "Electric",
+   "category": "special",
+   "power": 50,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": 1,
+     "target": "user",
+     "chance": 70
+    }
+   ],
+   "shape_from_rom_move": "Flamethrower"
+  },
+  {
+   "id": "charm",
+   "name": "Charm",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "atk",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Vine Whip"
+  },
+  {
+   "id": "close-combat",
+   "name": "Close Combat",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 115,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": -1,
+     "target": "user",
+     "chance": 100
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": -1,
+     "target": "user",
+     "chance": 100
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   }
+  },
+  {
+   "id": "confuse-ray",
+   "name": "Confuse Ray",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "confusion",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   }
+  },
+  {
+   "id": "constrict",
+   "name": "Constrict",
+   "type": "Normal",
+   "category": "physical",
+   "power": 12,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "cotton-guard",
+   "name": "Cotton Guard",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": 3,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "cotton-spore",
+   "name": "Cotton Spore",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spe",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "crush-claw",
+   "name": "Crush Claw",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 50
+    }
+   ],
+   "shape_from_rom_move": "Slash"
+  },
+  {
+   "id": "cut",
+   "name": "Cut",
+   "type": "Normal",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Vine Whip"
+  },
+  {
+   "id": "dark-pulse",
+   "name": "Dark Pulse",
+   "type": "Dark",
+   "category": "special",
+   "power": 72,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 15
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "defense-curl",
+   "name": "Defense Curl",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "def",
+      "stages": 1
+     },
+     {
+      "stat": "eva",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "defog",
+   "name": "Defog",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "cell_clear",
+    "kinds": "hazard",
+    "owner": "any",
+    "at": "range"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   },
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "eva",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "never_miss": true
+  },
+  {
+   "id": "double-edge",
+   "name": "Double Edge",
+   "type": "Normal",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 1
+    },
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      3
+     ]
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "double-hit",
+   "name": "Double Hit",
+   "type": "Normal",
+   "category": "physical",
+   "power": 38,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 2
+    }
+   ],
+   "shape_from_rom_move": "Tail Slap"
+  },
+  {
+   "id": "double-kick",
+   "name": "Double Kick",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 28,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 2
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   }
+  },
+  {
+   "id": "double-team",
+   "name": "Double Team",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "eva",
+      "stages": 1
+     },
+     {
+      "stat": "spe",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "dragon-breath",
+   "name": "Dragon Breath",
+   "type": "Dragon",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "dual-chop",
+   "name": "Dual Chop",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 2
+    }
+   ],
+   "shape_from_rom_move": "Cross Chop"
+  },
+  {
+   "id": "dynamic-punch",
+   "name": "Dynamic Punch",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 110,
+   "accuracy": 60,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "confusion",
+     "chance": 100,
+     "target": "enemy"
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "electroweb",
+   "name": "Electroweb",
+   "type": "Electric",
+   "category": "special",
+   "power": 45,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "energy-ball",
+   "name": "Energy Ball",
+   "type": "Grass",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 20
+    }
+   ],
+   "shape_from_rom_move": "Ember"
+  },
+  {
+   "id": "extrasensory",
+   "name": "Extrasensory",
+   "type": "Psychic",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 15
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "fake-tears",
+   "name": "Fake Tears",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spd",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "fire-punch",
+   "name": "Fire Punch",
+   "type": "Fire",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 15,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "fissure",
+   "name": "Fissure",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 30,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ohko"
+   },
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "flame-charge",
+   "name": "Flame Charge",
+   "type": "Fire",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": 1,
+     "target": "user",
+     "chance": 100
+    }
+   ],
+   "shape_from_rom_move": "Water Gun"
+  },
+  {
+   "id": "flare-blitz",
+   "name": "Flare Blitz",
+   "type": "Fire",
+   "category": "physical",
+   "power": 115,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 10,
+     "target": "enemy"
+    },
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      3
+     ]
+    }
+   ],
+   "shape_from_rom_move": "Vine Whip"
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "acc",
+    "stages": -1,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "focus-blast",
+   "name": "Focus Blast",
+   "type": "Fighting",
+   "category": "special",
+   "power": 90,
+   "accuracy": 70,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 10
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at3"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "frost-breath",
+   "name": "Frost Breath",
+   "type": "Ice",
+   "category": "special",
+   "power": 45,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 3
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 30
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "fury-attack",
+   "name": "Fury Attack",
+   "type": "Normal",
+   "category": "physical",
+   "power": 16,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "giga-drain",
+   "name": "Giga Drain",
+   "type": "Grass",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "drain",
+     "fraction": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "toward",
+     "chance": 50
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "glare",
+   "name": "Glare",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "paralysis",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   }
+  },
+  {
+   "id": "grass-whistle",
+   "name": "Grass Whistle",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 60,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "sleep",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "growl",
+   "name": "Growl",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "atk",
+    "stages": -1,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "guillotine",
+   "name": "Guillotine",
+   "type": "Normal",
+   "category": "physical",
+   "power": 0,
+   "accuracy": 30,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ohko"
+   },
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "gunk-shot",
+   "name": "Gunk Shot",
+   "type": "Poison",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 70,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "poison",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   }
+  },
+  {
+   "id": "hammer-arm",
+   "name": "Hammer Arm",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 105,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": -1,
+     "target": "user",
+     "chance": 100
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 100
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "harden",
+   "name": "Harden",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": 1,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "head-smash",
+   "name": "Head Smash",
+   "type": "Rock",
+   "category": "physical",
+   "power": 130,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    },
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "flinch",
+     "chance": 20
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "heat-wave",
+   "name": "Heat Wave",
+   "type": "Fire",
+   "category": "special",
+   "power": 80,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 10,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "horn-attack",
+   "name": "Horn Attack",
+   "type": "Normal",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 40
+    }
+   ]
+  },
+  {
+   "id": "horn-drill",
+   "name": "Horn Drill",
+   "type": "Normal",
+   "category": "physical",
+   "power": 0,
+   "accuracy": 30,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ohko"
+   },
+   "shape_from_rom_move": "Water Gun"
+  },
+  {
+   "id": "hurricane",
+   "name": "Hurricane",
+   "type": "Flying",
+   "category": "special",
+   "power": 80,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "confusion",
+     "chance": 20,
+     "target": "enemy"
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 40
+    },
+    {
+     "kind": "weather_acc",
+     "sure": "rain",
+     "sun": 50
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "ice-fang",
+   "name": "Ice Fang",
+   "type": "Ice",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    },
+    {
+     "kind": "ailment",
+     "status": "freeze",
+     "chance": 10,
+     "target": "enemy"
+    },
+    {
+     "kind": "flinch",
+     "chance": 10
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "ice-punch",
+   "name": "Ice Punch",
+   "type": "Ice",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "freeze",
+     "chance": 10,
+     "target": "enemy"
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 50
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "type": "Fire",
+   "category": "special",
+   "power": 100,
+   "accuracy": 70,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 70,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "iron-defense",
+   "name": "Iron Defense",
+   "type": "Steel",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "kinesis",
+   "name": "Kinesis",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "acc",
+    "stages": -1,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "lava-plume",
+   "name": "Lava Plume",
+   "type": "Fire",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 20,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "leaf-tornado",
+   "name": "Leaf Tornado",
+   "type": "Grass",
+   "category": "special",
+   "power": 70,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "acc",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 50
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cross-r2"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "leech-life",
+   "name": "Leech Life",
+   "type": "Bug",
+   "category": "physical",
+   "power": 28,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "drain",
+     "fraction": [
+      1,
+      2
+     ]
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "leer",
+   "name": "Leer",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": -1,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Vine Whip"
+  },
+  {
+   "id": "low-sweep",
+   "name": "Low Sweep",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 52,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "sweep5"
+   }
+  },
+  {
+   "id": "megahorn",
+   "name": "Megahorn",
+   "type": "Bug",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    }
+   ]
+  },
+  {
+   "id": "metal-sound",
+   "name": "Metal Sound",
+   "type": "Steel",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spd",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "minimize",
+   "name": "Minimize",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "eva",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "mirror-shot",
+   "name": "Mirror Shot",
+   "type": "Steel",
+   "category": "special",
+   "power": 60,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "acc",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 30
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   }
+  },
+  {
+   "id": "moonlight",
+   "name": "Moonlight",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     2
+    ],
+    "target": "user",
+    "weather": true
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "morning-sun",
+   "name": "Morning Sun",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     2
+    ],
+    "target": "user_and_allies",
+    "weather": true
+   },
+   "shape": {
+    "kind": "new",
+    "id": "all-adjacent-r1"
+   }
+  },
+  {
+   "id": "mud-shot",
+   "name": "Mud Shot",
+   "type": "Ground",
+   "category": "special",
+   "power": 50,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "muddy-water",
+   "name": "Muddy Water",
+   "type": "Water",
+   "category": "special",
+   "power": 85,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "acc",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 30
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   }
+  },
+  {
+   "id": "nasty-plot",
+   "name": "Nasty Plot",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spa",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "ominous-wind",
+   "name": "Ominous Wind",
+   "type": "Ghost",
+   "category": "special",
+   "power": 55,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "atk",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spd",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    },
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": 1,
+     "target": "user",
+     "chance": 10
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "overheat",
+   "name": "Overheat",
+   "type": "Fire",
+   "category": "special",
+   "power": 120,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": -1,
+     "target": "user",
+     "chance": 100
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "peck",
+   "name": "Peck",
+   "type": "Flying",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "pin-missile",
+   "name": "Pin Missile",
+   "type": "Bug",
+   "category": "physical",
+   "power": 16,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line4-pierce"
+   }
+  },
+  {
+   "id": "poison-powder",
+   "name": "Poison Powder",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "poison",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   }
+  },
+  {
+   "id": "power-gem",
+   "name": "Power Gem",
+   "type": "Rock",
+   "category": "special",
+   "power": 85,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "gem-diamond"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "rapid-spin",
+   "name": "Rapid Spin",
+   "type": "Normal",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": 1,
+     "target": "user",
+     "chance": 100
+    },
+    {
+     "kind": "cell_clear",
+     "kinds": "hazard",
+     "owner": "own",
+     "at": "user",
+     "radius": 1,
+     "needs_hit": true
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "razor-shell",
+   "name": "Razor Shell",
+   "type": "Water",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 50
+    }
+   ],
+   "shape_from_rom_move": "X-Scissor"
+  },
+  {
+   "id": "recover",
+   "name": "Recover",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     2,
+     5
+    ],
+    "target": "user"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "rock-climb",
+   "name": "Rock Climb",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    },
+    {
+     "kind": "ailment",
+     "status": "confusion",
+     "chance": 20,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   }
+  },
+  {
+   "id": "rock-polish",
+   "name": "Rock Polish",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spe",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "rock-smash",
+   "name": "Rock Smash",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 48,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 50
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "rock-throw",
+   "name": "Rock Throw",
+   "type": "Rock",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "side_effects": [
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 50
+    }
+   ]
+  },
+  {
+   "id": "roost",
+   "name": "Roost",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     2
+    ],
+    "target": "user"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "sand-attack",
+   "name": "Sand Attack",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "acc",
+    "stages": -1,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "scald",
+   "name": "Scald",
+   "type": "Water",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 15,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Water Gun"
+  },
+  {
+   "id": "scary-face",
+   "name": "Scary Face",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spe",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "scratch",
+   "name": "Scratch",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "screech",
+   "name": "Screech",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "seed-bomb",
+   "name": "Seed Bomb",
+   "type": "Grass",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "shadow-claw",
+   "name": "Shadow Claw",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   }
+  },
+  {
+   "id": "shadow-force",
+   "name": "Shadow Force",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "shadow"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "sheer-cold",
+   "name": "Sheer Cold",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 30,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ohko"
+   },
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "signal-beam",
+   "name": "Signal Beam",
+   "type": "Bug",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "confusion",
+     "chance": 10,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "sweep5"
+   }
+  },
+  {
+   "id": "silver-wind",
+   "name": "Silver Wind",
+   "type": "Bug",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "changes": [
+      {
+       "stat": "atk",
+       "stages": 1
+      },
+      {
+       "stat": "def",
+       "stages": 1
+      },
+      {
+       "stat": "spa",
+       "stages": 1
+      },
+      {
+       "stat": "spd",
+       "stages": 1
+      },
+      {
+       "stat": "spe",
+       "stages": 1
+      }
+     ],
+     "target": "user",
+     "chance": 10
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "sing",
+   "name": "Sing",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 55,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "sleep",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   }
+  },
+  {
+   "id": "skull-bash",
+   "name": "Skull Bash",
+   "type": "Normal",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "plow-3x2"
+   },
+   "side_effects": [
+    {
+     "kind": "charge",
+     "stage": {
+      "stat": "def",
+      "stages": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sky-attack",
+   "name": "Sky Attack",
+   "type": "Flying",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "flinch",
+     "chance": 30
+    },
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "slack-off",
+   "name": "Slack Off",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     2
+    ],
+    "target": "user"
+   },
+   "shape_from_rom_move": "Splash",
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spe",
+     "stages": -1,
+     "target": "user",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "slam",
+   "name": "Slam",
+   "type": "Normal",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   }
+  },
+  {
+   "id": "sleep-powder",
+   "name": "Sleep Powder",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "sleep",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "sludge-wave",
+   "name": "Sludge Wave",
+   "type": "Poison",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "poison",
+     "chance": 20,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "smog",
+   "name": "Smog",
+   "type": "Poison",
+   "category": "special",
+   "power": 25,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "poison",
+     "chance": 40,
+     "target": "enemy"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "smokescreen",
+   "name": "Smokescreen",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "acc",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   }
+  },
+  {
+   "id": "snarl",
+   "name": "Snarl",
+   "type": "Dark",
+   "category": "special",
+   "power": 50,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "steamroller",
+   "name": "Steamroller",
+   "type": "Bug",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 15
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "plow-3x2"
+   }
+  },
+  {
+   "id": "stomp",
+   "name": "Stomp",
+   "type": "Normal",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 30
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   }
+  },
+  {
+   "id": "strength",
+   "name": "Strength",
+   "type": "Normal",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "string-shot",
+   "name": "String Shot",
+   "type": "Bug",
+   "category": "status",
+   "power": 0,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "spe",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "struggle-bug",
+   "name": "Struggle Bug",
+   "type": "Bug",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 50
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "x-burst"
+   }
+  },
+  {
+   "id": "stun-spore",
+   "name": "Stun Spore",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "paralysis",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "submission",
+   "name": "Submission",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "toward"
+    },
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      4
+     ]
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "supersonic",
+   "name": "Supersonic",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 55,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "confusion",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   }
+  },
+  {
+   "id": "sweet-kiss",
+   "name": "Sweet Kiss",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "confusion",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   }
+  },
+  {
+   "id": "sweet-scent",
+   "name": "Sweet Scent",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "eva",
+    "stages": -2,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "swords-dance",
+   "name": "Swords Dance",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "atk",
+    "stages": 2,
+    "target": "user",
+    "chance": 100
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "synthesis",
+   "name": "Synthesis",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     2
+    ],
+    "target": "user",
+    "weather": true
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "tail-whip",
+   "name": "Tail Whip",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "stat_stage",
+    "stat": "def",
+    "stages": -1,
+    "target": "enemy",
+    "chance": 100
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "take-down",
+   "name": "Take Down",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    },
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      4
+     ]
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   }
+  },
+  {
+   "id": "teeter-dance",
+   "name": "Teeter Dance",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "confusion",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "thunder-fang",
+   "name": "Thunder Fang",
+   "type": "Electric",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 10,
+     "target": "enemy"
+    },
+    {
+     "kind": "flinch",
+     "chance": 10
+    }
+   ],
+   "shape_from_rom_move": "Vine Whip"
+  },
+  {
+   "id": "thunder-punch",
+   "name": "Thunder Punch",
+   "type": "Electric",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 15,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "thunder-wave",
+   "name": "Thunder Wave",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "paralysis",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "toxic",
+   "name": "Toxic",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "bad_poison",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "twister",
+   "name": "Twister",
+   "type": "Dragon",
+   "category": "special",
+   "power": 50,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 20
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "twister-eye"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "waterfall",
+   "name": "Waterfall",
+   "type": "Water",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 20
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "wild-charge",
+   "name": "Wild Charge",
+   "type": "Electric",
+   "category": "physical",
+   "power": 95,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      4
+     ]
+    }
+   ],
+   "shape_from_rom_move": "Water Gun"
+  },
+  {
+   "id": "will-o-wisp",
+   "name": "Will O Wisp",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "ailment",
+    "status": "burn",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "shape_from_rom_move": "Thunderbolt"
+  },
+  {
+   "id": "zap-cannon",
+   "name": "Zap Cannon",
+   "type": "Electric",
+   "category": "special",
+   "power": 120,
+   "accuracy": 55,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 100,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "zen-headbutt",
+   "name": "Zen Headbutt",
+   "type": "Psychic",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 1
+    },
+    {
+     "kind": "flinch",
+     "chance": 20
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "acrobatics",
+   "name": "Acrobatics",
+   "type": "Flying",
+   "category": "physical",
+   "power": 68,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "acrobatics-pincer"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "user_no_item",
+     "mult": 2
+    }
+   ]
+  },
+  {
+   "id": "acupressure",
+   "name": "Acupressure",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stat_random",
+    "stages": 2,
+    "count": 1,
+    "target": "user"
+   }
+  },
+  {
+   "id": "aerial-ace",
+   "name": "Aerial Ace",
+   "type": "Flying",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2,
+     "afterHit": true
+    }
+   ],
+   "never_miss": true
+  },
+  {
+   "id": "after-you",
+   "name": "After You",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "provoke"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "ally-switch",
+   "name": "Ally Switch",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "swap_places"
+   }
+  },
+  {
+   "id": "aqua-jet",
+   "name": "Aqua Jet",
+   "type": "Water",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ],
+   "shape_from_rom_move": "Flamethrower"
+  },
+  {
+   "id": "aqua-ring",
+   "name": "Aqua Ring",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "regen",
+    "fraction": [
+     1,
+     8
+    ],
+    "turns": 5,
+    "target": "user"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "aromatherapy",
+   "name": "Aromatherapy",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "all-adjacent-r1"
+   },
+   "effect": {
+    "kind": "cure",
+    "status": "any",
+    "target": "allies"
+   }
+  },
+  {
+   "id": "attract",
+   "name": "Attract",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "effect": {
+    "kind": "attract",
+    "chance": 100
+   }
+  },
+  {
+   "id": "baton-pass",
+   "name": "Baton Pass",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "swap_places",
+    "pass_stages": true
+   },
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "beat-up",
+   "name": "Beat Up",
+   "type": "Dark",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "aoe_mode": "random",
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 4
+    }
+   ]
+  },
+  {
+   "id": "belly-drum",
+   "name": "Belly Drum",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stage_op",
+    "op": "set",
+    "stat": "atk",
+    "stage": 6,
+    "cost": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "bide",
+   "name": "Bide",
+   "type": "Normal",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "bide"
+    }
+   ]
+  },
+  {
+   "id": "bind",
+   "name": "Bind",
+   "type": "Normal",
+   "category": "physical",
+   "power": 15,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "trap",
+     "turns": [
+      4,
+      5
+     ],
+     "fraction": [
+      1,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "name": "Block",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "effect": {
+    "kind": "root"
+   }
+  },
+  {
+   "id": "brick-break",
+   "name": "Brick Break",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "def",
+     "stages": -1,
+     "target": "enemy",
+     "chance": 30
+    }
+   ]
+  },
+  {
+   "id": "bulk-up",
+   "name": "Bulk Up",
+   "type": "Fighting",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "def",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "calm-mind",
+   "name": "Calm Mind",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "spa",
+      "stages": 1
+     },
+     {
+      "stat": "spd",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "chip-away",
+   "name": "Chip Away",
+   "type": "Normal",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Slash",
+   "side_effects": [
+    {
+     "kind": "damage_rule",
+     "rule": "ignore_stages"
+    }
+   ]
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "def",
+      "stages": 1
+     },
+     {
+      "stat": "acc",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "copycat",
+   "name": "Copycat",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "proxy",
+    "mode": "last"
+   }
+  },
+  {
+   "id": "cosmic-power",
+   "name": "Cosmic Power",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r2"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "def",
+      "stages": 1
+     },
+     {
+      "stat": "spd",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "counter",
+   "name": "Counter",
+   "type": "Fighting",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "counter",
+    "against": "physical",
+    "mult": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "covet",
+   "name": "Covet",
+   "type": "Normal",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "item",
+     "op": "take"
+    }
+   ]
+  },
+  {
+   "id": "curse",
+   "name": "Curse",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "def",
+      "stages": 1
+     },
+     {
+      "stat": "spe",
+      "stages": -1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   },
+   "side_effects": [
+    {
+     "kind": "linger",
+     "effect": "curse"
+    }
+   ],
+   "never_miss": true
+  },
+  {
+   "id": "destiny-bond",
+   "name": "Destiny Bond",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "effect": {
+    "kind": "linger",
+    "effect": "bond"
+   }
+  },
+  {
+   "id": "detect",
+   "name": "Detect",
+   "type": "Fighting",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "protect",
+    "variant": "block"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "disable",
+   "name": "Disable",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "effect": {
+    "kind": "lock",
+    "lock": "disable",
+    "turns": 3
+   }
+  },
+  {
+   "id": "dive",
+   "name": "Dive",
+   "type": "Water",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "underwater"
+    }
+   ],
+   "shape_from_rom_move": "Bulldoze"
+  },
+  {
+   "id": "dragon-dance",
+   "name": "Dragon Dance",
+   "type": "Dragon",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "spe",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "drill-peck",
+   "name": "Drill Peck",
+   "type": "Flying",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   }
+  },
+  {
+   "id": "earthquake",
+   "name": "Earthquake",
+   "type": "Ground",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r2"
+   }
+  },
+  {
+   "id": "echoed-voice",
+   "name": "Echoed Voice",
+   "type": "Normal",
+   "category": "special",
+   "power": 30,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "chain",
+     "mode": "linear",
+     "max": 5
+    }
+   ]
+  },
+  {
+   "id": "embargo",
+   "name": "Embargo",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "lock",
+    "lock": "embargo",
+    "turns": 5
+   }
+  },
+  {
+   "id": "encore",
+   "name": "Encore",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "effect": {
+    "kind": "lock",
+    "lock": "encore",
+    "turns": 3
+   }
+  },
+  {
+   "id": "endeavor",
+   "name": "Endeavor",
+   "type": "Normal",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": "to_match_hp"
+    }
+   ]
+  },
+  {
+   "id": "endure",
+   "name": "Endure",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "protect",
+    "variant": "endure"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "entrainment",
+   "name": "Entrainment",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "ability",
+    "op": "give"
+   }
+  },
+  {
+   "id": "eruption",
+   "name": "Eruption",
+   "type": "Fire",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "user_hp_fraction"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "explosion",
+   "name": "Explosion",
+   "type": "Normal",
+   "category": "physical",
+   "power": 135,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "self_ko"
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "extreme-speed",
+   "name": "Extreme Speed",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 3
+    }
+   ]
+  },
+  {
+   "id": "facade",
+   "name": "Facade",
+   "type": "Normal",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Vine Whip",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "user_status",
+     "status": [
+      "burn",
+      "poison",
+      "bad_poison",
+      "paralysis"
+     ],
+     "mult": 2
+    }
+   ]
+  },
+  {
+   "id": "fake-out",
+   "name": "Fake Out",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    },
+    {
+     "kind": "first_attack"
+    },
+    {
+     "kind": "flinch",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "false-swipe",
+   "name": "False Swipe",
+   "type": "Normal",
+   "category": "physical",
+   "power": 45,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Slash",
+   "side_effects": [
+    {
+     "kind": "damage_rule",
+     "rule": "no_ko"
+    }
+   ]
+  },
+  {
+   "id": "feint",
+   "name": "Feint",
+   "type": "Normal",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "final-gambit",
+   "name": "Final Gambit",
+   "type": "Fighting",
+   "category": "special",
+   "power": 110,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": "user_hp_fraction",
+     "fraction": [
+      1,
+      1
+     ]
+    },
+    {
+     "kind": "self_ko"
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "low_hp_user"
+    }
+   ]
+  },
+  {
+   "id": "flatter",
+   "name": "Flatter",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "ailment",
+    "status": "confusion",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "spa",
+     "stages": 1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "fling",
+   "name": "Fling",
+   "type": "Dark",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "item_rank",
+     "lo": 30,
+     "hi": 100
+    },
+    {
+     "kind": "item",
+     "op": "throw"
+    }
+   ]
+  },
+  {
+   "id": "fly",
+   "name": "Fly",
+   "type": "Flying",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 95,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "airborne"
+    }
+   ]
+  },
+  {
+   "id": "focus-energy",
+   "name": "Focus Energy",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "crit_boost",
+    "stages": 2
+   }
+  },
+  {
+   "id": "focus-punch",
+   "name": "Focus Punch",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 150,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "unmoved_only"
+    }
+   ]
+  },
+  {
+   "id": "frustration",
+   "name": "Frustration",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "level_inverse",
+     "max": 100
+    }
+   ]
+  },
+  {
+   "id": "fusion-bolt",
+   "name": "Fusion Bolt",
+   "type": "Electric",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cross-r2"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "fusion",
+     "group": "bolt",
+     "mult": 2
+    }
+   ]
+  },
+  {
+   "id": "fusion-flare",
+   "name": "Fusion Flare",
+   "type": "Fire",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 10,
+     "target": "enemy"
+    },
+    {
+     "kind": "power_by",
+     "by": "fusion",
+     "group": "flare",
+     "mult": 2
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "line4-pierce"
+   }
+  },
+  {
+   "id": "gastro-acid",
+   "name": "Gastro Acid",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "effect": {
+    "kind": "ability",
+    "op": "set",
+    "ability": "none"
+   }
+  },
+  {
+   "id": "giga-impact",
+   "name": "Giga Impact",
+   "type": "Normal",
+   "category": "physical",
+   "power": 125,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    },
+    {
+     "kind": "recharge"
+    }
+   ]
+  },
+  {
+   "id": "grass-knot",
+   "name": "Grass Knot",
+   "type": "Grass",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "weight_target"
+    }
+   ]
+  },
+  {
+   "id": "gravity",
+   "name": "Gravity",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   },
+   "effect": {
+    "kind": "cell_effect",
+    "cell": "gravity_field",
+    "turns": 4,
+    "level": 1,
+    "at": "user",
+    "radius": 2
+   }
+  },
+  {
+   "id": "growth",
+   "name": "Growth",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "spa",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "grudge",
+   "name": "Grudge",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "linger",
+    "effect": "grudge"
+   }
+  },
+  {
+   "id": "guard-swap",
+   "name": "Guard Swap",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "stage_op",
+    "op": "swap",
+    "only": [
+     "def",
+     "spd"
+    ]
+   },
+   "never_miss": true
+  },
+  {
+   "id": "gust",
+   "name": "Gust",
+   "type": "Flying",
+   "category": "special",
+   "power": 45,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "side_effects": [
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "hail",
+   "name": "Hail",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "zone",
+    "zone": "hail",
+    "turns": 5
+   }
+  },
+  {
+   "id": "haze",
+   "name": "Haze",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "stage_op",
+    "op": "reset",
+    "target": "shape"
+   }
+  },
+  {
+   "id": "heal-bell",
+   "name": "Heal Bell",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "all-adjacent-r1"
+   },
+   "effect": {
+    "kind": "cure",
+    "status": "any",
+    "target": "allies"
+   }
+  },
+  {
+   "id": "heal-block",
+   "name": "Heal Block",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "effect": {
+    "kind": "lock",
+    "lock": "heal_block",
+    "turns": 4
+   }
+  },
+  {
+   "id": "heal-pulse",
+   "name": "Heal Pulse",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     2
+    ],
+    "target": "allies"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "all-adjacent-r1"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "healing-wish",
+   "name": "Healing Wish",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     1
+    ],
+    "target": "allies"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "all-adjacent-r1"
+   },
+   "side_effects": [
+    {
+     "kind": "cure",
+     "status": "any",
+     "target": "allies"
+    },
+    {
+     "kind": "self_ko"
+    }
+   ]
+  },
+  {
+   "id": "heavy-slam",
+   "name": "Heavy Slam",
+   "type": "Steel",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "weight_ratio"
+    },
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "helping-hand",
+   "name": "Helping Hand",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "assist"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "hidden-power",
+   "name": "Hidden Power",
+   "type": "Normal",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "hidden_type",
+     "mode": "coverage"
+    }
+   ]
+  },
+  {
+   "id": "hone-claws",
+   "name": "Hone Claws",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "acc",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "hyper-beam",
+   "name": "Hyper Beam",
+   "type": "Normal",
+   "category": "special",
+   "power": 120,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "side_effects": [
+    {
+     "kind": "recharge"
+    }
+   ]
+  },
+  {
+   "id": "ice-shard",
+   "name": "Ice Shard",
+   "type": "Ice",
+   "category": "physical",
+   "power": 45,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "imprison",
+   "name": "Imprison",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "lock",
+    "lock": "imprison",
+    "turns": 4
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "ingrain",
+   "name": "Ingrain",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "regen",
+    "fraction": [
+     1,
+     8
+    ],
+    "turns": 5,
+    "target": "user"
+   }
+  },
+  {
+   "id": "knock-off",
+   "name": "Knock Off",
+   "type": "Dark",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "item",
+     "op": "remove",
+     "boost": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last-resort",
+   "name": "Last Resort",
+   "type": "Normal",
+   "category": "physical",
+   "power": 140,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "last_resort"
+    }
+   ]
+  },
+  {
+   "id": "leech-seed",
+   "name": "Leech Seed",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "effect": {
+    "kind": "linger",
+    "effect": "seed"
+   }
+  },
+  {
+   "id": "light-screen",
+   "name": "Light Screen",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "screen",
+    "screen": "special",
+    "turns": 5,
+    "reduction": [
+     1,
+     3
+    ]
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "lucky-chant",
+   "name": "Lucky Chant",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "screen",
+    "screen": "crit",
+    "turns": 5
+   }
+  },
+  {
+   "id": "mach-punch",
+   "name": "Mach Punch",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 45,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "magic-room",
+   "name": "Magic Room",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   },
+   "effect": {
+    "kind": "room",
+    "room": "magic",
+    "turns": 5
+   }
+  },
+  {
+   "id": "magical-leaf",
+   "name": "Magical Leaf",
+   "type": "Grass",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "magnet-rise",
+   "name": "Magnet Rise",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "levitate",
+    "op": "raise",
+    "target": "user",
+    "turns": 5
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "me-first",
+   "name": "Me First",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "me_first"
+   },
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "mean-look",
+   "name": "Mean Look",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "effect": {
+    "kind": "root"
+   }
+  },
+  {
+   "id": "memento",
+   "name": "Memento",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": -2
+     },
+     {
+      "stat": "spa",
+      "stages": -2
+     }
+    ],
+    "target": "enemy",
+    "chance": 100
+   },
+   "side_effects": [
+    {
+     "kind": "self_ko"
+    }
+   ]
+  },
+  {
+   "id": "metal-burst",
+   "name": "Metal Burst",
+   "type": "Steel",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "counter",
+    "against": "any",
+    "mult": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "id": "metronome",
+   "name": "Metronome",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "proxy",
+    "mode": "pool"
+   }
+  },
+  {
+   "id": "mimic",
+   "name": "Mimic",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "mimic"
+   },
+   "shape_from_rom_move": "Pound",
+   "never_miss": true
+  },
+  {
+   "id": "mirror-coat",
+   "name": "Mirror Coat",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "counter",
+    "against": "special",
+    "mult": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "mist",
+   "name": "Mist",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "screen",
+    "screen": "stats",
+    "turns": 5
+   }
+  },
+  {
+   "id": "mud-sport",
+   "name": "Mud Sport",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "cell_effect",
+    "cell": "mud_sport",
+    "turns": 4,
+    "level": 1,
+    "at": "user",
+    "radius": 1
+   }
+  },
+  {
+   "id": "natural-gift",
+   "name": "Natural Gift",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "item_rank"
+    },
+    {
+     "kind": "hidden_type",
+     "mode": "primary"
+    }
+   ]
+  },
+  {
+   "id": "night-shade",
+   "name": "Night Shade",
+   "type": "Ghost",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": "level"
+    }
+   ]
+  },
+  {
+   "id": "nightmare",
+   "name": "Nightmare",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "linger",
+    "effect": "nightmare"
+   }
+  },
+  {
+   "id": "pain-split",
+   "name": "Pain Split",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "effect": {
+    "kind": "hp_split"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "pay-day",
+   "name": "Pay Day",
+   "type": "Normal",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 3
+    }
+   ]
+  },
+  {
+   "id": "payback",
+   "name": "Payback",
+   "type": "Dark",
+   "category": "physical",
+   "power": 58,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "target_acted",
+     "mult": 2
+    }
+   ]
+  },
+  {
+   "id": "perish-song",
+   "name": "Perish Song",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "perish",
+    "turns": 3
+   }
+  },
+  {
+   "id": "pluck",
+   "name": "Pluck",
+   "type": "Flying",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 1
+    }
+   ]
+  },
+  {
+   "id": "power-swap",
+   "name": "Power Swap",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "effect": {
+    "kind": "stage_op",
+    "op": "swap",
+    "only": [
+     "atk",
+     "spa"
+    ]
+   },
+   "never_miss": true
+  },
+  {
+   "id": "power-whip",
+   "name": "Power Whip",
+   "type": "Grass",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Vine Whip",
+   "side_effects": [
+    {
+     "kind": "push",
+     "cells": 1,
+     "direction": "away",
+     "chance": 50
+    }
+   ]
+  },
+  {
+   "id": "protect",
+   "name": "Protect",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "protect",
+    "variant": "block"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "psych-up",
+   "name": "Psych Up",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "all-adjacent-r1"
+   },
+   "effect": {
+    "kind": "stage_op",
+    "op": "copy"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "psywave",
+   "name": "Psywave",
+   "type": "Psychic",
+   "category": "special",
+   "power": 70,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "sweep5"
+   },
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": "level_random"
+    }
+   ]
+  },
+  {
+   "id": "punishment",
+   "name": "Punishment",
+   "type": "Dark",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "target_hp_fraction"
+    }
+   ]
+  },
+  {
+   "id": "pursuit",
+   "name": "Pursuit",
+   "type": "Dark",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 3
+    },
+    {
+     "kind": "pursuit"
+    }
+   ]
+  },
+  {
+   "id": "quash",
+   "name": "Quash",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "effect": {
+    "kind": "quash"
+   }
+  },
+  {
+   "id": "quick-guard",
+   "name": "Quick Guard",
+   "type": "Fighting",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "protect",
+    "variant": "block",
+    "blocks": "melee",
+    "radius": 1
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "quiver-dance",
+   "name": "Quiver Dance",
+   "type": "Bug",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "spa",
+      "stages": 1
+     },
+     {
+      "stat": "spd",
+      "stages": 1
+     },
+     {
+      "stat": "spe",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "rage",
+   "name": "Rage",
+   "type": "Normal",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "atk",
+     "stages": 1,
+     "target": "user",
+     "chance": 50
+    }
+   ]
+  },
+  {
+   "id": "rage-powder",
+   "name": "Rage Powder",
+   "type": "Bug",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "effect": {
+    "kind": "provoke"
+   }
+  },
+  {
+   "id": "rain-dance",
+   "name": "Rain Dance",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "zone",
+    "zone": "rain",
+    "turns": 5,
+    "scope": "battlefield"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "razor-wind",
+   "name": "Razor Wind",
+   "type": "Normal",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "crit",
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "id": "recycle",
+   "name": "Recycle",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "cure",
+    "status": "any",
+    "target": "self"
+   }
+  },
+  {
+   "id": "reflect",
+   "name": "Reflect",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "screen",
+    "screen": "physical",
+    "turns": 5,
+    "reduction": [
+     1,
+     3
+    ]
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "refresh",
+   "name": "Refresh",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "cure",
+    "status": [
+     "poison",
+     "bad_poison",
+     "burn",
+     "paralysis"
+    ],
+    "target": "self"
+   }
+  },
+  {
+   "id": "rest",
+   "name": "Rest",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "heal",
+    "fraction": [
+     1,
+     1
+    ],
+    "target": "user"
+   },
+   "side_effects": [
+    {
+     "kind": "self_ailment",
+     "status": "sleep",
+     "turns": 1,
+     "cure_first": true
+    }
+   ]
+  },
+  {
+   "id": "retaliate",
+   "name": "Retaliate",
+   "type": "Normal",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "low_hp_user"
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "name": "Return",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "level",
+     "max": 100
+    },
+    {
+     "kind": "dash",
+     "cells": 2
+    }
+   ]
+  },
+  {
+   "id": "revenge",
+   "name": "Revenge",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "aoe_mode": "split",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "user_damaged",
+     "mult": 2
+    }
+   ]
+  },
+  {
+   "id": "reversal",
+   "name": "Reversal",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "low_hp_user"
+    },
+    {
+     "kind": "dash",
+     "cells": 1
+    }
+   ]
+  },
+  {
+   "id": "roar",
+   "name": "Roar",
+   "type": "Normal",
+   "category": "special",
+   "power": 20,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "side_effects": [
+    {
+     "kind": "scatter",
+     "radius": 5,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "role-play",
+   "name": "Role Play",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "effect": {
+    "kind": "ability",
+    "op": "copy"
+   },
+   "never_miss": true
+  },
+  {
+   "id": "rollout",
+   "name": "Rollout",
+   "type": "Rock",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "chain",
+     "mode": "double",
+     "max": 5
+    },
+    {
+     "kind": "rampage",
+     "turns": [
+      5,
+      5
+     ],
+     "confuse": false
+    }
+   ]
+  },
+  {
+   "id": "round",
+   "name": "Round",
+   "type": "Normal",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "aoe_mode": "split"
+  },
+  {
+   "id": "safeguard",
+   "name": "Safeguard",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "screen",
+    "screen": "status",
+    "turns": 5
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "sand-tomb",
+   "name": "Sand Tomb",
+   "type": "Ground",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 80,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   },
+   "side_effects": [
+    {
+     "kind": "trap",
+     "turns": [
+      2,
+      3
+     ],
+     "fraction": [
+      1,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sandstorm",
+   "name": "Sandstorm",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "zone",
+    "zone": "sand",
+    "turns": 5
+   }
+  },
+  {
+   "id": "secret-power",
+   "name": "Secret Power",
+   "type": "Normal",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "seismic-toss",
+   "name": "Seismic Toss",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": "level"
+    },
+    {
+     "kind": "push",
+     "cells": 2,
+     "direction": "away"
+    }
+   ]
+  },
+  {
+   "id": "self-destruct",
+   "name": "Self Destruct",
+   "type": "Normal",
+   "category": "physical",
+   "power": 150,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "self_ko"
+    }
+   ]
+  },
+  {
+   "id": "shadow-punch",
+   "name": "Shadow Punch",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2
+    }
+   ],
+   "never_miss": true
+  },
+  {
+   "id": "shock-wave",
+   "name": "Shock Wave",
+   "type": "Electric",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 10,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Thunderbolt",
+   "never_miss": true
+  },
+  {
+   "id": "simple-beam",
+   "name": "Simple Beam",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "effect": {
+    "kind": "ability",
+    "op": "set",
+    "ability": "simple"
+   }
+  },
+  {
+   "id": "sleep-talk",
+   "name": "Sleep Talk",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "proxy",
+    "mode": "known"
+   }
+  },
+  {
+   "id": "smack-down",
+   "name": "Smack Down",
+   "type": "Rock",
+   "category": "physical",
+   "power": 55,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "levitate",
+     "op": "ground"
+    }
+   ]
+  },
+  {
+   "id": "snatch",
+   "name": "Snatch",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "snatch"
+   }
+  },
+  {
+   "id": "snore",
+   "name": "Snore",
+   "type": "Normal",
+   "category": "special",
+   "power": 50,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 30
+    }
+   ]
+  },
+  {
+   "id": "solar-beam",
+   "name": "Solar Beam",
+   "type": "Grass",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at3"
+   },
+   "side_effects": [
+    {
+     "kind": "charge",
+     "sunSkip": true
+    }
+   ]
+  },
+  {
+   "id": "spider-web",
+   "name": "Spider Web",
+   "type": "Bug",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   },
+   "effect": {
+    "kind": "root",
+    "fraction": [
+     1,
+     16
+    ]
+   }
+  },
+  {
+   "id": "spikes",
+   "name": "Spikes",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   },
+   "effect": {
+    "kind": "cell_effect",
+    "cell": "spikes",
+    "turns": 5,
+    "level": 1
+   }
+  },
+  {
+   "id": "spit-up",
+   "name": "Spit Up",
+   "type": "Normal",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "stock"
+    },
+    {
+     "kind": "stockpile",
+     "op": "spit"
+    }
+   ]
+  },
+  {
+   "id": "spite",
+   "name": "Spite",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall5-at2"
+   },
+   "effect": {
+    "kind": "lock",
+    "lock": "disable",
+    "turns": 2
+   }
+  },
+  {
+   "id": "stealth-rock",
+   "name": "Stealth Rock",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at3"
+   },
+   "effect": {
+    "kind": "cell_effect",
+    "cell": "stealth_rock",
+    "turns": 6,
+    "level": 1
+   }
+  },
+  {
+   "id": "stockpile",
+   "name": "Stockpile",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "def",
+      "stages": 1
+     },
+     {
+      "stat": "spd",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   },
+   "side_effects": [
+    {
+     "kind": "stockpile",
+     "op": "add"
+    }
+   ]
+  },
+  {
+   "id": "stored-power",
+   "name": "Stored Power",
+   "type": "Psychic",
+   "category": "special",
+   "power": 25,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Water Gun",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "user_stages",
+     "per": 20
+    }
+   ]
+  },
+  {
+   "id": "substitute",
+   "name": "Substitute",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "substitute",
+    "cost": [
+     1,
+     4
+    ]
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "sucker-punch",
+   "name": "Sucker Punch",
+   "type": "Dark",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    },
+    {
+     "kind": "sucker"
+    }
+   ]
+  },
+  {
+   "id": "sunny-day",
+   "name": "Sunny Day",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "zone",
+    "zone": "sun",
+    "turns": 5,
+    "scope": "battlefield"
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "super-fang",
+   "name": "Super Fang",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": "target_hp_fraction",
+     "fraction": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "surf",
+   "name": "Surf",
+   "type": "Water",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone3"
+   }
+  },
+  {
+   "id": "swagger",
+   "name": "Swagger",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "effect": {
+    "kind": "ailment",
+    "status": "confusion",
+    "chance": 100,
+    "target": "enemy"
+   },
+   "side_effects": [
+    {
+     "kind": "stat_stage",
+     "stat": "atk",
+     "stages": 1,
+     "target": "enemy",
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "swallow",
+   "name": "Swallow",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stockpile",
+    "op": "swallow"
+   }
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "type": "Normal",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r2"
+   },
+   "aoe_mode": "split",
+   "never_miss": true
+  },
+  {
+   "id": "switcheroo",
+   "name": "Switcheroo",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "effect": {
+    "kind": "item",
+    "op": "swap"
+   }
+  },
+  {
+   "id": "synchronoise",
+   "name": "Synchronoise",
+   "type": "Psychic",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "tailwind",
+   "name": "Tailwind",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "side_stage",
+    "stat": "spe",
+    "stages": 1,
+    "turns": 4
+   }
+  },
+  {
+   "id": "taunt",
+   "name": "Taunt",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "effect": {
+    "kind": "lock",
+    "lock": "taunt",
+    "turns": 3
+   }
+  },
+  {
+   "id": "telekinesis",
+   "name": "Telekinesis",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line3-pierce"
+   },
+   "effect": {
+    "kind": "levitate",
+    "op": "raise",
+    "target": "enemy",
+    "turns": 3,
+    "tk": true
+   },
+   "never_miss": true
+  },
+  {
+   "id": "thief",
+   "name": "Thief",
+   "type": "Dark",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "item",
+     "op": "take"
+    }
+   ]
+  },
+  {
+   "id": "thrash",
+   "name": "Thrash",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "side_effects": [
+    {
+     "kind": "rampage",
+     "turns": [
+      2,
+      3
+     ],
+     "confuse": true
+    }
+   ]
+  },
+  {
+   "id": "tickle",
+   "name": "Tickle",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": -1
+     },
+     {
+      "stat": "def",
+      "stages": -1
+     }
+    ],
+    "target": "enemy",
+    "chance": 100
+   }
+  },
+  {
+   "id": "torment",
+   "name": "Torment",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "effect": {
+    "kind": "lock",
+    "lock": "torment",
+    "turns": 4
+   }
+  },
+  {
+   "id": "toxic-spikes",
+   "name": "Toxic Spikes",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "wall3"
+   },
+   "effect": {
+    "kind": "cell_effect",
+    "cell": "toxic_spikes",
+    "turns": 5,
+    "level": 1
+   }
+  },
+  {
+   "id": "tri-attack",
+   "name": "Tri Attack",
+   "type": "Normal",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "ailment_random",
+     "statuses": [
+      "paralysis",
+      "burn",
+      "freeze"
+     ],
+     "chance": 20
+    }
+   ],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   }
+  },
+  {
+   "id": "trick",
+   "name": "Trick",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "effect": {
+    "kind": "item",
+    "op": "swap"
+   }
+  },
+  {
+   "id": "trick-room",
+   "name": "Trick Room",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r2"
+   },
+   "effect": {
+    "kind": "room",
+    "room": "trick",
+    "turns": 5
+   }
+  },
+  {
+   "id": "trump-card",
+   "name": "Trump Card",
+   "type": "Normal",
+   "category": "special",
+   "power": 50,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Ember",
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "low_hp_user"
+    }
+   ],
+   "never_miss": true
+  },
+  {
+   "id": "u-turn",
+   "name": "U Turn",
+   "type": "Bug",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "dash",
+     "cells": 2,
+     "afterHit": true
+    }
+   ]
+  },
+  {
+   "id": "uproar",
+   "name": "Uproar",
+   "type": "Normal",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r2"
+   },
+   "side_effects": [
+    {
+     "kind": "flinch",
+     "chance": 10
+    }
+   ]
+  },
+  {
+   "id": "vacuum-wave",
+   "name": "Vacuum Wave",
+   "type": "Fighting",
+   "category": "special",
+   "power": 38,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line4-pierce"
+   },
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "vital-throw",
+   "name": "Vital Throw",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Pound",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "last": true
+    },
+    {
+     "kind": "crit",
+     "stage": 2
+    }
+   ],
+   "never_miss": true
+  },
+  {
+   "id": "water-sport",
+   "name": "Water Sport",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "cell_effect",
+    "cell": "water_sport",
+    "turns": 4,
+    "level": 1,
+    "at": "user",
+    "radius": 1
+   },
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   }
+  },
+  {
+   "id": "whirlpool",
+   "name": "Whirlpool",
+   "type": "Water",
+   "category": "special",
+   "power": 35,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "trap",
+     "turns": [
+      4,
+      5
+     ],
+     "fraction": [
+      1,
+      16
+     ]
+    }
+   ],
+   "shape_from_rom_move": "Fire Spin"
+  },
+  {
+   "id": "whirlwind",
+   "name": "Whirlwind",
+   "type": "Normal",
+   "category": "special",
+   "power": 15,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cone2"
+   },
+   "side_effects": [
+    {
+     "kind": "scatter",
+     "radius": 6,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "wide-guard",
+   "name": "Wide Guard",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "effect": {
+    "kind": "protect",
+    "variant": "block",
+    "blocks": "spread",
+    "radius": 2
+   },
+   "shape_from_rom_move": "Splash"
+  },
+  {
+   "id": "wish",
+   "name": "Wish",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "regen",
+    "fraction": [
+     1,
+     2
+    ],
+    "turns": 1,
+    "delay": 1,
+    "target": "user"
+   }
+  },
+  {
+   "id": "work-up",
+   "name": "Work Up",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape_from_rom_move": "Splash",
+   "effect": {
+    "kind": "stat_stage",
+    "changes": [
+     {
+      "stat": "atk",
+      "stages": 1
+     },
+     {
+      "stat": "spa",
+      "stages": 1
+     }
+    ],
+    "target": "user",
+    "chance": 100
+   }
+  },
+  {
+   "id": "wrap",
+   "name": "Wrap",
+   "type": "Normal",
+   "category": "physical",
+   "power": 18,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "trap",
+     "turns": [
+      4,
+      5
+     ],
+     "fraction": [
+      1,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wring-out",
+   "name": "Wring Out",
+   "type": "Normal",
+   "category": "special",
+   "power": 110,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "front1"
+   },
+   "side_effects": [
+    {
+     "kind": "power_by_hp",
+     "formula": "target_hp_fraction"
+    }
+   ]
+  },
+  {
+   "id": "yawn",
+   "name": "Yawn",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "line2"
+   },
+   "effect": {
+    "kind": "yawn",
+    "turns": 1
+   },
+   "never_miss": true
+  }
+ ]
+}

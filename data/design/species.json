@@ -1,0 +1,29 @@
+{
+ "_header": {
+  "source": "authored example (schema record; no real data yet)",
+  "date": "2026-11-14",
+  "method": "hand-written",
+  "notes": "2-3 example records only"
+ },
+ "data": [
+  {
+   "dex": 133,
+   "offense_tier": -1,
+   "offense_main": "atk",
+   "defense_tier": 1,
+   "note": "Eevee: other side about 0.8x, Def/SpD leans special"
+  },
+  {
+   "dex": 4,
+   "offense_tier": -1,
+   "offense_main": "spa",
+   "defense_tier": 0
+  },
+  {
+   "dex": 66,
+   "offense_tier": -2,
+   "offense_main": "atk",
+   "defense_tier": -1
+  }
+ ]
+}

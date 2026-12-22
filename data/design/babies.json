@@ -1,0 +1,82 @@
+{
+ "_header": {
+  "source": "PokeAPI data CSV pokemon_species (is_baby = 1, national dex <= 649; github.com/PokeAPI/pokeapi data/v2/csv), docs/DATA_PROVENANCE.md",
+  "date": "2026-11-15",
+  "method": "authoring script",
+  "notes": "Gen V baby Pokemon (facts only: dex + identifier). Which of them exist in Conquest is decided at run time by dex; core/src/babies.ts mirrors this list."
+ },
+ "data": [
+  {
+   "dex": 172,
+   "id": "pichu"
+  },
+  {
+   "dex": 173,
+   "id": "cleffa"
+  },
+  {
+   "dex": 174,
+   "id": "igglybuff"
+  },
+  {
+   "dex": 175,
+   "id": "togepi"
+  },
+  {
+   "dex": 236,
+   "id": "tyrogue"
+  },
+  {
+   "dex": 238,
+   "id": "smoochum"
+  },
+  {
+   "dex": 239,
+   "id": "elekid"
+  },
+  {
+   "dex": 240,
+   "id": "magby"
+  },
+  {
+   "dex": 298,
+   "id": "azurill"
+  },
+  {
+   "dex": 360,
+   "id": "wynaut"
+  },
+  {
+   "dex": 406,
+   "id": "budew"
+  },
+  {
+   "dex": 433,
+   "id": "chingling"
+  },
+  {
+   "dex": 438,
+   "id": "bonsly"
+  },
+  {
+   "dex": 439,
+   "id": "mime-jr"
+  },
+  {
+   "dex": 440,
+   "id": "happiny"
+  },
+  {
+   "dex": 446,
+   "id": "munchlax"
+  },
+  {
+   "dex": 447,
+   "id": "riolu"
+  },
+  {
+   "dex": 458,
+   "id": "mantyke"
+  }
+ ]
+}

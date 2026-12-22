@@ -1,0 +1,4278 @@
+{
+ "_header": {
+  "source": "PokeAPI data CSVs (github.com/PokeAPI/pokeapi data/v2/csv: moves, move_changelog, pokemon_moves, pokemon): Gen V B/W + B2/W2 level-up, TM and HM learnsets of the 200 Conquest species; names are the dataset identifiers title-cased",
+  "date": "2026-11-14",
+  "method": "authoring script over three single-file downloads (no scraping); numeric / factual fields only",
+  "notes": "Excludes moves the ROM already has (matched by normalised name). Tutor and egg moves not counted. Type / power / accuracy are Gen V values (current dataset values reverted with move_changelog.csv)."
+ },
+ "summary": {
+  "moves_learnable_by_the_200_species": 449,
+  "already_in_rom_143": 122,
+  "inventory": 327,
+  "by_adaptation": {
+   "none": 128,
+   "status": 133,
+   "aoe_shape": 18,
+   "zone": 21,
+   "special_effect": 27
+  },
+  "by_category": {
+   "status": 154,
+   "physical": 108,
+   "special": 65
+  }
+ },
+ "data": [
+  {
+   "id": "pay-day",
+   "name": "Pay Day",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "fire-punch",
+   "name": "Fire Punch",
+   "type": "Fire",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "ice-punch",
+   "name": "Ice Punch",
+   "type": "Ice",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "thunder-punch",
+   "name": "Thunder Punch",
+   "type": "Electric",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "scratch",
+   "name": "Scratch",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 24,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "guillotine",
+   "name": "Guillotine",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 30,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "razor-wind",
+   "name": "Razor Wind",
+   "type": "Normal",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "swords-dance",
+   "name": "Swords Dance",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 18,
+    "tm": 52
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "cut",
+   "name": "Cut",
+   "type": "Normal",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 95,
+   "learners": {
+    "level": 0,
+    "tm": 88
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "gust",
+   "name": "Gust",
+   "type": "Flying",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "whirlwind",
+   "name": "Whirlwind",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "fly",
+   "name": "Fly",
+   "type": "Flying",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 95,
+   "learners": {
+    "level": 1,
+    "tm": 18
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "bind",
+   "name": "Bind",
+   "type": "Normal",
+   "category": "physical",
+   "power": 15,
+   "accuracy": 85,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "slam",
+   "name": "Slam",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 75,
+   "learners": {
+    "level": 18,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "stomp",
+   "name": "Stomp",
+   "type": "Normal",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "double-kick",
+   "name": "Double Kick",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "sand-attack",
+   "name": "Sand Attack",
+   "type": "Ground",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 19,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "horn-attack",
+   "name": "Horn Attack",
+   "type": "Normal",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "fury-attack",
+   "name": "Fury Attack",
+   "type": "Normal",
+   "category": "physical",
+   "power": 15,
+   "accuracy": 85,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "horn-drill",
+   "name": "Horn Drill",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 30,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "wrap",
+   "name": "Wrap",
+   "type": "Normal",
+   "category": "physical",
+   "power": 15,
+   "accuracy": 90,
+   "learners": {
+    "level": 10,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "take-down",
+   "name": "Take Down",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 85,
+   "learners": {
+    "level": 32,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "thrash",
+   "name": "Thrash",
+   "type": "Normal",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "learners": {
+    "level": 15,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "double-edge",
+   "name": "Double Edge",
+   "type": "Normal",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "learners": {
+    "level": 15,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "tail-whip",
+   "name": "Tail Whip",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 25,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "pin-missile",
+   "name": "Pin Missile",
+   "type": "Bug",
+   "category": "physical",
+   "power": 14,
+   "accuracy": 85,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "leer",
+   "name": "Leer",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 61,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "growl",
+   "name": "Growl",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 33,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "roar",
+   "name": "Roar",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 12,
+    "tm": 60
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "sing",
+   "name": "Sing",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 55,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "supersonic",
+   "name": "Supersonic",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 55,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "disable",
+   "name": "Disable",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "acid",
+   "name": "Acid",
+   "type": "Poison",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "mist",
+   "name": "Mist",
+   "type": "Ice",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "surf",
+   "name": "Surf",
+   "type": "Water",
+   "category": "special",
+   "power": 95,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 36
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "aurora-beam",
+   "name": "Aurora Beam",
+   "type": "Ice",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "hyper-beam",
+   "name": "Hyper Beam",
+   "type": "Normal",
+   "category": "special",
+   "power": 150,
+   "accuracy": 90,
+   "learners": {
+    "level": 12,
+    "tm": 102
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "peck",
+   "name": "Peck",
+   "type": "Flying",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "drill-peck",
+   "name": "Drill Peck",
+   "type": "Flying",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "submission",
+   "name": "Submission",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 80,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "counter",
+   "name": "Counter",
+   "type": "Fighting",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "seismic-toss",
+   "name": "Seismic Toss",
+   "type": "Fighting",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "strength",
+   "name": "Strength",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 111
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "leech-seed",
+   "name": "Leech Seed",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": 90,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "growth",
+   "name": "Growth",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "solar-beam",
+   "name": "Solar Beam",
+   "type": "Grass",
+   "category": "special",
+   "power": 120,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 50
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "poison-powder",
+   "name": "Poison Powder",
+   "type": "Poison",
+   "category": "status",
+   "power": null,
+   "accuracy": 75,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "stun-spore",
+   "name": "Stun Spore",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": 75,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "sleep-powder",
+   "name": "Sleep Powder",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": 75,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "string-shot",
+   "name": "String Shot",
+   "type": "Bug",
+   "category": "status",
+   "power": null,
+   "accuracy": 95,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "thunder-wave",
+   "name": "Thunder Wave",
+   "type": "Electric",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 13,
+    "tm": 60
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "rock-throw",
+   "name": "Rock Throw",
+   "type": "Rock",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 90,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "earthquake",
+   "name": "Earthquake",
+   "type": "Ground",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 100,
+   "learners": {
+    "level": 14,
+    "tm": 69
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "fissure",
+   "name": "Fissure",
+   "type": "Ground",
+   "category": "physical",
+   "power": null,
+   "accuracy": 30,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "toxic",
+   "name": "Toxic",
+   "type": "Poison",
+   "category": "status",
+   "power": null,
+   "accuracy": 90,
+   "learners": {
+    "level": 3,
+    "tm": 198
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "agility",
+   "name": "Agility",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 28,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "rage",
+   "name": "Rage",
+   "type": "Normal",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "night-shade",
+   "name": "Night Shade",
+   "type": "Ghost",
+   "category": "special",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "mimic",
+   "name": "Mimic",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "screech",
+   "name": "Screech",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 85,
+   "learners": {
+    "level": 24,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "double-team",
+   "name": "Double Team",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 13,
+    "tm": 198
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "recover",
+   "name": "Recover",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "harden",
+   "name": "Harden",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 10,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "minimize",
+   "name": "Minimize",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "smokescreen",
+   "name": "Smokescreen",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "confuse-ray",
+   "name": "Confuse Ray",
+   "type": "Ghost",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 20,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "defense-curl",
+   "name": "Defense Curl",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 16,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "barrier",
+   "name": "Barrier",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "light-screen",
+   "name": "Light Screen",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 64
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "haze",
+   "name": "Haze",
+   "type": "Ice",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "reflect",
+   "name": "Reflect",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 36
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "focus-energy",
+   "name": "Focus Energy",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 17,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "bide",
+   "name": "Bide",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "metronome",
+   "name": "Metronome",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "self-destruct",
+   "name": "Self Destruct",
+   "type": "Normal",
+   "category": "physical",
+   "power": 200,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "smog",
+   "name": "Smog",
+   "type": "Poison",
+   "category": "special",
+   "power": 20,
+   "accuracy": 70,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "waterfall",
+   "name": "Waterfall",
+   "type": "Water",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 22
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "type": "Normal",
+   "category": "special",
+   "power": 60,
+   "accuracy": null,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "constrict",
+   "name": "Constrict",
+   "type": "Normal",
+   "category": "physical",
+   "power": 10,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "amnesia",
+   "name": "Amnesia",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 12,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "kinesis",
+   "name": "Kinesis",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": 80,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "glare",
+   "name": "Glare",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 90,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "leech-life",
+   "name": "Leech Life",
+   "type": "Bug",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 79
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "psywave",
+   "name": "Psywave",
+   "type": "Psychic",
+   "category": "special",
+   "power": null,
+   "accuracy": 80,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "acid-armor",
+   "name": "Acid Armor",
+   "type": "Poison",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "explosion",
+   "name": "Explosion",
+   "type": "Normal",
+   "category": "physical",
+   "power": 250,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 16
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "rest",
+   "name": "Rest",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 9,
+    "tm": 198
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "tri-attack",
+   "name": "Tri Attack",
+   "type": "Normal",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "super-fang",
+   "name": "Super Fang",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 90,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "substitute",
+   "name": "Substitute",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 0,
+    "tm": 198
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "thief",
+   "name": "Thief",
+   "type": "Dark",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 81
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "spider-web",
+   "name": "Spider Web",
+   "type": "Bug",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "mind-reader",
+   "name": "Mind Reader",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "nightmare",
+   "name": "Nightmare",
+   "type": "Ghost",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "snore",
+   "name": "Snore",
+   "type": "Normal",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "curse",
+   "name": "Curse",
+   "type": "Ghost",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 14,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "cotton-spore",
+   "name": "Cotton Spore",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "reversal",
+   "name": "Reversal",
+   "type": "Fighting",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "spite",
+   "name": "Spite",
+   "type": "Ghost",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "protect",
+   "name": "Protect",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 16,
+    "tm": 198
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "mach-punch",
+   "name": "Mach Punch",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "scary-face",
+   "name": "Scary Face",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 43,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "sweet-kiss",
+   "name": "Sweet Kiss",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 75,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "belly-drum",
+   "name": "Belly Drum",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "spikes",
+   "name": "Spikes",
+   "type": "Ground",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "zap-cannon",
+   "name": "Zap Cannon",
+   "type": "Electric",
+   "category": "special",
+   "power": 120,
+   "accuracy": 50,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "foresight",
+   "name": "Foresight",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "destiny-bond",
+   "name": "Destiny Bond",
+   "type": "Ghost",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "perish-song",
+   "name": "Perish Song",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "detect",
+   "name": "Detect",
+   "type": "Fighting",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "bone-rush",
+   "name": "Bone Rush",
+   "type": "Ground",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 90,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "lock-on",
+   "name": "Lock On",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "sandstorm",
+   "name": "Sandstorm",
+   "type": "Rock",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 16,
+    "tm": 47
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "giga-drain",
+   "name": "Giga Drain",
+   "type": "Grass",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "endure",
+   "name": "Endure",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "charm",
+   "name": "Charm",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 11,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "rollout",
+   "name": "Rollout",
+   "type": "Rock",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 90,
+   "learners": {
+    "level": 13,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "false-swipe",
+   "name": "False Swipe",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 9,
+    "tm": 23
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "swagger",
+   "name": "Swagger",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 90,
+   "learners": {
+    "level": 17,
+    "tm": 198
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "mean-look",
+   "name": "Mean Look",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 11,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "attract",
+   "name": "Attract",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 184
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "sleep-talk",
+   "name": "Sleep Talk",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "heal-bell",
+   "name": "Heal Bell",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "return",
+   "name": "Return",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 198
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "frustration",
+   "name": "Frustration",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 198
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "safeguard",
+   "name": "Safeguard",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 60
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "pain-split",
+   "name": "Pain Split",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "dynamic-punch",
+   "name": "Dynamic Punch",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 50,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "megahorn",
+   "name": "Megahorn",
+   "type": "Bug",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 85,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "dragon-breath",
+   "name": "Dragon Breath",
+   "type": "Dragon",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "baton-pass",
+   "name": "Baton Pass",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "encore",
+   "name": "Encore",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "pursuit",
+   "name": "Pursuit",
+   "type": "Dark",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 25,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "rapid-spin",
+   "name": "Rapid Spin",
+   "type": "Normal",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "sweet-scent",
+   "name": "Sweet Scent",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "vital-throw",
+   "name": "Vital Throw",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 70,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "morning-sun",
+   "name": "Morning Sun",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "synthesis",
+   "name": "Synthesis",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "moonlight",
+   "name": "Moonlight",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "hidden-power",
+   "name": "Hidden Power",
+   "type": "Normal",
+   "category": "special",
+   "power": 1,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 198
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "twister",
+   "name": "Twister",
+   "type": "Dragon",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "rain-dance",
+   "name": "Rain Dance",
+   "type": "Water",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 143
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "sunny-day",
+   "name": "Sunny Day",
+   "type": "Fire",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 147
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "mirror-coat",
+   "name": "Mirror Coat",
+   "type": "Psychic",
+   "category": "special",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "psych-up",
+   "name": "Psych Up",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 55
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "extreme-speed",
+   "name": "Extreme Speed",
+   "type": "Normal",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "ancient-power",
+   "name": "Ancient Power",
+   "type": "Rock",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 11,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "rock-smash",
+   "name": "Rock Smash",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 126
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "whirlpool",
+   "name": "Whirlpool",
+   "type": "Water",
+   "category": "special",
+   "power": 35,
+   "accuracy": 85,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "beat-up",
+   "name": "Beat Up",
+   "type": "Dark",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "fake-out",
+   "name": "Fake Out",
+   "type": "Normal",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "uproar",
+   "name": "Uproar",
+   "type": "Normal",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "stockpile",
+   "name": "Stockpile",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "spit-up",
+   "name": "Spit Up",
+   "type": "Normal",
+   "category": "special",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "swallow",
+   "name": "Swallow",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "heat-wave",
+   "name": "Heat Wave",
+   "type": "Fire",
+   "category": "special",
+   "power": 100,
+   "accuracy": 90,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "hail",
+   "name": "Hail",
+   "type": "Ice",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 10,
+    "tm": 30
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "torment",
+   "name": "Torment",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 10,
+    "tm": 73
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "flatter",
+   "name": "Flatter",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "will-o-wisp",
+   "name": "Will O Wisp",
+   "type": "Fire",
+   "category": "status",
+   "power": null,
+   "accuracy": 75,
+   "learners": {
+    "level": 5,
+    "tm": 37
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "memento",
+   "name": "Memento",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "facade",
+   "name": "Facade",
+   "type": "Normal",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 198
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "focus-punch",
+   "name": "Focus Punch",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 150,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "charge",
+   "name": "Charge",
+   "type": "Electric",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "taunt",
+   "name": "Taunt",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 19,
+    "tm": 93
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "helping-hand",
+   "name": "Helping Hand",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 16,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "trick",
+   "name": "Trick",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "role-play",
+   "name": "Role Play",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "wish",
+   "name": "Wish",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "ingrain",
+   "name": "Ingrain",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "recycle",
+   "name": "Recycle",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "revenge",
+   "name": "Revenge",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "brick-break",
+   "name": "Brick Break",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 78
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "yawn",
+   "name": "Yawn",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "knock-off",
+   "name": "Knock Off",
+   "type": "Dark",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "endeavor",
+   "name": "Endeavor",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "eruption",
+   "name": "Eruption",
+   "type": "Fire",
+   "category": "special",
+   "power": 150,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "imprison",
+   "name": "Imprison",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 10,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "refresh",
+   "name": "Refresh",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "grudge",
+   "name": "Grudge",
+   "type": "Ghost",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "snatch",
+   "name": "Snatch",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "secret-power",
+   "name": "Secret Power",
+   "type": "Normal",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "dive",
+   "name": "Dive",
+   "type": "Water",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 20
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "arm-thrust",
+   "name": "Arm Thrust",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 15,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "teeter-dance",
+   "name": "Teeter Dance",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "mud-sport",
+   "name": "Mud Sport",
+   "type": "Ground",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "slack-off",
+   "name": "Slack Off",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "crush-claw",
+   "name": "Crush Claw",
+   "type": "Normal",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 95,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "aromatherapy",
+   "name": "Aromatherapy",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "fake-tears",
+   "name": "Fake Tears",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "air-cutter",
+   "name": "Air Cutter",
+   "type": "Flying",
+   "category": "special",
+   "power": 55,
+   "accuracy": 95,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "overheat",
+   "name": "Overheat",
+   "type": "Fire",
+   "category": "special",
+   "power": 140,
+   "accuracy": 90,
+   "learners": {
+    "level": 4,
+    "tm": 25
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "odor-sleuth",
+   "name": "Odor Sleuth",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "silver-wind",
+   "name": "Silver Wind",
+   "type": "Bug",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "metal-sound",
+   "name": "Metal Sound",
+   "type": "Steel",
+   "category": "status",
+   "power": null,
+   "accuracy": 85,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "grass-whistle",
+   "name": "Grass Whistle",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": 55,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "tickle",
+   "name": "Tickle",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "cosmic-power",
+   "name": "Cosmic Power",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "signal-beam",
+   "name": "Signal Beam",
+   "type": "Bug",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "shadow-punch",
+   "name": "Shadow Punch",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 60,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "extrasensory",
+   "name": "Extrasensory",
+   "type": "Psychic",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "sand-tomb",
+   "name": "Sand Tomb",
+   "type": "Ground",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 85,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "sheer-cold",
+   "name": "Sheer Cold",
+   "type": "Ice",
+   "category": "special",
+   "power": null,
+   "accuracy": 30,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "muddy-water",
+   "name": "Muddy Water",
+   "type": "Water",
+   "category": "special",
+   "power": 95,
+   "accuracy": 85,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "bullet-seed",
+   "name": "Bullet Seed",
+   "type": "Grass",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "aerial-ace",
+   "name": "Aerial Ace",
+   "type": "Flying",
+   "category": "physical",
+   "power": 60,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 74
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "iron-defense",
+   "name": "Iron Defense",
+   "type": "Steel",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 17,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "block",
+   "name": "Block",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "bulk-up",
+   "name": "Bulk Up",
+   "type": "Fighting",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 26
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "mud-shot",
+   "name": "Mud Shot",
+   "type": "Ground",
+   "category": "special",
+   "power": 55,
+   "accuracy": 95,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "covet",
+   "name": "Covet",
+   "type": "Normal",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "magical-leaf",
+   "name": "Magical Leaf",
+   "type": "Grass",
+   "category": "special",
+   "power": 60,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "water-sport",
+   "name": "Water Sport",
+   "type": "Water",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "calm-mind",
+   "name": "Calm Mind",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 7,
+    "tm": 46
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "dragon-dance",
+   "name": "Dragon Dance",
+   "type": "Dragon",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "shock-wave",
+   "name": "Shock Wave",
+   "type": "Electric",
+   "category": "special",
+   "power": 60,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "roost",
+   "name": "Roost",
+   "type": "Flying",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "gravity",
+   "name": "Gravity",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "miracle-eye",
+   "name": "Miracle Eye",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "hammer-arm",
+   "name": "Hammer Arm",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 90,
+   "learners": {
+    "level": 10,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "healing-wish",
+   "name": "Healing Wish",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "natural-gift",
+   "name": "Natural Gift",
+   "type": "Normal",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "feint",
+   "name": "Feint",
+   "type": "Normal",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 100,
+   "learners": {
+    "level": 10,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "pluck",
+   "name": "Pluck",
+   "type": "Flying",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 14
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "tailwind",
+   "name": "Tailwind",
+   "type": "Flying",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "acupressure",
+   "name": "Acupressure",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "metal-burst",
+   "name": "Metal Burst",
+   "type": "Steel",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "u-turn",
+   "name": "U Turn",
+   "type": "Bug",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 28
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "close-combat",
+   "name": "Close Combat",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "payback",
+   "name": "Payback",
+   "type": "Dark",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "learners": {
+    "level": 16,
+    "tm": 83
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "embargo",
+   "name": "Embargo",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 11,
+    "tm": 34
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "fling",
+   "name": "Fling",
+   "type": "Dark",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 101
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "trump-card",
+   "name": "Trump Card",
+   "type": "Normal",
+   "category": "special",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "heal-block",
+   "name": "Heal Block",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "wring-out",
+   "name": "Wring Out",
+   "type": "Normal",
+   "category": "special",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "gastro-acid",
+   "name": "Gastro Acid",
+   "type": "Poison",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "lucky-chant",
+   "name": "Lucky Chant",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "me-first",
+   "name": "Me First",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "copycat",
+   "name": "Copycat",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "power-swap",
+   "name": "Power Swap",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "guard-swap",
+   "name": "Guard Swap",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "punishment",
+   "name": "Punishment",
+   "type": "Dark",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "last-resort",
+   "name": "Last Resort",
+   "type": "Normal",
+   "category": "physical",
+   "power": 140,
+   "accuracy": 100,
+   "learners": {
+    "level": 12,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "sucker-punch",
+   "name": "Sucker Punch",
+   "type": "Dark",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "toxic-spikes",
+   "name": "Toxic Spikes",
+   "type": "Poison",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "aqua-ring",
+   "name": "Aqua Ring",
+   "type": "Water",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "magnet-rise",
+   "name": "Magnet Rise",
+   "type": "Electric",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "flare-blitz",
+   "name": "Flare Blitz",
+   "type": "Fire",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "rock-polish",
+   "name": "Rock Polish",
+   "type": "Rock",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 26
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "dark-pulse",
+   "name": "Dark Pulse",
+   "type": "Dark",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "seed-bomb",
+   "name": "Seed Bomb",
+   "type": "Grass",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "air-slash",
+   "name": "Air Slash",
+   "type": "Flying",
+   "category": "special",
+   "power": 75,
+   "accuracy": 95,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "bug-buzz",
+   "name": "Bug Buzz",
+   "type": "Bug",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "power-gem",
+   "name": "Power Gem",
+   "type": "Rock",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 8,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "vacuum-wave",
+   "name": "Vacuum Wave",
+   "type": "Fighting",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "focus-blast",
+   "name": "Focus Blast",
+   "type": "Fighting",
+   "category": "special",
+   "power": 120,
+   "accuracy": 70,
+   "learners": {
+    "level": 0,
+    "tm": 54
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "energy-ball",
+   "name": "Energy Ball",
+   "type": "Grass",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 39
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "switcheroo",
+   "name": "Switcheroo",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "giga-impact",
+   "name": "Giga Impact",
+   "type": "Normal",
+   "category": "physical",
+   "power": 150,
+   "accuracy": 90,
+   "learners": {
+    "level": 5,
+    "tm": 98
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "nasty-plot",
+   "name": "Nasty Plot",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 11,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "ice-shard",
+   "name": "Ice Shard",
+   "type": "Ice",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "shadow-claw",
+   "name": "Shadow Claw",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 52
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "thunder-fang",
+   "name": "Thunder Fang",
+   "type": "Electric",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 95,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "ice-fang",
+   "name": "Ice Fang",
+   "type": "Ice",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 95,
+   "learners": {
+    "level": 9,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "zen-headbutt",
+   "name": "Zen Headbutt",
+   "type": "Psychic",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 90,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "mirror-shot",
+   "name": "Mirror Shot",
+   "type": "Steel",
+   "category": "special",
+   "power": 65,
+   "accuracy": 85,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "rock-climb",
+   "name": "Rock Climb",
+   "type": "Normal",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 85,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "defog",
+   "name": "Defog",
+   "type": "Flying",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "trick-room",
+   "name": "Trick Room",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 0,
+    "tm": 31
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "lava-plume",
+   "name": "Lava Plume",
+   "type": "Fire",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "power-whip",
+   "name": "Power Whip",
+   "type": "Grass",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 85,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "gunk-shot",
+   "name": "Gunk Shot",
+   "type": "Poison",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 70,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "captivate",
+   "name": "Captivate",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "stealth-rock",
+   "name": "Stealth Rock",
+   "type": "Rock",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "grass-knot",
+   "name": "Grass Knot",
+   "type": "Grass",
+   "category": "special",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 77
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "charge-beam",
+   "name": "Charge Beam",
+   "type": "Electric",
+   "category": "special",
+   "power": 50,
+   "accuracy": 90,
+   "learners": {
+    "level": 1,
+    "tm": 46
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "aqua-jet",
+   "name": "Aqua Jet",
+   "type": "Water",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "head-smash",
+   "name": "Head Smash",
+   "type": "Rock",
+   "category": "physical",
+   "power": 150,
+   "accuracy": 80,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "double-hit",
+   "name": "Double Hit",
+   "type": "Normal",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 90,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "ominous-wind",
+   "name": "Ominous Wind",
+   "type": "Ghost",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "hone-claws",
+   "name": "Hone Claws",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 9,
+    "tm": 58
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "wide-guard",
+   "name": "Wide Guard",
+   "type": "Rock",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "autotomize",
+   "name": "Autotomize",
+   "type": "Steel",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "rage-powder",
+   "name": "Rage Powder",
+   "type": "Bug",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "telekinesis",
+   "name": "Telekinesis",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 35
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "magic-room",
+   "name": "Magic Room",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "smack-down",
+   "name": "Smack Down",
+   "type": "Rock",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 29
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "sludge-wave",
+   "name": "Sludge Wave",
+   "type": "Poison",
+   "category": "special",
+   "power": 95,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 6
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "quiver-dance",
+   "name": "Quiver Dance",
+   "type": "Bug",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "heavy-slam",
+   "name": "Heavy Slam",
+   "type": "Steel",
+   "category": "physical",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "synchronoise",
+   "name": "Synchronoise",
+   "type": "Psychic",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "flame-charge",
+   "name": "Flame Charge",
+   "type": "Fire",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "learners": {
+    "level": 6,
+    "tm": 22
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "type": "Poison",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "low-sweep",
+   "name": "Low Sweep",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 35
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "acid-spray",
+   "name": "Acid Spray",
+   "type": "Poison",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "simple-beam",
+   "name": "Simple Beam",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "entrainment",
+   "name": "Entrainment",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "after-you",
+   "name": "After You",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "round",
+   "name": "Round",
+   "type": "Normal",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 198
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "echoed-voice",
+   "name": "Echoed Voice",
+   "type": "Normal",
+   "category": "special",
+   "power": 40,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 56
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "chip-away",
+   "name": "Chip Away",
+   "type": "Normal",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 13,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "stored-power",
+   "name": "Stored Power",
+   "type": "Psychic",
+   "category": "special",
+   "power": 20,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "quick-guard",
+   "name": "Quick Guard",
+   "type": "Fighting",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "zone"
+  },
+  {
+   "id": "ally-switch",
+   "name": "Ally Switch",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 2,
+    "tm": 7
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "scald",
+   "name": "Scald",
+   "type": "Water",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 14
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "heal-pulse",
+   "name": "Heal Pulse",
+   "type": "Psychic",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 7,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "quash",
+   "name": "Quash",
+   "type": "Dark",
+   "category": "status",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 0,
+    "tm": 5
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "acrobatics",
+   "name": "Acrobatics",
+   "type": "Flying",
+   "category": "physical",
+   "power": 55,
+   "accuracy": 100,
+   "learners": {
+    "level": 10,
+    "tm": 23
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "retaliate",
+   "name": "Retaliate",
+   "type": "Normal",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 58
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "final-gambit",
+   "name": "Final Gambit",
+   "type": "Fighting",
+   "category": "special",
+   "power": null,
+   "accuracy": 100,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "special_effect"
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "type": "Fire",
+   "category": "special",
+   "power": 100,
+   "accuracy": 50,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "struggle-bug",
+   "name": "Struggle Bug",
+   "type": "Bug",
+   "category": "special",
+   "power": 30,
+   "accuracy": 100,
+   "learners": {
+    "level": 2,
+    "tm": 19
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "frost-breath",
+   "name": "Frost Breath",
+   "type": "Ice",
+   "category": "special",
+   "power": 40,
+   "accuracy": 90,
+   "learners": {
+    "level": 0,
+    "tm": 11
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "work-up",
+   "name": "Work Up",
+   "type": "Normal",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 6,
+    "tm": 55
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "electroweb",
+   "name": "Electroweb",
+   "type": "Electric",
+   "category": "special",
+   "power": 55,
+   "accuracy": 95,
+   "learners": {
+    "level": 2,
+    "tm": 0
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "wild-charge",
+   "name": "Wild Charge",
+   "type": "Electric",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "learners": {
+    "level": 5,
+    "tm": 26
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "dual-chop",
+   "name": "Dual Chop",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 90,
+   "learners": {
+    "level": 5,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "razor-shell",
+   "name": "Razor Shell",
+   "type": "Water",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 95,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "leaf-tornado",
+   "name": "Leaf Tornado",
+   "type": "Grass",
+   "category": "special",
+   "power": 65,
+   "accuracy": 90,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "steamroller",
+   "name": "Steamroller",
+   "type": "Bug",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "learners": {
+    "level": 3,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "cotton-guard",
+   "name": "Cotton Guard",
+   "type": "Grass",
+   "category": "status",
+   "power": null,
+   "accuracy": null,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "status"
+  },
+  {
+   "id": "hurricane",
+   "name": "Hurricane",
+   "type": "Flying",
+   "category": "special",
+   "power": 120,
+   "accuracy": 70,
+   "learners": {
+    "level": 4,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "snarl",
+   "name": "Snarl",
+   "type": "Dark",
+   "category": "special",
+   "power": 55,
+   "accuracy": 95,
+   "learners": {
+    "level": 0,
+    "tm": 21
+   },
+   "adaptation": "aoe_shape"
+  },
+  {
+   "id": "fusion-flare",
+   "name": "Fusion Flare",
+   "type": "Fire",
+   "category": "special",
+   "power": 100,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  },
+  {
+   "id": "fusion-bolt",
+   "name": "Fusion Bolt",
+   "type": "Electric",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 100,
+   "learners": {
+    "level": 1,
+    "tm": 0
+   },
+   "adaptation": "none"
+  }
+ ]
+}

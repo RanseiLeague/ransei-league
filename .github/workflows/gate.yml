@@ -1,0 +1,41 @@
+# Public CI (written into the public repo by tools/export_release.py). Three jobs: identity, gate (keyed, needs the GATE_KEY secret), canary.
+name: gate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: Every commit and tag carries only the project identity, in UTC
+        run: |
+          set -e
+          bad=$(git log --all --format='%an|%ae|%cn|%ce' | sort -u | grep -v -x 'Ransei League|contact@ranseileague.com|Ransei League|contact@ranseileague.com' || true)
+          test -z "$bad" || { echo "unexpected identity in history"; exit 1; }
+          bad=$(git log --all --format='%ad|%cd' --date=iso-strict | grep -v -E '(\+00:00|Z)\|.*(\+00:00|Z)$' || true)
+          test -z "$bad" || { echo "a commit date is not UTC"; exit 1; }
+          test "$(git rev-list --all --count)" = "$(git tag --list 'v*' | wc -l | tr -d ' ')" || { echo "commits and release tags differ"; exit 1; }
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with:
+          node-version: '24'
+      - name: Path, type, size, secrets, closure, keyed name scan, tests (no ROM data here)
+        env:
+          GATE_KEY: ${{ secrets.GATE_KEY }}
+        run: python3 tools/public_gate/run.py
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+      - name: The gate catches planted bad input (synthetic key, no secrets)
+        run: python3 tools/test_public_gate.py

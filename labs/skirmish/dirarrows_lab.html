@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction arrows lab</title>
+<style>
+ html,body{margin:0;background:#14161b;color:#e6e8ee;font:13px/1.4 system-ui,sans-serif}
+ header{padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #2c303b}
+ button{font:inherit;color:inherit;background:#262a35;border:1px solid #3a3f4d;border-radius:5px;padding:4px 10px;cursor:pointer}
+ button.on{border-color:#e8b14a;background:#3a3220}
+ label{display:flex;gap:6px;align-items:center}
+ main{padding:16px}canvas{display:block;border:1px solid #2c303b;background:#2d4a3a;touch-action:none}
+ #note{max-width:760px;color:#9097a6;font-size:12px;margin-top:10px}#err{color:#f88;padding:0 16px}
+</style></head><body>
+<header><b>Direction arrows lab</b><span id="vars"></span>
+ <label>Yaw <input id="yaw" type="range" min="-180" max="180" value="0"><output id="yawo"></output></label>
+ <label>Tilt <input id="tilt" type="range" min="15" max="90" value="50"><output id="tilto"></output></label>
+ <label>Radius <input id="rad" type="range" min="10" max="30" value="19"><output id="rado"></output></label>
+ <label>Scale <input id="k" type="range" min="2" max="8" value="4"></label>
+ <button id="spin">Auto-orbit</button></header>
+<div id="err"></div>
+<main><canvas id="c" width="720" height="520"></canvas>
+<div id="note">Drag on the board to orbit. Click an arrow (or press arrow keys) to choose; grey = no target (here: N and E hold enemies).
+A = shipped pass: each direction snaps to one of the original's four fixed arrowheads. B = same art rotated to the true on-screen direction, kept on a circle.
+C = rotated and placed by the true projection of the neighbour cell (foreshortens with tilt like a ground decal). Original art is for the 4 fixed views; B / C are modern options.</div></main>
+<script type="module" src="dirarrows_lab.js"></script></body></html>

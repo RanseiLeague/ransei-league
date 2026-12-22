@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "note": "Telemetry schema v2 = v1 plus move numbers (docs/TELEMETRY_SCHEMA_V2.md). Shared by the Worker and the client; the client keeps an identical copy (labs/shared/telemetry/schema.v2.json) and a test fails when they differ.",
+  "diff": ["easy", "normal", "hard"],
+  "rules": ["levels", "classic"],
+  "end": ["won", "lost", "abandoned"],
+  "kinds": ["trainer", "gym", "elite", "champion", "event"],
+  "limits": {
+    "maxBytes": 32768,
+    "maxBattles": 120,
+    "maxArmy": 6,
+    "levelMin": 1, "levelMax": 100,
+    "turnsMin": 1, "turnsMax": 300,
+    "slotMax": 999,
+    "warriorsMax": 999,
+    "typeCount": 18,
+    "typeIdMax": 17,
+    "buildMaxLen": 16,
+    "packMax": 100000,
+    "moveIdMax": 1023,
+    "movesPerBattle": 24,
+    "movesPerUnit": 4,
+    "knownUnitsMax": 24,
+    "usesMax": 2000,
+    "damageMax": 99999
+  }
+}

@@ -1,0 +1,571 @@
+{
+ "version": 1,
+ "note": "Layout rules of the Map Builder generator (design choice, not ROM): ranges measured on the 23 family arenas 32..38 by a local measuring script (aggregate numbers only). lo..hi observed, p10..p90 typical;",
+ "source": [
+  "32_00",
+  "32_01",
+  "32_02",
+  "32_03",
+  "32_04",
+  "33_00",
+  "33_01",
+  "33_02",
+  "34_00",
+  "34_01",
+  "34_02",
+  "35_00",
+  "35_01",
+  "35_02",
+  "36_00",
+  "36_01",
+  "36_02",
+  "37_00",
+  "37_01",
+  "37_02",
+  "38_00",
+  "38_01",
+  "38_02"
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "name": "island footprint",
+   "metric": "playable",
+   "n": 23,
+   "lo": 41,
+   "p10": 43,
+   "p90": 81,
+   "hi": 81
+  },
+  {
+   "id": "R1",
+   "name": "island footprint",
+   "metric": "bboxFill",
+   "n": 23,
+   "lo": 0.654,
+   "p10": 0.753,
+   "p90": 1,
+   "hi": 1
+  },
+  {
+   "id": "R1",
+   "name": "island footprint",
+   "metric": "outline",
+   "n": 23,
+   "lo": 1,
+   "p10": 1,
+   "p90": 1.87,
+   "hi": 2.88
+  },
+  {
+   "id": "R2",
+   "name": "relief",
+   "metric": "hLevels",
+   "n": 23,
+   "lo": 2,
+   "p10": 4,
+   "p90": 13,
+   "hi": 20
+  },
+  {
+   "id": "R2",
+   "name": "relief",
+   "metric": "hRange",
+   "n": 23,
+   "lo": 1.5,
+   "p10": 3,
+   "p90": 12,
+   "hi": 20
+  },
+  {
+   "id": "R2",
+   "name": "relief",
+   "metric": "plateauMaxFrac",
+   "n": 23,
+   "lo": 0.082,
+   "p10": 0.125,
+   "p90": 0.667,
+   "hi": 0.831
+  },
+  {
+   "id": "R2",
+   "name": "relief",
+   "metric": "flatFrac",
+   "n": 23,
+   "lo": 0.245,
+   "p10": 0.375,
+   "p90": 1,
+   "hi": 1
+  },
+  {
+   "id": "R3",
+   "name": "cliffs and slopes",
+   "metric": "cliffFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.12,
+   "hi": 0.272
+  },
+  {
+   "id": "R3",
+   "name": "cliffs and slopes",
+   "metric": "slopeFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.296,
+   "hi": 0.755
+  },
+  {
+   "id": "R3",
+   "name": "cliffs and slopes",
+   "metric": "changeFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.441,
+   "hi": 0.845
+  },
+  {
+   "id": "R5",
+   "name": "start zones are edge strips",
+   "metric": "zoneLong",
+   "n": 23,
+   "lo": 4,
+   "p10": 5,
+   "p90": 8,
+   "hi": 9
+  },
+  {
+   "id": "R5",
+   "name": "start zones are edge strips",
+   "metric": "zoneRimDistMin",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0,
+   "hi": 0
+  },
+  {
+   "id": "R5",
+   "name": "start zones are edge strips",
+   "metric": "zoneFlatMin",
+   "n": 23,
+   "lo": 0,
+   "p10": 0.33,
+   "p90": 1,
+   "hi": 1
+  },
+  {
+   "id": "R5",
+   "name": "start zones are edge strips",
+   "metric": "zoneSymBest",
+   "n": 23,
+   "lo": 0,
+   "p10": 0.17,
+   "p90": 0.67,
+   "hi": 1
+  },
+  {
+   "id": "R6",
+   "name": "armies start close",
+   "metric": "zoneMinManhattan",
+   "n": 23,
+   "lo": 2,
+   "p10": 2,
+   "p90": 6,
+   "hi": 7
+  },
+  {
+   "id": "R6",
+   "name": "armies start close",
+   "metric": "pathLen",
+   "n": 23,
+   "lo": 2,
+   "p10": 4,
+   "p90": 7,
+   "hi": 11
+  },
+  {
+   "id": "R7",
+   "name": "fairness measured, not symmetry",
+   "metric": "reachRatio",
+   "n": 23,
+   "lo": 0.46,
+   "p10": 0.57,
+   "p90": 1,
+   "hi": 1
+  },
+  {
+   "id": "R7",
+   "name": "fairness measured, not symmetry",
+   "metric": "mapSymBest",
+   "n": 23,
+   "lo": 0.16,
+   "p10": 0.22,
+   "p90": 0.83,
+   "hi": 1
+  },
+  {
+   "id": "R7",
+   "name": "fairness measured, not symmetry",
+   "metric": "zoneDH",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 5,
+   "hi": 7.92
+  },
+  {
+   "id": "R8",
+   "name": "one connected walking area",
+   "metric": "connectedNum",
+   "weight": 2,
+   "n": 23,
+   "lo": 1,
+   "p10": 1,
+   "p90": 1,
+   "hi": 1
+  },
+  {
+   "id": "R8",
+   "name": "one connected walking area",
+   "metric": "walkComponents",
+   "weight": 2,
+   "n": 23,
+   "lo": 1,
+   "p10": 1,
+   "p90": 1,
+   "hi": 3
+  },
+  {
+   "id": "R8",
+   "name": "one connected walking area",
+   "metric": "deadCells",
+   "weight": 2,
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0,
+   "hi": 8
+  },
+  {
+   "id": "R8",
+   "name": "one connected walking area",
+   "metric": "deadEnds",
+   "weight": 2,
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 5,
+   "hi": 10
+  },
+  {
+   "id": "R9",
+   "name": "lanes and chokes",
+   "metric": "lanes",
+   "n": 23,
+   "lo": 1,
+   "p10": 1,
+   "p90": 6,
+   "hi": 6
+  },
+  {
+   "id": "R9",
+   "name": "lanes and chokes",
+   "metric": "chokeCells",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 3,
+   "hi": 9
+  },
+  {
+   "id": "R9",
+   "name": "lanes and chokes",
+   "metric": "width1Frac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.19,
+   "hi": 0.453
+  },
+  {
+   "id": "R10",
+   "name": "open middle",
+   "metric": "frontMid",
+   "n": 23,
+   "lo": 1,
+   "p10": 2,
+   "p90": 11,
+   "hi": 13
+  },
+  {
+   "id": "R11",
+   "name": "water is a thin feature",
+   "metric": "waterFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.235,
+   "hi": 0.328
+  },
+  {
+   "id": "R11",
+   "name": "water is a thin feature",
+   "metric": "holes",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 2,
+   "hi": 4
+  },
+  {
+   "id": "R11",
+   "name": "water is a thin feature",
+   "metric": "waterFrac",
+   "when": {
+    "metric": "waterFrac",
+    "gt": 0
+   },
+   "n": 11,
+   "lo": 0.078,
+   "p10": 0.098,
+   "p90": 0.328,
+   "hi": 0.328
+  },
+  {
+   "id": "R11",
+   "name": "water is a thin feature",
+   "metric": "waterMeanArea",
+   "when": {
+    "metric": "waterFrac",
+    "gt": 0
+   },
+   "n": 11,
+   "lo": 2,
+   "p10": 3,
+   "p90": 6.33,
+   "hi": 6.5
+  },
+  {
+   "id": "R11",
+   "name": "water is a thin feature",
+   "metric": "waterThick",
+   "when": {
+    "metric": "waterFrac",
+    "gt": 0
+   },
+   "n": 11,
+   "lo": 1,
+   "p10": 1,
+   "p90": 1.67,
+   "hi": 1.7
+  },
+  {
+   "id": "R11",
+   "name": "water is a thin feature",
+   "metric": "waterBodies",
+   "when": {
+    "metric": "waterFrac",
+    "gt": 0
+   },
+   "n": 11,
+   "lo": 1,
+   "p10": 2,
+   "p90": 4,
+   "hi": 7
+  },
+  {
+   "id": "R12",
+   "name": "ground mosaic and tones",
+   "metric": "surfBoundaryFrac",
+   "n": 23,
+   "lo": 0.234,
+   "p10": 0.336,
+   "p90": 0.672,
+   "hi": 0.718
+  },
+  {
+   "id": "R12",
+   "name": "ground mosaic and tones",
+   "metric": "surfBusy2x2",
+   "n": 23,
+   "lo": 0,
+   "p10": 0.146,
+   "p90": 0.667,
+   "hi": 0.722
+  },
+  {
+   "id": "R12",
+   "name": "ground mosaic and tones",
+   "metric": "toneTop",
+   "n": 23,
+   "lo": 0.344,
+   "p10": 0.39,
+   "p90": 0.865,
+   "hi": 1
+  },
+  {
+   "id": "R12",
+   "name": "ground mosaic and tones",
+   "metric": "toneBoundaryFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.555,
+   "hi": 0.672
+  },
+  {
+   "id": "R12",
+   "name": "ground mosaic and tones",
+   "metric": "tones",
+   "n": 23,
+   "lo": 1,
+   "p10": 1,
+   "p90": 4,
+   "hi": 6
+  },
+  {
+   "id": "R13",
+   "name": "props rare and clumped",
+   "metric": "propTileFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 0.041,
+   "hi": 0.161
+  },
+  {
+   "id": "R13",
+   "name": "props rare and clumped",
+   "metric": "propNN",
+   "when": {
+    "metric": "propTileFrac",
+    "gt": 0.03
+   },
+   "n": 3,
+   "lo": 0.24,
+   "p10": 0.24,
+   "p90": 0.47,
+   "hi": 0.97
+  },
+  {
+   "id": "R16",
+   "name": "no hard ground seams",
+   "metric": "hardFrac",
+   "n": 23,
+   "lo": 0,
+   "p10": 0.021,
+   "p90": 0.311,
+   "hi": 0.545
+  },
+  {
+   "id": "R16",
+   "name": "no hard ground seams",
+   "metric": "hardRunMax",
+   "n": 23,
+   "lo": 0,
+   "p10": 1,
+   "p90": 5,
+   "hi": 7
+  },
+  {
+   "id": "R16",
+   "name": "no hard ground seams",
+   "metric": "hardIslands",
+   "n": 23,
+   "lo": 0,
+   "p10": 0,
+   "p90": 3,
+   "hi": 12
+  },
+  {
+   "id": "R15",
+   "name": "tiles are not repeated",
+   "metric": "uniqueTileFrac",
+   "n": 23,
+   "lo": 0.754,
+   "p10": 0.79,
+   "p90": 1,
+   "hi": 1
+  },
+  {
+   "id": "R15",
+   "name": "tiles are not repeated",
+   "metric": "topTileShare",
+   "n": 23,
+   "lo": 0.012,
+   "p10": 0.016,
+   "p90": 0.063,
+   "hi": 0.123
+  },
+  {
+   "id": "R15",
+   "name": "tiles are not repeated",
+   "metric": "unique2x2Frac",
+   "n": 23,
+   "lo": 1,
+   "p10": 1,
+   "p90": 1,
+   "hi": 1
+  }
+ ],
+ "batch": [
+  {
+   "id": "B1",
+   "name": "corridor maps (lanes <= 2)",
+   "metric": "lanes",
+   "op": "<=",
+   "thr": 2,
+   "share": 0.35,
+   "tol": 0.2
+  },
+  {
+   "id": "B2",
+   "name": "maps with a single-cell choke",
+   "metric": "chokeCells",
+   "op": ">",
+   "thr": 0,
+   "share": 0.17,
+   "tol": 0.2
+  },
+  {
+   "id": "B3",
+   "name": "maps with >= 10 % one-wide passages",
+   "metric": "width1Frac",
+   "op": ">",
+   "thr": 0.0999,
+   "share": 0.35,
+   "tol": 0.2
+  },
+  {
+   "id": "B4",
+   "name": "maps with water",
+   "metric": "waterFrac",
+   "op": ">",
+   "thr": 0,
+   "share": 0.48,
+   "tol": 0.2
+  },
+  {
+   "id": "B5",
+   "name": "maps with cliffs",
+   "metric": "cliffFrac",
+   "op": ">",
+   "thr": 0,
+   "share": 0.7,
+   "tol": 0.2
+  },
+  {
+   "id": "B6",
+   "name": "maps with slopes (> 5 % of cells)",
+   "metric": "slopeFrac",
+   "op": ">",
+   "thr": 0.05,
+   "share": 0.7,
+   "tol": 0.2
+  }
+ ]
+}

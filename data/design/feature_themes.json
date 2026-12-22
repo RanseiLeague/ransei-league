@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "Which special-terrain features a generated map may carry, by theme (design choice, not ROM; user decisions 2026-12-04 a and i). Region model: a feature is allowed on a map only when its theme is the map's primary theme or its secondary theme (any theme may be the secondary: rule-based pairings were dropped by the user 2026-12-05, see mixRate in terrain_themes.json). Terrain ids 1 lava, 3 electric, 5 ice, 7 poison and 24 are NEVER ordinary ground: only a feature step may write them. 20 (swamp) is the lily pond (design choice, 00_00 uses 27). Theme ids are the ids of terrain_themes.json.",
+  "groundBan": [1, 3, 5, 7, 24],
+  "excludeObjectTiles": ["15_00", "15_01"],
+  "features": {
+    "ice":       { "terrain": 5,  "primary": "37", "weight": 1.0 },
+    "lava":      { "terrain": 1,  "primary": "33", "weight": 1.0 },
+    "poison":    { "terrain": 7,  "primary": "33", "weight": 1.0 },
+    "pond":      { "terrain": 20, "primary": "35", "weight": 1.0 },
+    "waterfall": { "terrain": 2,  "primary": "32", "weight": 1.0 }
+  }
+}

@@ -1,0 +1,9 @@
+# Issue labels of the public repo (docs/LAUNCH_PLAN.md 2.6). Create them once, e.g. with `gh label create` or a labels-sync action.
+- { name: bug, color: d73a4a, description: Something is broken or wrong }
+- { name: feedback, color: 0e8a16, description: Suggestion or general feedback }
+- { name: balance, color: fbca04, description: Difficulty, moves, items, Pokemon balance }
+- { name: needs-info, color: d4c5f9, description: Waiting for details from the reporter }
+- { name: confirmed, color: b60205, description: Reproduced }
+- { name: fixed-in-next, color: 1d76db, description: Fixed on main, ships in the next release }
+- { name: wontfix, color: ffffff, description: Will not be changed }
+- { name: duplicate, color: cfd3d7, description: Already reported }

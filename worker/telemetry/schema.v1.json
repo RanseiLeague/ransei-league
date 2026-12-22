@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "Telemetry schema v1. Shared by the Worker and the client; the client session must mirror these constants. docs/TELEMETRY_SCHEMA_V1.md.",
+  "diff": ["easy", "normal", "hard"],
+  "rules": ["levels", "classic"],
+  "end": ["won", "lost", "abandoned"],
+  "kinds": ["trainer", "gym", "elite", "champion", "event"],
+  "limits": {
+    "maxBytes": 16384,
+    "maxBattles": 120,
+    "maxArmy": 6,
+    "levelMin": 1, "levelMax": 100,
+    "turnsMin": 1, "turnsMax": 300,
+    "slotMax": 999,
+    "warriorsMax": 999,
+    "typeCount": 18,
+    "typeIdMax": 17,
+    "buildMaxLen": 16,
+    "packMax": 100000
+  }
+}

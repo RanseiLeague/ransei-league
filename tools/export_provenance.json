@@ -1,0 +1,68 @@
+{
+ "note": "Provenance manifest for images, audio, fonts, 3D (docs/EXPORT_TOOL_DESIGN.md E4). Entries: path, sha256, kind (generated-by-script with script, or human-made with creator, licence, reviewed_on). No AI-generated kind exists. Empty on purpose until the first image or audio file is approved for the public build (W7).",
+ "files": [
+  {
+   "path": "site/favicon.ico",
+   "sha256": "788cf701179f52446449cb74683533eec12967b1737d69ac546b9f509e2593e7",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  },
+  {
+   "path": "site/favicon-16.png",
+   "sha256": "c2b5bfabe552592efb83419bc729a79d5cb5d91b7b7e4653c5bbb413d2960889",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  },
+  {
+   "path": "site/favicon-32.png",
+   "sha256": "f9a8e317314cc477d38c1a27dc35f2bc96c096bb57981a06c762228c666c09b4",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  },
+  {
+   "path": "site/apple-touch-icon.png",
+   "sha256": "709a3f7e82e66bd60b760d05fffbd21c09b97054b89a1ea2309bd0d68269e3f0",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  },
+  {
+   "path": "site/icon-192.png",
+   "sha256": "583248d2ac2f67a101c51bf6f506438dcf522e813f9340b48f6610b518a12082",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  },
+  {
+   "path": "site/icon-512.png",
+   "sha256": "f16b9d5cce17eb66e61b3c07e08e72e6383c70763d87f032836f242801f324b3",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  },
+  {
+   "path": "site/social-card-1200x630.png",
+   "sha256": "89b80a4816bbc1c561916ef4252aac0471508f8b3d077ae44f914275ddb817f5",
+   "kind": "human-made",
+   "creator": "project owner (hand-drawn logo; resize/crop/pad derivative, no generative AI)",
+   "licence": "all rights held by project owner",
+   "reviewed_on": "2026-12-20",
+   "record": "assets-provenance.json"
+  }
+ ]
+}

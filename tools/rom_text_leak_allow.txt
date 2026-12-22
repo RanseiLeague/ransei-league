@@ -1,0 +1,118 @@
+# Names exempt from tools/rom_text_leak_check.mjs: generic English words and public Gen V / PokeAPI fact names that also occur in the ROM name tables.
+# One per line (case-sensitive, 4+ chars). Review every addition: a Conquest-specific name (warrior skill, warlord, kingdom, area, ROM-only item / ability) never belongs here.
+# generic words
+Player
+dummy
+Shop
+Arena
+Cave
+Rock
+Screen
+Banner
+Camera
+Switch
+Vine
+Tree
+Hole
+Lift
+Fence
+Statue
+Trap
+Fountain
+Oasis
+Icicle
+Volcano
+Boulder
+Hot Spring
+Treasure Box
+Grace
+Impact
+Shout
+Courage
+Faith
+Belief
+Elegance
+Cunning
+Fortify
+Salve
+Rally
+Bustle
+Hero
+Decoy
+Melee
+Climber
+Simple
+Static
+Sniper
+Spirit
+Shield
+Medic
+Healer
+Nurse
+Dodge
+Stealth
+Pride
+Share
+Explode
+Fortune
+# public Gen V ability names (PokeAPI facts)
+Levitate
+Mold Breaker
+Lightningrod
+Clear Body
+Shed Skin
+Immunity
+Sturdy
+Inner Focus
+Unaware
+Flash Fire
+Keen Eye
+Moxie
+Guts
+Limber
+Solid Rock
+Thick Fat
+Own Tempo
+Blaze
+Justified
+Flame Body
+Motor Drive
+Poison Point
+Shell Armor
+Compoundeyes
+Illusion
+Intimidate
+Overgrow
+Swarm
+Torrent
+Volt Absorb
+Teravolt
+Turboblaze
+Water Absorb
+Battle Armor
+# public Gen V move / item names whose ROM spelling differs from PokeAPI
+DoubleSlap
+Faint Attack
+Hi Jump Kick
+BubbleBeam
+ThunderShock
+Thunderstone
+Parlyz Heal
+Aurora Veil
+Stealth Rock
+Aurora Beam
+Arm Thrust
+# 2026-12-21 W5 English words, approved by the user in the executing session chat
+Canvas
+Captain
+Merchant
+Confidence
+Generator
+Sequence
+Farm
+Park
+Blacksmith
+Woodlands
+Hermitage
+# public Gen V move name (also on PokeAPI)
+High Jump Kick

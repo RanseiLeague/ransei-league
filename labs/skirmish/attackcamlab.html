@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack Camera Lab</title>
+<style>
+  html,body{margin:0;height:100%;background:#14161b;color:#e6e8ee;font:12px/1.35 system-ui,sans-serif}
+  #wrap{display:grid;grid-template-columns:330px 1fr;height:100%}
+  #side{border-right:1px solid #3a4160;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+  #main{overflow:auto;padding:8px;min-width:0}
+  select,input,button,textarea{font:inherit;color:#fff;background:#262a35;border:1px solid #3a3f4d;border-radius:5px;padding:2px 6px}
+  button{cursor:pointer}button:hover{background:#34405f}button.on{background:#3a4a8a}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0}
+  .sl{display:grid;grid-template-columns:92px 1fr 52px;gap:4px;align-items:center}
+  .sl input{padding:0}
+  h4{margin:6px 0 2px;color:#9db0ff;font-size:12px}
+  .dim{color:#9097a6}
+  canvas{background:#0d0f14;border:1px solid #3a4160;display:block}
+  #tl canvas{height:46px;width:100%}
+  #read{font:11px ui-monospace,monospace;white-space:pre;color:#c8cde0}
+  label{display:flex;gap:4px;align-items:center}
+  textarea{width:100%;height:120px;font:11px ui-monospace,monospace;box-sizing:border-box}
+</style></head><body>
+<div id="wrap"><div id="side">
+  <b>Attack Camera Lab</b>
+  <div class="dim">The camera during an attack. A = left, B = right (split). Pick a preset per side, tweak the side you are editing, replay. Design options, not ROM: the game keeps the original unless Settings says otherwise.</div>
+  <h4>Presets</h4>
+  <div class="row"><b>A</b> <select id="pa"></select></div>
+  <div class="row"><b>B</b> <select id="pb"></select></div>
+  <div class="row"><label><input type="checkbox" id="split" checked>split A | B</label>
+    <label>editing <select id="edit"><option value="a">A</option><option value="b">B</option></select></label></div>
+  <h4>Parameters (editing side)</h4>
+  <div id="sliders"></div>
+  <div class="row"><label>ease <select id="ease"><option>linear</option><option>ease</option><option>smooth</option><option>quad</option></select></label>
+    <label><input type="checkbox" id="fit">fit both</label><label><input type="checkbox" id="off">off</label><label><input type="checkbox" id="shake">hit shake</label></div>
+  <h4>Result (JSON of the editing side)</h4>
+  <textarea id="json" spellcheck="false"></textarea>
+  <div class="row"><button id="copy">Copy</button><button id="load">Load JSON</button><button id="use">Use in game (Custom)</button></div>
+  <div class="dim" id="usemsg"></div>
+</div>
+<div id="main"><div id="err" style="color:#f88"></div>
+  <div class="row"><b>Fire:</b> <button data-sc="melee">Melee</button><button data-sc="ranged">Ranged</button><button data-sc="aoe">AoE</button><button data-sc="long">Long range</button>
+    <span id="mv" class="dim"></span></div>
+  <div class="row"><button id="replay">&#9198; Replay</button><button id="play">&#10074;&#10074; Pause</button>
+    <label>speed <select id="speed"><option value="0.125">1/8</option><option value="0.25">1/4</option><option value="0.5">1/2</option><option value="1" selected>1x</option></select></label>
+    <label><input type="checkbox" id="loop" checked>loop</label><label><input type="checkbox" id="rep">repeat attack (same attacker)</label>
+    <label>strike ms <input type="number" id="hold" value="1400" min="400" max="4000" step="100" style="width:64px"></label>
+    <label>hit at ms <input type="number" id="hitat" value="500" min="0" max="3000" step="50" style="width:60px"></label></div>
+  <div class="row"><b>User view:</b>
+    <label>angle <select id="yaw"><option value="22.5">1 (22.5)</option><option value="112.5">2 (112.5)</option><option value="202.5">3 (202.5)</option><option value="292.5">4 (292.5)</option></select></label>
+    <label>tilt <input type="range" id="tilt" min="20" max="75" value="45" style="width:80px"><span id="tiltv">45</span></label>
+    <label>zoom <select id="dist"><option value="14">near</option><option value="22" selected>default</option><option value="32">far</option><option value="42">very far</option></select></label>
+    <label>units <select id="where"><option value="c">centre</option><option value="l">left of view</option><option value="e">at the edge</option></select></label></div>
+  <canvas id="c3"></canvas>
+  <div id="tl"><canvas id="ta"></canvas><canvas id="tb"></canvas></div>
+  <div id="read"></div>
+</div></div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module" src="attackcamlab.js"></script></body></html>

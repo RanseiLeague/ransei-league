@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Not on GitHub? Write to us
+    url: mailto:contact@ranseileague.com
+    about: Send the report text from the game (Report a bug, Copy report) by e-mail.

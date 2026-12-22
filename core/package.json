@@ -1,0 +1,11 @@
+{
+  "name": "conquest-core",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic battle rules core for an unofficial Pokemon Conquest fan port (no game data).",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "build": "node build.mjs"
+  }
+}

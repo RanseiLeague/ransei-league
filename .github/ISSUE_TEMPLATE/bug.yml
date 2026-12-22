@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the game is broken or wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do NOT attach ROM files, game art extracted from a ROM, or other people's saves. Screenshots of gameplay are your choice: only post what you are happy to have public.
+        The in-game "Report a bug" button fills the fields below for you.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release, build, pack and save format (filled in by the game).
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed
+      description: Lets us replay your run.
+  - type: textarea
+    id: actions
+    attributes:
+      label: Recent actions
+      render: text
+  - type: textarea
+    id: errors
+    attributes:
+      label: Recent errors
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Full log
+      description: Paste the report the game copied to your clipboard.
+      render: text

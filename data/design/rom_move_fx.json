@@ -1,0 +1,363 @@
+{
+ "_header": {
+  "source": "authored by us from Gen V FACTS (\"ROM moves with Gen V recoil / drain / multi-hit\" / 9.40); no ROM data",
+  "date": "2026-11-28",
+  "notes": "DQ-G10 (user 2026-11-28, design choice, not ROM): Levels mode gives these ROM moves the Gen V numbers instead of the ROM effect (ROM effect 14 / 11 repeat-hit and 21 drain are not modelled in core; effect 25 is a Def drop). Keyed by the Gen V move id of the ROM move; merged into the ROM row `side_effects` by builder/src/design.ts. Multi-hit 2-5 = 35/35/15/15 (Gen V), Twineedle fixed 2 (its poison stays the ROM effect), drain 1/2 of HP removed, recoil 1/3 of HP removed. 2026-11-28 (user: 'do prices and everything based on gen 5'): Heat Crash / Low Kick (weight bands), Gyro Ball / Electro Ball (Speed ratio, Gen V formulas) and Dragon Rage (fixed 40) get their Gen V power rules too. 2026-11-30 (UNIMPLEMENTED U03, user 'proceed with the cheap wins'): the 11 ROM moves with ROM effect 9 (high critical-hit ratio) get Gen V crit stage +1 (Slash, Karate Chop, Cross Chop, Leaf Blade, Razor Leaf, Stone Edge, Night Slash, Psycho Cut, Drill Run, Poison Tail, Cross Poison; all Gen V crit_rate 1 in gen5_moves.json). The ROM resolver has no crits, so this is a design choice, not ROM; the ROM poison side effect of Poison Tail / Cross Poison is kept. 2026-11-30 (U10): Dig (underground) and Sky Drop (airborne) get a two-turn `charge` with `hide` like Fly; Sky Drop's Gen V carrying of the target is NOT modelled (stand-in: the same semi-invulnerable charge, then a plain hit). Design choice, not ROM."
+ },
+ "data": [
+  {
+   "id": "double-slap",
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ]
+  },
+  {
+   "id": "fury-swipes",
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ]
+  },
+  {
+   "id": "tail-slap",
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ]
+  },
+  {
+   "id": "rock-blast",
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 5
+    }
+   ]
+  },
+  {
+   "id": "twineedle",
+   "side_effects": [
+    {
+     "kind": "multi_hit",
+     "min": 2,
+     "max": 2
+    }
+   ]
+  },
+  {
+   "id": "absorb",
+   "side_effects": [
+    {
+     "kind": "drain",
+     "fraction": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mega-drain",
+   "side_effects": [
+    {
+     "kind": "drain",
+     "fraction": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dream-eater",
+   "side_effects": [
+    {
+     "kind": "drain",
+     "fraction": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volt-tackle",
+   "side_effects": [
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brave-bird",
+   "side_effects": [
+    {
+     "kind": "recoil",
+     "fraction": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat-crash",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "weight_ratio"
+    }
+   ]
+  },
+  {
+   "id": "low-kick",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "weight_target"
+    }
+   ]
+  },
+  {
+   "id": "gyro-ball",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "speed_target_ratio"
+    }
+   ]
+  },
+  {
+   "id": "electro-ball",
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "speed_user_ratio"
+    }
+   ]
+  },
+  {
+   "id": "dragon-rage",
+   "side_effects": [
+    {
+     "kind": "fixed_damage",
+     "amount": 40
+    }
+   ]
+  },
+  {
+   "id": "slash",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "karate-chop",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "cross-chop",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "leaf-blade",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "razor-leaf",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "stone-edge",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "night-slash",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "psycho-cut",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "drill-run",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "poison-tail",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "cross-poison",
+   "side_effects": [
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
+  },
+  {
+   "id": "dig",
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "underground"
+    }
+   ]
+  },
+  {
+   "id": "sky-drop",
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "airborne",
+     "carry": true
+    }
+   ]
+  },
+  {
+   "id": "quick-attack",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "shadow-sneak",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "bullet-punch",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "after_move": 2
+    }
+   ]
+  },
+  {
+   "id": "dragon-tail",
+   "side_effects": [
+    {
+     "kind": "priority",
+     "last": true
+    }
+   ]
+  },
+  {
+   "id": "rock-wrecker",
+   "side_effects": [
+    {
+     "kind": "recharge"
+    }
+   ]
+  },
+  {
+   "id": "roar-of-time",
+   "side_effects": [
+    {
+     "kind": "recharge"
+    }
+   ]
+  },
+  {
+   "id": "aura-sphere",
+   "never_miss": true,
+   "side_effects": []
+  },
+  {
+   "id": "feint-attack",
+   "never_miss": true,
+   "side_effects": []
+  },
+  {
+   "id": "thunder",
+   "side_effects": [
+    {
+     "kind": "weather_acc",
+     "sure": "rain",
+     "sun": 50
+    }
+   ]
+  },
+  {
+   "id": "blizzard",
+   "side_effects": [
+    {
+     "kind": "weather_acc",
+     "sure": "hail"
+    }
+   ]
+  }
+ ]
+}

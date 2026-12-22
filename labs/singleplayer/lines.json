@@ -1,0 +1,326 @@
+{
+ "rival.challenge.0": {
+  "speaker": "Rival",
+  "context": "Rival pre-battle screen, meeting 1",
+  "text": "",
+  "source": "ROM MSG 21:5"
+ },
+ "rival.challenge.1": {
+  "speaker": "Rival",
+  "context": "Rival pre-battle screen, meeting 2",
+  "text": "",
+  "source": "ROM MSG 21:7"
+ },
+ "rival.challenge.2": {
+  "speaker": "Rival",
+  "context": "Rival pre-battle screen, meeting 3",
+  "text": "",
+  "source": "ROM MSG 21:5"
+ },
+ "rival.challenge.3": {
+  "speaker": "Rival",
+  "context": "Rival pre-battle screen, meeting 4",
+  "text": "",
+  "source": "ROM MSG 21:7"
+ },
+ "rival.challenge.4": {
+  "speaker": "Rival",
+  "context": "Rival pre-battle screen, meeting 5",
+  "text": "",
+  "source": "ROM MSG 21:5"
+ },
+ "rival.challenge.5": {
+  "speaker": "Rival",
+  "context": "Rival pre-battle screen, meeting 6",
+  "text": "",
+  "source": "ROM MSG 21:7"
+ },
+ "rival.win.0": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player wins, meeting 1",
+  "text": "",
+  "source": "ROM MSG 22:2"
+ },
+ "rival.win.1": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player wins, meeting 2",
+  "text": "",
+  "source": "ROM MSG 22:2"
+ },
+ "rival.win.2": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player wins, meeting 3",
+  "text": "",
+  "source": "ROM MSG 22:2"
+ },
+ "rival.win.3": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player wins, meeting 4",
+  "text": "",
+  "source": "ROM MSG 22:2"
+ },
+ "rival.win.4": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player wins, meeting 5",
+  "text": "",
+  "source": "ROM MSG 22:2"
+ },
+ "rival.win.5": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player wins, meeting 6",
+  "text": "",
+  "source": "ROM MSG 23:0"
+ },
+ "rival.lose.0": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player loses, meeting 1",
+  "text": "",
+  "source": "ROM MSG 21:10"
+ },
+ "rival.lose.1": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player loses, meeting 2",
+  "text": "",
+  "source": "ROM MSG 21:10"
+ },
+ "rival.lose.2": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player loses, meeting 3",
+  "text": "",
+  "source": "ROM MSG 21:10"
+ },
+ "rival.lose.3": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player loses, meeting 4",
+  "text": "",
+  "source": "ROM MSG 21:10"
+ },
+ "rival.lose.4": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player loses, meeting 5",
+  "text": "",
+  "source": "ROM MSG 21:10"
+ },
+ "rival.lose.5": {
+  "speaker": "Rival",
+  "context": "Rival result screen after the player loses, meeting 6",
+  "text": "",
+  "source": "ROM MSG 21:10"
+ },
+ "event.chest.title": {
+  "speaker": "Narrator",
+  "context": "Event \"chest\": heading",
+  "text": "Chest",
+  "source": "blank (write your own)"
+ },
+ "event.chest.text": {
+  "speaker": "Narrator",
+  "context": "Event \"chest\": scene text",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.chest.choice.item": {
+  "speaker": "Narrator",
+  "context": "Event \"chest\": label of the item choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.chest.choice.money": {
+  "speaker": "Narrator",
+  "context": "Event \"chest\": label of the money choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.chest.choice.link": {
+  "speaker": "Narrator",
+  "context": "Event \"chest\": label of the link choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.chest.choice.pokemon": {
+  "speaker": "Narrator",
+  "context": "Event \"chest\": label of the pokemon choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.spring.title": {
+  "speaker": "Narrator",
+  "context": "Event \"spring\": heading",
+  "text": "Spring",
+  "source": "blank (write your own)"
+ },
+ "event.spring.text": {
+  "speaker": "Narrator",
+  "context": "Event \"spring\": scene text",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.spring.choice.link": {
+  "speaker": "Narrator",
+  "context": "Event \"spring\": label of the link choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.spring.choice.item": {
+  "speaker": "Narrator",
+  "context": "Event \"spring\": label of the item choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.spring.choice.money": {
+  "speaker": "Narrator",
+  "context": "Event \"spring\": label of the money choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.spring.choice.pokemon": {
+  "speaker": "Narrator",
+  "context": "Event \"spring\": label of the pokemon choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.grass.title": {
+  "speaker": "Narrator",
+  "context": "Event \"grass\": heading",
+  "text": "Tall Grass",
+  "source": "blank (write your own)"
+ },
+ "event.grass.text": {
+  "speaker": "Narrator",
+  "context": "Event \"grass\": scene text",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.grass.choice.pokemon": {
+  "speaker": "Narrator",
+  "context": "Event \"grass\": label of the pokemon choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.grass.choice.item": {
+  "speaker": "Narrator",
+  "context": "Event \"grass\": label of the item choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.grass.choice.link": {
+  "speaker": "Narrator",
+  "context": "Event \"grass\": label of the link choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.grass.choice.money": {
+  "speaker": "Narrator",
+  "context": "Event \"grass\": label of the money choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.oasis.title": {
+  "speaker": "Narrator",
+  "context": "Event \"oasis\": heading",
+  "text": "Oasis",
+  "source": "blank (write your own)"
+ },
+ "event.oasis.text": {
+  "speaker": "Narrator",
+  "context": "Event \"oasis\": scene text",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.oasis.choice.item": {
+  "speaker": "Narrator",
+  "context": "Event \"oasis\": label of the item choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.oasis.choice.link": {
+  "speaker": "Narrator",
+  "context": "Event \"oasis\": label of the link choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.oasis.choice.money": {
+  "speaker": "Narrator",
+  "context": "Event \"oasis\": label of the money choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.oasis.choice.pokemon": {
+  "speaker": "Narrator",
+  "context": "Event \"oasis\": label of the pokemon choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.ball.title": {
+  "speaker": "Narrator",
+  "context": "Event \"ball\": heading",
+  "text": "Ball",
+  "source": "blank (write your own)"
+ },
+ "event.ball.text": {
+  "speaker": "Narrator",
+  "context": "Event \"ball\": scene text",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.ball.choice.pokemon": {
+  "speaker": "Narrator",
+  "context": "Event \"ball\": label of the pokemon choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.ball.choice.item": {
+  "speaker": "Narrator",
+  "context": "Event \"ball\": label of the item choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.ball.choice.money": {
+  "speaker": "Narrator",
+  "context": "Event \"ball\": label of the money choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.ball.choice.link": {
+  "speaker": "Narrator",
+  "context": "Event \"ball\": label of the link choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.bucket.title": {
+  "speaker": "Narrator",
+  "context": "Event \"bucket\": heading",
+  "text": "Bucket",
+  "source": "blank (write your own)"
+ },
+ "event.bucket.text": {
+  "speaker": "Narrator",
+  "context": "Event \"bucket\": scene text",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.bucket.choice.money": {
+  "speaker": "Narrator",
+  "context": "Event \"bucket\": label of the money choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.bucket.choice.link": {
+  "speaker": "Narrator",
+  "context": "Event \"bucket\": label of the link choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.bucket.choice.item": {
+  "speaker": "Narrator",
+  "context": "Event \"bucket\": label of the item choice",
+  "text": "",
+  "source": "blank (write your own)"
+ },
+ "event.bucket.choice.pokemon": {
+  "speaker": "Narrator",
+  "context": "Event \"bucket\": label of the pokemon choice",
+  "text": "",
+  "source": "blank (write your own)"
+ }
+}

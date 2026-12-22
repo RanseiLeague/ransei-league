@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-move UI Lab</title>
+<style>
+  [hidden]{display:none!important}
+  html,body{margin:0;min-height:100%;background:#14161b;color:#e6e8ee}
+  #bar{position:sticky;top:0;z-index:20;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:6px 12px;background:#1c2030ee;border-bottom:1px solid #3a4160}
+  #bar .grp{flex:none;display:flex;gap:3px;align-items:center}
+  #app{padding:12px}
+  section{margin:0 0 22px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+  .cell{display:flex;flex-direction:column;gap:4px;max-width:100%}
+  canvas.v{image-rendering:pixelated;display:block;border:1px solid #3a4160;border-radius:4px;touch-action:none;max-width:none}
+  .narrow{overflow-x:hidden;border:1px dashed #c98;border-radius:4px}
+  .movetip{position:fixed;z-index:60;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 3px 8px #000a)}
+  #err{color:#f88;padding:16px}
+</style></head><body>
+<div id="bar"></div>
+<div id="app"><div id="err" data-ds-font-ok="boot failure message (fonts may not have loaded)"></div><div id="main"></div></div>
+<script type="module" src="movesuilab.js"></script></body></html>

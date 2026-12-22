@@ -1,0 +1,394 @@
+{
+ "format": "conquest-map-props",
+ "version": 1,
+ "note": "Design choice, not ROM. Decor / blocker objects (props) of generated maps, per theme id. Only 'include' kinds of map_object_kinds.json, single-cell, no mechanic of their own beyond what the core already runs for the type. per100 = objects per 100 playable cells (cap 'max'), proposed from the median density of the ORIGINAL arenas of the theme (tools/ analysis, 2026-12-05); a theme without original data gets a plain-scenery fallback marked 'guess'. Mechanic kinds (hot spring, fire pillar, gimmick 51, gimmick 54) have their own rules and are not here. Skipped for this step: grasses, flowers, vine, fountain, gimmick 89 and the 8-cell keep-out barrier 13 (colour passages / multi-cell footprints), traps, lifts, warps, ramps, fire, holes, nodes, screens, gimmick 41, rolling ball, bucket, fireball. | 2026-12-06 (user list): per-theme allowed kinds; an overlay board's list = base theme list UNION its own overlay row (overlay:true rows); only:true rows (Desert, Volcano) use their own list alone; guess:true = no original-arena median, value by analogy.",
+ "kinds": {
+  "tree": {
+   "type": 4,
+   "name": "Tree",
+   "objA": 1,
+   "blocks": true
+  },
+  "tree-frost": {
+   "type": 16,
+   "name": "Tree (snow)",
+   "objA": 2,
+   "blocks": true
+  },
+  "tree-desert": {
+   "type": 72,
+   "name": "Tree (desert)",
+   "objA": 34,
+   "blocks": true
+  },
+  "gimmick-5": {
+   "type": 6,
+   "name": "withered tree",
+   "objA": 3,
+   "blocks": true
+  },
+  "rock": {
+   "type": 8,
+   "name": "Rock",
+   "objA": 4,
+   "blocks": true
+  },
+  "boulder": {
+   "type": 93,
+   "name": "Boulder",
+   "objA": 77,
+   "blocks": true
+  },
+  "log": {
+   "type": 24,
+   "name": "Log",
+   "objA": 88,
+   "blocks": true
+  },
+  "icicle": {
+   "type": 55,
+   "name": "Icicle",
+   "objA": 16,
+   "blocks": true
+  },
+  "ice": {
+   "type": 18,
+   "name": "Ice",
+   "objA": 42,
+   "blocks": true
+  },
+  "statue": {
+   "type": 96,
+   "name": "Statue",
+   "objA": 27,
+   "blocks": true,
+   "tall": true
+  },
+  "gimmick-19": {
+   "type": 85,
+   "name": "keep-out barrier",
+   "objA": 26,
+   "blocks": true,
+   "tall": true
+  },
+  "oasis": {
+   "type": 69,
+   "name": "Oasis",
+   "objA": 96,
+   "blocks": false,
+   "recovery": true
+  }
+ },
+ "themes": {
+  "38": {
+   "name": "Meadow",
+   "kinds": [
+    {
+     "kind": "tree",
+     "per100": 2.5,
+     "max": 5
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2
+    },
+    {
+     "kind": "log",
+     "per100": 3,
+     "max": 5
+    }
+   ]
+  },
+  "32": {
+   "name": "Lakeside",
+   "kinds": [
+    {
+     "kind": "tree",
+     "per100": 2.5,
+     "max": 5
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    },
+    {
+     "kind": "log",
+     "per100": 3,
+     "max": 5,
+     "guess": true
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3,
+     "guess": true
+    }
+   ]
+  },
+  "35": {
+   "name": "Trail and Timber",
+   "kinds": [
+    {
+     "kind": "tree",
+     "per100": 3,
+     "max": 5
+    },
+    {
+     "kind": "log",
+     "per100": 3,
+     "max": 5
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3,
+     "guess": true
+    }
+   ]
+  },
+  "36": {
+   "name": "Sandy Badlands",
+   "kinds": [
+    {
+     "kind": "rock",
+     "per100": 1.6,
+     "max": 3
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3,
+     "guess": true
+    },
+    {
+     "kind": "gimmick-5",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    },
+    {
+     "kind": "tree-desert",
+     "per100": 3,
+     "max": 5,
+     "guess": true
+    }
+   ]
+  },
+  "37": {
+   "name": "Frostland",
+   "kinds": [
+    {
+     "kind": "tree-frost",
+     "per100": 3,
+     "max": 5
+    },
+    {
+     "kind": "ice",
+     "per100": 1.5,
+     "max": 3
+    },
+    {
+     "kind": "icicle",
+     "per100": 2,
+     "max": 4
+    },
+    {
+     "kind": "gimmick-5",
+     "per100": 1,
+     "max": 2
+    }
+   ]
+  },
+  "34": {
+   "name": "Warp Ruins",
+   "kinds": [
+    {
+     "kind": "gimmick-19",
+     "per100": 2,
+     "max": 4
+    },
+    {
+     "kind": "statue",
+     "per100": 3,
+     "max": 5,
+     "guess": true
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3,
+     "guess": true
+    }
+   ]
+  },
+  "33": {
+   "name": "Ember Cave",
+   "kinds": [
+    {
+     "kind": "rock",
+     "per100": 3,
+     "max": 6
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3
+    }
+   ]
+  },
+  "gym-dark": {
+   "name": "Dark Castle",
+   "kinds": [
+    {
+     "kind": "gimmick-5",
+     "per100": 2,
+     "max": 3
+    },
+    {
+     "kind": "statue",
+     "per100": 3,
+     "max": 5
+    },
+    {
+     "kind": "gimmick-19",
+     "per100": 2,
+     "max": 4,
+     "guess": true
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    }
+   ]
+  },
+  "gym-desert": {
+   "name": "Desert",
+   "only": true,
+   "kinds": [
+    {
+     "kind": "tree-desert",
+     "per100": 3,
+     "max": 5
+    },
+    {
+     "kind": "oasis",
+     "per100": 1,
+     "max": 1
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3,
+     "guess": true
+    }
+   ]
+  },
+  "gym-volcano": {
+   "name": "Volcano",
+   "only": true,
+   "kinds": [
+    {
+     "kind": "rock",
+     "per100": 2,
+     "max": 4,
+     "guess": true
+    },
+    {
+     "kind": "boulder",
+     "per100": 2,
+     "max": 3,
+     "guess": true
+    }
+   ]
+  },
+  "gym-grass-traps": {
+   "name": "Grass Maze",
+   "overlay": true,
+   "kinds": [
+    {
+     "kind": "tree",
+     "per100": 2.5,
+     "max": 5
+    },
+    {
+     "kind": "log",
+     "per100": 3,
+     "max": 5
+    }
+   ]
+  },
+  "gym-dojo": {
+   "name": "Dojo",
+   "overlay": true,
+   "kinds": [
+    {
+     "kind": "statue",
+     "per100": 3,
+     "max": 5
+    }
+   ]
+  },
+  "gym-city": {
+   "name": "City and Industry",
+   "overlay": true,
+   "kinds": [
+    {
+     "kind": "gimmick-19",
+     "per100": 2,
+     "max": 4
+    }
+   ]
+  },
+  "gym-chrysalia": {
+   "name": "Pond Garden",
+   "overlay": true,
+   "kinds": [
+    {
+     "kind": "tree",
+     "per100": 2.5,
+     "max": 5
+    },
+    {
+     "kind": "rock",
+     "per100": 1,
+     "max": 2,
+     "guess": true
+    },
+    {
+     "kind": "statue",
+     "per100": 3,
+     "max": 5,
+     "guess": true
+    }
+   ]
+  },
+  "gym-electric": {
+   "name": "Electric Floors",
+   "overlay": true,
+   "kinds": []
+  }
+ }
+}

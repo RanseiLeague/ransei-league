@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "Arenas the Map Builder ignores entirely (user decision 2026-12-05): not in any family, not a donor, not in the tile library the solver reads, not in fallback / all-family donor mode, not on the themes page, not in measurements. Read by the map builder, labs/mapbuilder/tiles.js (loadLibrary). Add an id here to drop an arena; a test (core/test/mapbuilder_feature.test.ts) fails if an ignored id is in map_families.json.",
+  "ignored": {
+    "30_01": "garbage stage, user decision 2026-12-05",
+    "30_02": "garbage stage, user decision 2026-12-05",
+    "31_01": "garbage stage, user decision 2026-12-05",
+    "31_02": "garbage stage, user decision 2026-12-05",
+    "31_03": "garbage stage, user decision 2026-12-05",
+    "31_04": "garbage stage, user decision 2026-12-05",
+    "39_01": "garbage stage, user decision 2026-12-05"
+  }
+}

@@ -1,0 +1,19 @@
+name: Feedback or suggestion
+description: An idea, something confusing, something you liked.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do NOT attach ROM files, game art extracted from a ROM, or other people's saves. Screenshots of gameplay are your choice: only post what you are happy to have public.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown on the title screen.

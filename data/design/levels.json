@@ -1,0 +1,165 @@
+{
+ "_header": {
+  "source": "design choices of the level rules (user decisions D-6, D-7, 2026-11-14): Gen 1 level anchors with Gyms 5 to 8 smoothed; Gen-1 party sizes",
+  "date": "2026-11-15",
+  "method": "hand-authored from the design document",
+  "notes": "first-draft pacing numbers, tuned in the balance gates; trainer levels are ours (leader - 4 / leader - 2)"
+ },
+ "data": {
+  "xp": {
+   "curve": "cubic",
+   "killing_blow": 0.3,
+   "participation": 0.7,
+   "level_gap_scaling": true,
+   "start_level": 10,
+   "max_level": 100
+  },
+  "forms": {
+   "form2": 40,
+   "form3": 60
+  },
+  "stages": [
+   {
+    "stage": 0,
+    "name": "Gym 1",
+    "kind": "gym",
+    "level": 14,
+    "party": 2,
+    "trainer_levels": [
+     10,
+     12
+    ],
+    "n_eff": 2
+   },
+   {
+    "stage": 1,
+    "name": "Gym 2",
+    "kind": "gym",
+    "level": 21,
+    "party": 2,
+    "trainer_levels": [
+     17,
+     19
+    ],
+    "n_eff": 3
+   },
+   {
+    "stage": 2,
+    "name": "Gym 3",
+    "kind": "gym",
+    "level": 24,
+    "party": 3,
+    "trainer_levels": [
+     20,
+     22
+    ],
+    "n_eff": 3.5
+   },
+   {
+    "stage": 3,
+    "name": "Gym 4",
+    "kind": "gym",
+    "level": 29,
+    "party": 3,
+    "trainer_levels": [
+     25,
+     27
+    ],
+    "n_eff": 4
+   },
+   {
+    "stage": 4,
+    "name": "Gym 5",
+    "kind": "gym",
+    "level": 34,
+    "party": 4,
+    "trainer_levels": [
+     30,
+     32
+    ],
+    "n_eff": 4.5
+   },
+   {
+    "stage": 5,
+    "name": "Gym 6",
+    "kind": "gym",
+    "level": 39,
+    "party": 4,
+    "trainer_levels": [
+     35,
+     37
+    ],
+    "n_eff": 5
+   },
+   {
+    "stage": 6,
+    "name": "Gym 7",
+    "kind": "gym",
+    "level": 43,
+    "party": 4,
+    "trainer_levels": [
+     39,
+     41
+    ],
+    "n_eff": 5.5
+   },
+   {
+    "stage": 7,
+    "name": "Gym 8",
+    "kind": "gym",
+    "level": 48,
+    "party": 5,
+    "trainer_levels": [
+     44,
+     46
+    ],
+    "n_eff": 6
+   },
+   {
+    "stage": 8,
+    "name": "Elite 1",
+    "kind": "elite",
+    "level": 56,
+    "party": 5,
+    "trainer_levels": [],
+    "n_eff": 6
+   },
+   {
+    "stage": 9,
+    "name": "Elite 2",
+    "kind": "elite",
+    "level": 58,
+    "party": 5,
+    "trainer_levels": [],
+    "n_eff": 6
+   },
+   {
+    "stage": 10,
+    "name": "Elite 3",
+    "kind": "elite",
+    "level": 60,
+    "party": 5,
+    "trainer_levels": [],
+    "n_eff": 6
+   },
+   {
+    "stage": 11,
+    "name": "Elite 4",
+    "kind": "elite",
+    "level": 62,
+    "party": 5,
+    "trainer_levels": [],
+    "n_eff": 6
+   },
+   {
+    "stage": 12,
+    "name": "Champion",
+    "kind": "champion",
+    "level": 65,
+    "party": 6,
+    "trainer_levels": [],
+    "n_eff": 6
+   }
+  ]
+ }
+}

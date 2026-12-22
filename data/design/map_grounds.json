@@ -1,0 +1,1582 @@
+{
+ "version": 1,
+ "note": "Per theme family: texture hash -> ground | prop | water. Proposal by an authoring script, checked by hand; locked families are never rewritten.",
+ "families": {
+  "32": {
+   "locked": true,
+   "textures": {
+    "ad1ac82aef67": {
+     "cls": "cliff",
+     "tiles": 10,
+     "maps": 2,
+     "sat": 0.43,
+     "block": 2,
+     "why": ""
+    },
+    "be92bd2a6464": {
+     "cls": "water",
+     "tiles": 38,
+     "maps": 4,
+     "sat": 0.36,
+     "block": 6,
+     "why": ""
+    },
+    "5df661236de8": {
+     "cls": "ground",
+     "tiles": 27,
+     "maps": 2,
+     "sat": 0.72,
+     "block": 9,
+     "why": "sat 0.72"
+    },
+    "d750109437c6": {
+     "cls": "water",
+     "tiles": 7,
+     "maps": 3,
+     "sat": 0.37,
+     "block": 2,
+     "why": ""
+    },
+    "057ab8fa03fa": {
+     "cls": "prop",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 0.46,
+     "block": 2,
+     "why": ""
+    },
+    "b36faeab5585": {
+     "cls": "ground",
+     "tiles": 40,
+     "maps": 2,
+     "sat": 0.34,
+     "block": 19,
+     "why": ""
+    },
+    "9a97872ba89e": {
+     "cls": "prop",
+     "tiles": 6,
+     "maps": 3,
+     "sat": 0.42,
+     "block": 2,
+     "why": ""
+    },
+    "a857b2590141": {
+     "cls": "cliff",
+     "tiles": 4,
+     "maps": 2,
+     "sat": 0.27,
+     "block": 1,
+     "why": ""
+    },
+    "49b432abf538": {
+     "cls": "cliff",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.52,
+     "block": 2,
+     "why": ""
+    },
+    "9543a3f3a94f": {
+     "cls": "water",
+     "tiles": 9,
+     "maps": 1,
+     "sat": 0.81,
+     "block": 8,
+     "why": "sat 0.81"
+    },
+    "ca4d5f7a5d7c": {
+     "cls": "water",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.55,
+     "block": 1,
+     "why": ""
+    },
+    "ae71b2a007aa": {
+     "cls": "ground",
+     "tiles": 9,
+     "maps": 1,
+     "sat": 0.29,
+     "block": 4,
+     "why": ""
+    },
+    "e111e61311e1": {
+     "cls": "ground",
+     "tiles": 18,
+     "maps": 1,
+     "sat": 0.65,
+     "block": 10,
+     "why": "sat 0.65"
+    },
+    "6e697523aa73": {
+     "cls": "cliff",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.47,
+     "block": 1,
+     "why": ""
+    },
+    "51de8d0ac9d0": {
+     "cls": "cliff",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.37,
+     "block": 2,
+     "why": ""
+    },
+    "36d7141da47c": {
+     "cls": "cliff",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.59,
+     "block": 2,
+     "why": "sat 0.59"
+    },
+    "d28ff1ed2ff9": {
+     "cls": "ground",
+     "tiles": 46,
+     "maps": 1,
+     "sat": 0.63,
+     "block": 32,
+     "why": "sat 0.63"
+    },
+    "90a0e5b5ec25": {
+     "cls": "cliff",
+     "tiles": 7,
+     "maps": 1,
+     "sat": 0.35,
+     "block": 2,
+     "why": ""
+    },
+    "3c1f09e03c43": {
+     "cls": "ground",
+     "tiles": 27,
+     "maps": 1,
+     "sat": 0.37,
+     "block": 7,
+     "why": ""
+    },
+    "47882a0213f1": {
+     "cls": "prop",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 0.51,
+     "block": 1,
+     "why": ""
+    },
+    "79b47a1ed3a4": {
+     "cls": "ground",
+     "tiles": 9,
+     "maps": 1,
+     "sat": 0.45,
+     "block": 5,
+     "why": ""
+    },
+    "154bfe763633": {
+     "cls": "water",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 1,
+     "block": 6,
+     "why": "block 6 tiles 100% full, sat 1.00"
+    },
+    "4ab29882cd82": {
+     "cls": "cliff",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.19,
+     "block": 1,
+     "why": ""
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "33": {
+   "locked": true,
+   "textures": {
+    "c5da09d8c48c": {
+     "cls": "cliff",
+     "tiles": 82,
+     "maps": 4,
+     "sat": 0.29,
+     "block": 71,
+     "why": ""
+    },
+    "183ad0df0c9d": {
+     "cls": "ground",
+     "tiles": 12,
+     "maps": 3,
+     "sat": 0.24,
+     "block": 4,
+     "why": ""
+    },
+    "3f68ccb9793c": {
+     "cls": "ground",
+     "tiles": 113,
+     "maps": 4,
+     "sat": 0.25,
+     "block": 18,
+     "why": ""
+    },
+    "663bf76ee89f": {
+     "cls": "cliff",
+     "tiles": 6,
+     "maps": 3,
+     "sat": 0.25,
+     "block": 3,
+     "why": ""
+    },
+    "e7dd7c8549e4": {
+     "cls": "ground",
+     "tiles": 18,
+     "maps": 4,
+     "sat": 0.25,
+     "block": 1,
+     "why": ""
+    },
+    "e452251bb8f7": {
+     "cls": "prop",
+     "tiles": 5,
+     "maps": 2,
+     "sat": 0.58,
+     "block": 2,
+     "why": "sat 0.58"
+    },
+    "598172a1bdad": {
+     "cls": "prop",
+     "tiles": 9,
+     "maps": 3,
+     "sat": 0.22,
+     "block": 2,
+     "why": ""
+    },
+    "8e9c0a3303d9": {
+     "cls": "prop",
+     "tiles": 10,
+     "maps": 2,
+     "sat": 0.94,
+     "block": 6,
+     "why": "sat 0.94"
+    },
+    "85c777979f9c": {
+     "cls": "prop",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.52,
+     "block": 1,
+     "why": ""
+    },
+    "ad64365b55d3": {
+     "cls": "prop",
+     "tiles": 7,
+     "maps": 2,
+     "sat": 0.71,
+     "block": 2,
+     "why": "sat 0.71"
+    },
+    "c8e716e2fe7d": {
+     "cls": "cliff",
+     "tiles": 16,
+     "maps": 4,
+     "sat": 0.24,
+     "block": 2,
+     "why": ""
+    },
+    "b76613477986": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.64,
+     "block": 1,
+     "why": "sat 0.64"
+    },
+    "a3fdd8a1df71": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.96,
+     "block": 1,
+     "why": "sat 0.96"
+    },
+    "9d4d0636bdf7": {
+     "cls": "prop",
+     "tiles": 8,
+     "maps": 1,
+     "sat": 0.55,
+     "block": 3,
+     "why": ""
+    },
+    "9ab72cb9e4c5": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.67,
+     "block": 1,
+     "why": "sat 0.67"
+    },
+    "2644d825d060": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.13,
+     "block": 2,
+     "why": ""
+    },
+    "babf481adf66": {
+     "cls": "prop",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.94,
+     "block": 3,
+     "why": "sat 0.94"
+    },
+    "8f2a5517a708": {
+     "cls": "cliff",
+     "tiles": 23,
+     "maps": 1,
+     "sat": 0.35,
+     "block": 7,
+     "why": ""
+    },
+    "64b8004cfdb9": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.3,
+     "block": 1,
+     "why": ""
+    },
+    "01f57ad7bedb": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.18,
+     "block": 2,
+     "why": ""
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "34": {
+   "locked": true,
+   "textures": {
+    "360aa24ee6f6": {
+     "cls": "ground",
+     "tiles": 44,
+     "maps": 1,
+     "sat": 0.5,
+     "block": 36,
+     "why": ""
+    },
+    "16aa85791a38": {
+     "cls": "ground",
+     "tiles": 9,
+     "maps": 1,
+     "sat": 0.48,
+     "block": 3,
+     "why": ""
+    },
+    "9ca67cfe7541": {
+     "cls": "ground",
+     "tiles": 19,
+     "maps": 1,
+     "sat": 0.43,
+     "block": 6,
+     "why": ""
+    },
+    "0e8fd29e9ffe": {
+     "cls": "ground",
+     "tiles": 37,
+     "maps": 1,
+     "sat": 0.44,
+     "block": 35,
+     "why": ""
+    },
+    "71e9d8c927b8": {
+     "cls": "ground",
+     "tiles": 70,
+     "maps": 2,
+     "sat": 0.37,
+     "block": 12,
+     "why": ""
+    },
+    "9b543cd448d8": {
+     "cls": "ground",
+     "tiles": 36,
+     "maps": 2,
+     "sat": 0.36,
+     "block": 7,
+     "why": "block 7 tiles 87% full"
+    },
+    "aada03c3cb6e": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.18,
+     "block": 1,
+     "why": ""
+    },
+    "5ceb717b0b77": {
+     "cls": "ground",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.24,
+     "block": 1,
+     "why": ""
+    },
+    "dca046b9e6f2": {
+     "cls": "ground",
+     "tiles": 18,
+     "maps": 1,
+     "sat": 0.24,
+     "block": 5,
+     "why": ""
+    },
+    "826966ab71c7": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.13,
+     "block": 1,
+     "why": ""
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "35": {
+   "locked": true,
+   "textures": {
+    "ffa8f261a5d0": {
+     "cls": "prop",
+     "tiles": 38,
+     "maps": 3,
+     "sat": 0.69,
+     "block": 14,
+     "why": "block 14 tiles 87% full, sat 0.69"
+    },
+    "874e97cf3d62": {
+     "cls": "water",
+     "tiles": 40,
+     "maps": 2,
+     "sat": 0.96,
+     "block": 5,
+     "why": "sat 0.96"
+    },
+    "5ebe0141a574": {
+     "cls": "ground",
+     "tiles": 26,
+     "maps": 4,
+     "sat": 0.51,
+     "block": 4,
+     "why": ""
+    },
+    "58c54bdb392d": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 2,
+     "sat": 0.52,
+     "block": 2,
+     "why": ""
+    },
+    "a3d4b2525bc6": {
+     "cls": "prop",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.36,
+     "block": 1,
+     "why": ""
+    },
+    "3760eb084014": {
+     "cls": "cliff",
+     "tiles": 54,
+     "maps": 4,
+     "sat": 0.46,
+     "block": 22,
+     "why": ""
+    },
+    "1aa8902cbabd": {
+     "cls": "ground",
+     "tiles": 8,
+     "maps": 2,
+     "sat": 0.65,
+     "block": 4,
+     "why": "sat 0.65"
+    },
+    "83256b5b51ca": {
+     "cls": "water",
+     "tiles": 16,
+     "maps": 2,
+     "sat": 0.58,
+     "block": 9,
+     "why": "sat 0.58"
+    },
+    "fcc9ff40d0e2": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.47,
+     "block": 4,
+     "why": ""
+    },
+    "c3e6fb608ddf": {
+     "cls": "ground",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 0.6,
+     "block": 3,
+     "why": "sat 0.60"
+    },
+    "0a9dbd8212fd": {
+     "cls": "ground",
+     "tiles": 5,
+     "maps": 1,
+     "sat": 0.65,
+     "block": 3,
+     "why": "sat 0.65"
+    },
+    "5b3fd9f3703c": {
+     "cls": "ground",
+     "tiles": 8,
+     "maps": 1,
+     "sat": 0.67,
+     "block": 5,
+     "why": "sat 0.67"
+    },
+    "588564e1b11f": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.5,
+     "block": 1,
+     "why": ""
+    },
+    "8d0a6f294656": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.18,
+     "block": 1,
+     "why": ""
+    },
+    "799fe5866563": {
+     "cls": "cliff",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.52,
+     "block": 1,
+     "why": ""
+    },
+    "3ad8524c469b": {
+     "cls": "ground",
+     "tiles": 5,
+     "maps": 1,
+     "sat": 0.67,
+     "block": 5,
+     "why": "sat 0.67"
+    },
+    "1cae1ffe57da": {
+     "cls": "water",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 1,
+     "block": 3,
+     "why": "sat 1.00"
+    },
+    "f813046e41a1": {
+     "cls": "ground",
+     "tiles": 16,
+     "maps": 1,
+     "sat": 0.33,
+     "block": 15,
+     "why": ""
+    },
+    "a73bd6b0f6e4": {
+     "cls": "prop",
+     "tiles": 10,
+     "maps": 1,
+     "sat": 0.11,
+     "block": 5,
+     "why": "tall"
+    },
+    "7c424191c692": {
+     "cls": "ground",
+     "tiles": 5,
+     "maps": 1,
+     "sat": 0.52,
+     "block": 3,
+     "why": ""
+    },
+    "e1bb85769fe8": {
+     "cls": "prop",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 0.18,
+     "block": 4,
+     "why": ""
+    },
+    "f317cf2bc038": {
+     "cls": "cliff",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.54,
+     "block": 4,
+     "why": ""
+    },
+    "c80d6e141800": {
+     "cls": "prop",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.21,
+     "block": 1,
+     "why": "tall"
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "36": {
+   "locked": true,
+   "textures": {
+    "31bb59bfe8dd": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.63,
+     "block": 1,
+     "why": "sat 0.63"
+    },
+    "5e867b45834f": {
+     "cls": "cliff",
+     "tiles": 22,
+     "maps": 2,
+     "sat": 0.45,
+     "block": 10,
+     "why": ""
+    },
+    "47ce9fe24f61": {
+     "cls": "ground",
+     "tiles": 21,
+     "maps": 2,
+     "sat": 0.69,
+     "block": 8,
+     "why": "sat 0.69"
+    },
+    "e2778e71378c": {
+     "cls": "cliff",
+     "tiles": 72,
+     "maps": 3,
+     "sat": 0.14,
+     "block": 24,
+     "why": "block 24 tiles 80% full"
+    },
+    "437d9a5f0e56": {
+     "cls": "ground",
+     "tiles": 11,
+     "maps": 4,
+     "sat": 0,
+     "block": 2,
+     "why": ""
+    },
+    "44cc279c2111": {
+     "cls": "cliff",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.3,
+     "block": 1,
+     "why": ""
+    },
+    "7b2a3bf1b169": {
+     "cls": "cliff",
+     "tiles": 14,
+     "maps": 1,
+     "sat": 0.25,
+     "block": 7,
+     "why": ""
+    },
+    "8ef959a986da": {
+     "cls": "cliff",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.17,
+     "block": 3,
+     "why": ""
+    },
+    "be92bd2a6464": {
+     "cls": "water",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.36,
+     "block": 1,
+     "why": ""
+    },
+    "44666588e18e": {
+     "cls": "cliff",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.33,
+     "block": 1,
+     "why": ""
+    },
+    "1c97d43f57dc": {
+     "cls": "ground",
+     "tiles": 79,
+     "maps": 1,
+     "sat": 0.74,
+     "block": 20,
+     "why": "sat 0.74"
+    },
+    "60aaa0cbad37": {
+     "cls": "ground",
+     "tiles": 12,
+     "maps": 1,
+     "sat": 0.66,
+     "block": 3,
+     "why": "sat 0.66"
+    },
+    "2cf005fdb64f": {
+     "cls": "cliff",
+     "tiles": 13,
+     "maps": 1,
+     "sat": 0.2,
+     "block": 2,
+     "why": ""
+    },
+    "643b198b6247": {
+     "cls": "prop",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.17,
+     "block": 1,
+     "why": ""
+    },
+    "3103e8981f29": {
+     "cls": "ground",
+     "tiles": 31,
+     "maps": 1,
+     "sat": 0.43,
+     "block": 26,
+     "why": ""
+    },
+    "899b191a22c8": {
+     "cls": "prop",
+     "tiles": 11,
+     "maps": 1,
+     "sat": 0.54,
+     "block": 7,
+     "why": ""
+    },
+    "538275b71518": {
+     "cls": "water",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.85,
+     "block": 4,
+     "why": "sat 0.85"
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "37": {
+   "locked": true,
+   "textures": {
+    "4fbe0009993c": {
+     "cls": "cliff",
+     "tiles": 53,
+     "maps": 4,
+     "sat": 0.03,
+     "block": 17,
+     "why": ""
+    },
+    "df14dedaa839": {
+     "cls": "ground",
+     "tiles": 116,
+     "maps": 4,
+     "sat": 0.04,
+     "block": 32,
+     "why": ""
+    },
+    "bd8cd0a9701f": {
+     "cls": "ground",
+     "tiles": 69,
+     "maps": 2,
+     "sat": 0.22,
+     "block": 60,
+     "why": ""
+    },
+    "05f27b1f0d35": {
+     "cls": "ground",
+     "tiles": 16,
+     "maps": 2,
+     "sat": 0.07,
+     "block": 4,
+     "why": ""
+    },
+    "8af2ef1b61dc": {
+     "cls": "ground",
+     "tiles": 7,
+     "maps": 1,
+     "sat": 0.35,
+     "block": 5,
+     "why": ""
+    },
+    "f37b9d177d12": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.4,
+     "block": 1,
+     "why": ""
+    },
+    "d82db107e9f0": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.06,
+     "block": 2,
+     "why": ""
+    },
+    "54b81a138301": {
+     "cls": "cliff",
+     "tiles": 24,
+     "maps": 1,
+     "sat": 0.1,
+     "block": 22,
+     "why": ""
+    },
+    "0043b553f40a": {
+     "cls": "water",
+     "tiles": 8,
+     "maps": 1,
+     "sat": 0.61,
+     "block": 7,
+     "why": "sat 0.61"
+    },
+    "5e84b8a75f44": {
+     "cls": "cliff",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.08,
+     "block": 2,
+     "why": ""
+    },
+    "3f4db2019fea": {
+     "cls": "ground",
+     "tiles": 6,
+     "maps": 2,
+     "sat": 0.05,
+     "block": 1,
+     "why": ""
+    },
+    "e65cb375bb3c": {
+     "cls": "ground",
+     "tiles": 7,
+     "maps": 2,
+     "sat": 0.01,
+     "block": 2,
+     "why": ""
+    },
+    "535b50c92436": {
+     "cls": "prop",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.34,
+     "block": 1,
+     "why": ""
+    },
+    "4122127f3357": {
+     "cls": "ground",
+     "tiles": 8,
+     "maps": 1,
+     "sat": 0.57,
+     "block": 8,
+     "why": "sat 0.57"
+    },
+    "4392f4368cd5": {
+     "cls": "ground",
+     "tiles": 5,
+     "maps": 1,
+     "sat": 0.13,
+     "block": 3,
+     "why": ""
+    },
+    "b7529fe6bfb9": {
+     "cls": "water",
+     "tiles": 46,
+     "maps": 1,
+     "sat": 0.61,
+     "block": 30,
+     "why": "sat 0.61"
+    },
+    "c194be946f74": {
+     "cls": "prop",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.33,
+     "block": 2,
+     "why": "tall"
+    },
+    "2288e58e4013": {
+     "cls": "ground",
+     "tiles": 12,
+     "maps": 1,
+     "sat": 0.03,
+     "block": 4,
+     "why": ""
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "38": {
+   "locked": true,
+   "textures": {
+    "c4e8eab92ef0": {
+     "cls": "cliff",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.38,
+     "block": 1,
+     "why": ""
+    },
+    "233cbfedcbe5": {
+     "cls": "prop",
+     "tiles": 7,
+     "maps": 1,
+     "sat": 0.16,
+     "block": 7,
+     "why": "block 7 tiles 100% full"
+    },
+    "b8a25f9e1b40": {
+     "cls": "ground",
+     "tiles": 31,
+     "maps": 1,
+     "sat": 0.77,
+     "block": 24,
+     "why": "sat 0.77"
+    },
+    "90997c02346b": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.47,
+     "block": 2,
+     "why": ""
+    },
+    "01ef468d0de0": {
+     "cls": "ground",
+     "tiles": 14,
+     "maps": 1,
+     "sat": 0.82,
+     "block": 12,
+     "why": "sat 0.82"
+    },
+    "c6212e30b323": {
+     "cls": "prop",
+     "tiles": 16,
+     "maps": 1,
+     "sat": 0.56,
+     "block": 16,
+     "why": "block 16 tiles 80% full, sat 0.56"
+    },
+    "4a134a283efb": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.5,
+     "block": 1,
+     "why": ""
+    },
+    "438375ec9db3": {
+     "cls": "water",
+     "tiles": 16,
+     "maps": 1,
+     "sat": 0.76,
+     "block": 6,
+     "why": "block 6 tiles 100% full, sat 0.76"
+    },
+    "11de142284c1": {
+     "cls": "water",
+     "tiles": 8,
+     "maps": 1,
+     "sat": 0.91,
+     "block": 3,
+     "why": "sat 0.91"
+    },
+    "e53e5fe09c09": {
+     "cls": "cliff",
+     "tiles": 5,
+     "maps": 2,
+     "sat": 0.39,
+     "block": 1,
+     "why": ""
+    },
+    "7f9caa33b82e": {
+     "cls": "prop",
+     "tiles": 28,
+     "maps": 1,
+     "sat": 0.5,
+     "block": 23,
+     "why": ""
+    },
+    "9543a3f3a94f": {
+     "cls": "water",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.81,
+     "block": 2,
+     "why": "sat 0.81"
+    },
+    "d410c12fb28e": {
+     "cls": "prop",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.57,
+     "block": 2,
+     "why": "tall, sat 0.57"
+    },
+    "c17887c8f43f": {
+     "cls": "water",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.97,
+     "block": 1,
+     "why": "sat 0.97"
+    },
+    "7fc2cedd7243": {
+     "cls": "ground",
+     "tiles": 14,
+     "maps": 1,
+     "sat": 0.81,
+     "block": 4,
+     "why": "sat 0.81"
+    },
+    "4ecd7e9730e6": {
+     "cls": "ground",
+     "tiles": 13,
+     "maps": 1,
+     "sat": 0.49,
+     "block": 6,
+     "why": ""
+    },
+    "205cfc2fc3bc": {
+     "cls": "ground",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 0.52,
+     "block": 3,
+     "why": ""
+    },
+    "5f09e49d31ce": {
+     "cls": "prop",
+     "tiles": 10,
+     "maps": 1,
+     "sat": 0.91,
+     "block": 10,
+     "why": "sat 0.91"
+    }
+   },
+   "source": "hand classification from the texture sheet, checked and locked by the user 2026-12-03"
+  },
+  "gym-volcano": {
+   "locked": false,
+   "textures": {
+    "4387880f50db": {
+     "cls": "ground",
+     "tiles": 36,
+     "maps": 1,
+     "sat": 0.77,
+     "block": 14,
+     "why": "sat 0.77"
+    },
+    "e3ecdc8381e3": {
+     "cls": "ground",
+     "tiles": 19,
+     "maps": 1,
+     "sat": 0.26,
+     "block": 11,
+     "why": ""
+    },
+    "d876f08af003": {
+     "cls": "ground",
+     "tiles": 26,
+     "maps": 1,
+     "sat": 0.41,
+     "block": 14,
+     "why": ""
+    },
+    "8a27d4566e76": {
+     "cls": "ground",
+     "tiles": 9,
+     "maps": 1,
+     "sat": 0.99,
+     "block": 2,
+     "why": "sat 0.99"
+    },
+    "26e5f2d08370": {
+     "cls": "ground",
+     "tiles": 10,
+     "maps": 1,
+     "sat": 0.47,
+     "block": 2,
+     "why": ""
+    },
+    "5db1be4bbbd9": {
+     "cls": "ground",
+     "tiles": 38,
+     "maps": 1,
+     "sat": 0.94,
+     "block": 19,
+     "why": "sat 0.94"
+    },
+    "9ddf2cc8a2ac": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.45,
+     "block": 1,
+     "why": ""
+    },
+    "e111357dd01b": {
+     "cls": "ground",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.98,
+     "block": 1,
+     "why": "sat 0.98"
+    },
+    "9fc82e50d0da": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.4,
+     "block": 1,
+     "why": ""
+    }
+   }
+  },
+  "gym-electric": {
+   "locked": false,
+   "textures": {
+    "87b1bef4fd49": {
+     "cls": "ground",
+     "tiles": 22,
+     "maps": 1,
+     "sat": 0.05,
+     "block": 6,
+     "why": "block 6 tiles 100% full"
+    },
+    "e2f4a4eaa570": {
+     "cls": "ground",
+     "tiles": 25,
+     "maps": 1,
+     "sat": 0.3,
+     "block": 4,
+     "why": ""
+    },
+    "f09692daf0f6": {
+     "cls": "ground",
+     "tiles": 19,
+     "maps": 1,
+     "sat": 0.33,
+     "block": 1,
+     "why": ""
+    },
+    "aa56b2d40672": {
+     "cls": "ground",
+     "tiles": 10,
+     "maps": 1,
+     "sat": 0.5,
+     "block": 5,
+     "why": ""
+    },
+    "1a51ceadab09": {
+     "cls": "ground",
+     "tiles": 28,
+     "maps": 1,
+     "sat": 0.49,
+     "block": 8,
+     "why": ""
+    },
+    "be4df0f4dddd": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.14,
+     "block": 1,
+     "why": ""
+    }
+   }
+  },
+  "gym-grass-traps": {
+   "locked": false,
+   "textures": {
+    "82d7ba5478ab": {
+     "cls": "ground",
+     "tiles": 5,
+     "maps": 1,
+     "sat": 0.65,
+     "block": 1,
+     "why": "sat 0.65"
+    },
+    "a20edc20b892": {
+     "cls": "ground",
+     "tiles": 37,
+     "maps": 1,
+     "sat": 0.72,
+     "block": 13,
+     "why": "sat 0.72"
+    },
+    "6f7ca59c9270": {
+     "cls": "ground",
+     "tiles": 41,
+     "maps": 1,
+     "sat": 0.69,
+     "block": 9,
+     "why": "sat 0.69"
+    },
+    "5f6367f22f98": {
+     "cls": "ground",
+     "tiles": 8,
+     "maps": 1,
+     "sat": 0.72,
+     "block": 1,
+     "why": "sat 0.72"
+    },
+    "02330aaf3209": {
+     "cls": "ground",
+     "tiles": 12,
+     "maps": 1,
+     "sat": 0.49,
+     "block": 3,
+     "why": ""
+    },
+    "2650b8af32f1": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.66,
+     "block": 1,
+     "why": "sat 0.66"
+    }
+   }
+  },
+  "gym-dojo": {
+   "locked": false,
+   "textures": {
+    "a94c5ccf2fde": {
+     "cls": "prop",
+     "tiles": 29,
+     "maps": 1,
+     "sat": 0.78,
+     "block": 7,
+     "why": "tall, sat 0.78"
+    },
+    "15a293e447d0": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.47,
+     "block": 4,
+     "why": ""
+    },
+    "629abefb7da3": {
+     "cls": "ground",
+     "tiles": 24,
+     "maps": 1,
+     "sat": 0.58,
+     "block": 4,
+     "why": "sat 0.58"
+    },
+    "d1fb400b9cd1": {
+     "cls": "ground",
+     "tiles": 96,
+     "maps": 1,
+     "sat": 0.56,
+     "block": 48,
+     "why": "sat 0.56"
+    },
+    "4e46a6eb029b": {
+     "cls": "prop",
+     "tiles": 17,
+     "maps": 1,
+     "sat": 0.79,
+     "block": 11,
+     "why": "tall, sat 0.79"
+    },
+    "8ab9fbc29c4b": {
+     "cls": "ground",
+     "tiles": 24,
+     "maps": 1,
+     "sat": 0.57,
+     "block": 5,
+     "why": "sat 0.57"
+    },
+    "bb15413992d5": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.91,
+     "block": 1,
+     "why": "sat 0.91"
+    },
+    "95baf865114a": {
+     "cls": "ground",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.99,
+     "block": 1,
+     "why": "sat 0.99"
+    },
+    "baa068e6856e": {
+     "cls": "ground",
+     "tiles": 7,
+     "maps": 1,
+     "sat": 0.59,
+     "block": 2,
+     "why": "sat 0.59"
+    }
+   }
+  },
+  "gym-desert": {
+   "locked": false,
+   "textures": {
+    "90fefafff66b": {
+     "cls": "ground",
+     "tiles": 74,
+     "maps": 1,
+     "sat": 0.25,
+     "block": 36,
+     "why": ""
+    },
+    "51473c339dc5": {
+     "cls": "ground",
+     "tiles": 5,
+     "maps": 1,
+     "sat": 0.19,
+     "block": 2,
+     "why": ""
+    },
+    "838452c29492": {
+     "cls": "prop",
+     "tiles": 42,
+     "maps": 1,
+     "sat": 0.6,
+     "block": 15,
+     "why": "block 15 tiles 93% full, sat 0.60"
+    },
+    "70d29d9bd45f": {
+     "cls": "ground",
+     "tiles": 14,
+     "maps": 1,
+     "sat": 0.63,
+     "block": 4,
+     "why": "sat 0.63"
+    },
+    "3d47533de296": {
+     "cls": "ground",
+     "tiles": 6,
+     "maps": 1,
+     "sat": 0.62,
+     "block": 4,
+     "why": "sat 0.62"
+    },
+    "4439f43881a1": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.05,
+     "block": 3,
+     "why": ""
+    }
+   }
+  },
+  "gym-dark": {
+   "locked": false,
+   "textures": {
+    "1a949632b7fa": {
+     "cls": "ground",
+     "tiles": 23,
+     "maps": 1,
+     "sat": 0.12,
+     "block": 7,
+     "why": "block 7 tiles 100% full"
+    },
+    "4b71873698db": {
+     "cls": "ground",
+     "tiles": 74,
+     "maps": 1,
+     "sat": 0.31,
+     "block": 30,
+     "why": ""
+    },
+    "33caf7a12a37": {
+     "cls": "ground",
+     "tiles": 3,
+     "maps": 1,
+     "sat": 0.21,
+     "block": 2,
+     "why": ""
+    },
+    "7790204dca9c": {
+     "cls": "ground",
+     "tiles": 98,
+     "maps": 1,
+     "sat": 0.1,
+     "block": 97,
+     "why": ""
+    },
+    "5980c6bfc789": {
+     "cls": "ground",
+     "tiles": 11,
+     "maps": 1,
+     "sat": 0.39,
+     "block": 8,
+     "why": "block 8 tiles 88% full"
+    },
+    "f876a8c5c2a6": {
+     "cls": "ground",
+     "tiles": 56,
+     "maps": 1,
+     "sat": 0.1,
+     "block": 56,
+     "why": ""
+    },
+    "f0b950edef1b": {
+     "cls": "ground",
+     "tiles": 36,
+     "maps": 1,
+     "sat": 0.14,
+     "block": 7,
+     "why": "block 7 tiles 100% full"
+    },
+    "b89b78d70ca7": {
+     "cls": "ground",
+     "tiles": 24,
+     "maps": 1,
+     "sat": 0.08,
+     "block": 4,
+     "why": ""
+    },
+    "8b1a5e0f4d9c": {
+     "cls": "ground",
+     "tiles": 4,
+     "maps": 1,
+     "sat": 0.3,
+     "block": 1,
+     "why": ""
+    },
+    "cc2ad67a2995": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.15,
+     "block": 1,
+     "why": ""
+    },
+    "3056ea05f194": {
+     "cls": "ground",
+     "tiles": 63,
+     "maps": 1,
+     "sat": 0.04,
+     "block": 63,
+     "why": ""
+    },
+    "4181e8477039": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.07,
+     "block": 1,
+     "why": ""
+    },
+    "1baf028acab3": {
+     "cls": "ground",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.06,
+     "block": 1,
+     "why": ""
+    },
+    "df2fab791b4d": {
+     "cls": "ground",
+     "tiles": 7,
+     "maps": 1,
+     "sat": 0.1,
+     "block": 7,
+     "why": ""
+    },
+    "c8ef8f5bdf1c": {
+     "cls": "ground",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.11,
+     "block": 1,
+     "why": ""
+    },
+    "741939c6f84f": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0.14,
+     "block": 1,
+     "why": ""
+    },
+    "0c59d2722795": {
+     "cls": "ground",
+     "tiles": 52,
+     "maps": 1,
+     "sat": 0.11,
+     "block": 34,
+     "why": ""
+    },
+    "91020093b24c": {
+     "cls": "prop",
+     "tiles": 44,
+     "maps": 1,
+     "sat": 0.07,
+     "block": 14,
+     "why": "block 14 tiles 100% full, tall"
+    },
+    "32b355c04cc2": {
+     "cls": "ground",
+     "tiles": 9,
+     "maps": 1,
+     "sat": 0.54,
+     "block": 2,
+     "why": ""
+    },
+    "ef9e498f43b5": {
+     "cls": "ground",
+     "tiles": 14,
+     "maps": 1,
+     "sat": 0,
+     "block": 4,
+     "why": ""
+    },
+    "efaec1c24b4e": {
+     "cls": "ground",
+     "tiles": 31,
+     "maps": 1,
+     "sat": 0.09,
+     "block": 8,
+     "why": "block 8 tiles 80% full"
+    },
+    "65572fb069b3": {
+     "cls": "ground",
+     "tiles": 1,
+     "maps": 1,
+     "sat": 0,
+     "block": 1,
+     "why": ""
+    },
+    "982f43decca3": {
+     "cls": "ground",
+     "tiles": 2,
+     "maps": 1,
+     "sat": 0.1,
+     "block": 1,
+     "why": ""
+    }
+   }
+  }
+ }
+}

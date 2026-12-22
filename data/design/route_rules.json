@@ -1,0 +1,29 @@
+{
+ "_header": "ROUTE RULES (design choice, not ROM). The tunable rules that build the route map of a single-player run: per stage the fixed / weighted / optional node slots, the extra non-battle Route, rival meetings, Warrior camps, run events (item gift / stone find weights, the legendary offer and its fixed species list as dex numbers: PROPOSED, the user approves the list), and the tutor / relearner rules (the extra Route of a stage becomes a tutor or the relearner). Read by core parseRouteRules -> RunData.routeRules; the defaults reproduce the previous hard-coded generator exactly (same seed, same map). Edited in labs/routes (export diff) and applied by an authoring script. No ROM data.",
+ "rules": {
+  "version": 1,
+  "flip": {"enabled":true},
+  "stages": [
+   {"name": "Gym 1", "slots": [{"kind":"trainer"}, {"weights":{"wild":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":1,"trimEnd":0}},
+   {"name": "Gym 2", "slots": [{"kind":"trainer"}, {"weights":{"shop":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Gym 3", "slots": [{"kind":"trainer"}, {"weights":{"wild":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Gym 4", "slots": [{"kind":"trainer"}, {"weights":{"event":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Gym 5", "slots": [{"kind":"trainer"}, {"weights":{"wild":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Gym 6", "slots": [{"kind":"trainer"}, {"weights":{"shop":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Gym 7", "slots": [{"kind":"trainer"}, {"weights":{"wild":1},"flips":true}, {"kind":"trainer"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Gym 8", "slots": [{"kind":"trainer"}, {"weights":{"event":1},"flips":true}, {"kind":"trainer"}, {"kind":"shop"}], "extra": {"chance":100,"weights":{"event":1,"shop":1,"wild":1},"minIndex":0,"trimEnd":0}},
+   {"name": "Elite 1", "slots": [], "extra": null},
+   {"name": "Elite 2", "slots": [], "extra": null},
+   {"name": "Elite 3", "slots": [], "extra": null},
+   {"name": "Elite 4", "slots": [], "extra": null},
+   {"name": "Champion", "slots": [], "extra": null}
+  ],
+  "rivals": [{"stage":0,"node":0}, {"stage":1}, {"stage":2}, {"stage":4}, {"stage":6}, {"stage":7}],
+  "camp": {"share":0.75,"min":3,"max":5,"offer":3},
+  "gameCorner": {"share":0.2,"min":0,"max":2},
+  "events": {"weights":{"plain":2,"gift":1,"stone":1},"legend":{"chance":33,"firstStage":4,"species":[639,144,379,383,483,150,643,644,384]}},
+  "tutor": {"enabled":true,"min":1,"max":2,"chance":27,"fromKinds":["event","shop","wild"],"firstStage":1,"lastStage":7},
+  "relearner": {"enabled":true,"count":1,"stages":[6,7],"replaces":"extra"},
+  "branching": {"enabled":true,"firstStage":1,"lastStage":7,"lanes":{"min":2,"max":3},"laneRanks":2,"hole":0.15,"diag":0.5,"maxCrossings":0,"pool":{"wild":3,"shop":2,"event":3}}
+ }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warrior Skill Lab</title>
+<style>
+  [hidden]{display:none!important}
+  html,body{margin:0;min-height:100%;background:#14161b;color:#e6e8ee;font:13px/1.4 system-ui,sans-serif}
+  #bar{position:sticky;top:0;z-index:20;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;padding:6px 12px;background:#1c2030ee;border-bottom:1px solid #3a4160}
+  #bar label{display:flex;gap:6px;align-items:center}
+  select,input,button{font:inherit;color:#fff;background:#262a35;border:1px solid #3a3f4d;border-radius:5px;padding:2px 6px}
+  #app{padding:12px}
+  #stagewrap{position:relative;display:inline-block;background:#2a3c78;border:2px solid #4a6ab8;border-radius:6px;line-height:0}
+  canvas#stage{image-rendering:pixelated;display:block;touch-action:none}
+  .dim{color:#9097a6;font-size:12px;line-height:1.4}
+  #log{margin:8px 0 0;min-height:34px;font-size:12px;color:#c8d2ee}
+  #err{color:#f88;padding:16px}
+  .frames{display:flex;gap:10px;flex-wrap:wrap}.frames iframe{width:720px;height:620px;border:1px solid #3a4160;border-radius:6px;background:#14161b}.frames h3{margin:0 0 4px;font-size:13px;color:#9fb0e8}
+  body.embed #bar{display:none}body.embed #app{padding:4px}
+  .ds-sktip{position:fixed;z-index:60;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #000a)}
+</style></head><body>
+<div id="bar"></div>
+<div id="app"><div id="err"></div><div id="main"></div></div>
+<script type="module" src="skilllab.js"></script></body></html>

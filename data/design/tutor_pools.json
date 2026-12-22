@@ -1,0 +1,381 @@
+{
+ "_header": {
+  "source": "authored by us; learner counts from data/design/tutors_gen1_5.json (PokeAPI tutor facts, docs/DATA_PROVENANCE.md); user decisions 2026-11-21",
+  "date": "2026-12-05",
+  "method": "authoring script (authored POOLS list + derived fields)",
+  "notes": "DESIGN CHOICE, not ROM. `price`: lesson price = round50(base(stage) x tier), base(stage) = base_early + (base_late - base_early) x min(stage, late_stage) / late_stage, capped by `max` (a late signature move reaches 6000). `src` other = no design row (a game move or a move still to author); the builder resolves it and drops an unresolved entry; a pool needs `min_ready` resolved, non-placeholder, effect-implemented moves to be offered. Generic pool names only: no character lines."
+ },
+ "price": {
+  "base_early": 1500,
+  "base_late": 5000,
+  "late_stage": 8,
+  "max": 6000,
+  "round": 50,
+  "tiers": {
+   "utility": 0.7,
+   "standard": 1.0,
+   "signature": 1.2
+  }
+ },
+ "tutor": {
+  "per_run": [
+   1,
+   2
+  ],
+  "never_gym": 1,
+  "max_per_stage": 1,
+  "route_kind": "tutor (4th kind of the extra Route draw: event / shop / wild / tutor)",
+  "kind_weight": 1,
+  "kind_weight_note": "tune so a run averages about 1.5 tutors; the Gym 1 extra Route never draws tutor",
+  "species_compat": "union of every Gen 1-5 game tutor list (facts file); others greyed with the reason",
+  "redundant_by_level": "allowed (early access)",
+  "pool_pick": "weighted toward pools the army can use (>= 1 army member learns >= 2 ready moves; never a dead pool), no pool twice in a run",
+  "min_ready": 4,
+  "moves_per_pool": [
+   4,
+   8
+  ]
+ },
+ "relearner": {
+  "per_run": 1,
+  "after_gym": 6,
+  "replaces": "the extra Route of Gym 7 or Gym 8 (seeded pick)",
+  "price_flat": 2000,
+  "scope": "level-up moves of the CURRENT species list below the unit level that it did not hold, plus level-up moves it forgot; NOT TM / tutor moves; unanswered level-up prompts stay free in the old flow and are excluded",
+  "lessons": "unlimited"
+ },
+ "pools": [
+  {
+   "id": "punch",
+   "name": "Fist Tutor",
+   "theme": "elemental and fighting punches",
+   "moves": [
+    {
+     "move": "fire-punch",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 46,
+     "n_tutor_only": 40
+    },
+    {
+     "move": "ice-punch",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 47,
+     "n_tutor_only": 45
+    },
+    {
+     "move": "thunder-punch",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 55,
+     "n_tutor_only": 51
+    },
+    {
+     "move": "dynamic-punch",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 33,
+     "n_tutor_only": 30
+    },
+    {
+     "move": "drain-punch",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 21,
+     "n_tutor_only": 21
+    },
+    {
+     "move": "mega-punch",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 30,
+     "n_tutor_only": 30
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "name": "Beam Tutor",
+   "theme": "special coverage beams and pulses",
+   "moves": [
+    {
+     "move": "dark-pulse",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 45,
+     "n_tutor_only": 36
+    },
+    {
+     "move": "signal-beam",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 55,
+     "n_tutor_only": 50
+    },
+    {
+     "move": "heat-wave",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 31,
+     "n_tutor_only": 29
+    },
+    {
+     "move": "giga-drain",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 33,
+     "n_tutor_only": 26
+    },
+    {
+     "move": "earth-power",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 38,
+     "n_tutor_only": 35
+    },
+    {
+     "move": "dragon-pulse",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 34,
+     "n_tutor_only": 25
+    },
+    {
+     "move": "hyper-voice",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 37,
+     "n_tutor_only": 28
+    }
+   ]
+  },
+  {
+   "id": "heavy",
+   "name": "Heavy Hitter Tutor",
+   "theme": "big physical coverage",
+   "moves": [
+    {
+     "move": "gunk-shot",
+     "src": "design",
+     "tier": "signature",
+     "n_learners": 19,
+     "n_tutor_only": 17
+    },
+    {
+     "move": "double-edge",
+     "src": "design",
+     "tier": "signature",
+     "n_learners": 80,
+     "n_tutor_only": 70
+    },
+    {
+     "move": "zen-headbutt",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 41,
+     "n_tutor_only": 37
+    },
+    {
+     "move": "superpower",
+     "src": "other",
+     "tier": "signature",
+     "n_learners": 48,
+     "n_tutor_only": 38
+    },
+    {
+     "move": "outrage",
+     "src": "other",
+     "tier": "signature",
+     "n_learners": 35,
+     "n_tutor_only": 22
+    },
+    {
+     "move": "aqua-tail",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 49,
+     "n_tutor_only": 42
+    },
+    {
+     "move": "iron-head",
+     "src": "other",
+     "tier": "standard",
+     "n_learners": 37,
+     "n_tutor_only": 28
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "name": "Wind Tutor",
+   "theme": "fast light hits and gales",
+   "moves": [
+    {
+     "move": "air-cutter",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 12,
+     "n_tutor_only": 9
+    },
+    {
+     "move": "twister",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 20,
+     "n_tutor_only": 15
+    },
+    {
+     "move": "dual-chop",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 19,
+     "n_tutor_only": 14
+    },
+    {
+     "move": "swift",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 66,
+     "n_tutor_only": 60
+    },
+    {
+     "move": "vacuum-wave",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 11,
+     "n_tutor_only": 11
+    },
+    {
+     "move": "sucker-punch",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 15,
+     "n_tutor_only": 9
+    },
+    {
+     "move": "bounce",
+     "src": "design",
+     "tier": "standard",
+     "n_learners": 13,
+     "n_tutor_only": 13
+    }
+   ]
+  },
+  {
+   "id": "ultimate",
+   "name": "Ultimate Tutor",
+   "theme": "signature ultimates (few species; needs new rows + recharge / charge)",
+   "moves": [
+    {
+     "move": "draco-meteor",
+     "src": "other",
+     "tier": "signature",
+     "n_learners": 17,
+     "n_tutor_only": 17
+    },
+    {
+     "move": "blast-burn",
+     "src": "other",
+     "tier": "signature",
+     "n_learners": 3,
+     "n_tutor_only": 3
+    },
+    {
+     "move": "frenzy-plant",
+     "src": "other",
+     "tier": "signature",
+     "n_learners": 2,
+     "n_tutor_only": 2
+    },
+    {
+     "move": "hydro-cannon",
+     "src": "other",
+     "tier": "signature",
+     "n_learners": 2,
+     "n_tutor_only": 2
+    },
+    {
+     "move": "sky-attack",
+     "src": "design",
+     "tier": "signature",
+     "n_learners": 4,
+     "n_tutor_only": 4
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "name": "Support Tutor",
+   "theme": "recovery and utility",
+   "moves": [
+    {
+     "move": "roost",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 19,
+     "n_tutor_only": 17
+    },
+    {
+     "move": "synthesis",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 15,
+     "n_tutor_only": 12
+    },
+    {
+     "move": "electroweb",
+     "src": "design",
+     "tier": "utility",
+     "n_learners": 6,
+     "n_tutor_only": 4
+    },
+    {
+     "move": "icy-wind",
+     "src": "other",
+     "tier": "utility",
+     "n_learners": 65,
+     "n_tutor_only": 57
+    },
+    {
+     "move": "mud-slap",
+     "src": "other",
+     "tier": "utility",
+     "n_learners": 92,
+     "n_tutor_only": 87
+    },
+    {
+     "move": "iron-defense",
+     "src": "design",
+     "tier": "utility",
+     "fx_gap": [
+      "cat:net-good-stats",
+      "multi_stat_or_2_stage"
+     ],
+     "n_learners": 37,
+     "n_tutor_only": 20
+    },
+    {
+     "move": "heal-bell",
+     "src": "design",
+     "tier": "utility",
+     "fx_gap": [
+      "cat:unique"
+     ],
+     "n_learners": 29,
+     "n_tutor_only": 28
+    },
+    {
+     "move": "stealth-rock",
+     "src": "design",
+     "tier": "utility",
+     "fx_gap": [
+      "cat:field-effect"
+     ],
+     "n_learners": 47,
+     "n_tutor_only": 42
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Node icon candidates</title>
+<body style="background:#1c2236;color:#cfd6f0;font:12px monospace;margin:8px">
+<div id="g" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<script>
+// Candidate sheet: every ROM facility icon (icon_inst atlases, cell 0) with its number and the Building.dat name(s) using it (castletown.json). Design aid for labs/singleplayer/nodeart.js.
+const D = new URLSearchParams(location.search).get('data') || '../../_out/viewer/';
+(async () => {
+  const sa = await (await fetch(D + 'strategyart/strategyart.json')).json(), ct = await (await fetch(D + 'castletown/castletown.json')).json(), names = {};
+  for (const k of Object.values(ct.kingdoms)) for (const b of k.buildings || []) for (const [lv, i] of b.icons.entries()) (names[i] ||= new Set()).add(b.name + (lv ? ' L' + (lv + 1) : ''));
+  for (let n = 0; n < 84; n++) {
+    const m = sa.atlases[`icon_inst_03_05_parts_shisetsuicon_${String(n).padStart(2, '0')}_lo`], c = m?.cells[0]; if (!c) continue; const sc = 3;
+    const d = document.createElement('div'); d.style.cssText = 'width:130px;background:#2a3250;padding:4px;text-align:center';
+    d.innerHTML = `<div style="height:${40 * sc}px;display:flex;align-items:center;justify-content:center"><div style="width:${c[2] * sc}px;height:${c[3] * sc}px;background:url(${D + m.image}) -${c[0] * sc}px -${c[1] * sc}px / ${m.w * sc}px ${m.h * sc}px no-repeat;image-rendering:pixelated"></div></div>#${n}<br>${[...(names[n] || [])].join(', ')}`;
+    g.append(d);
+  }
+})();
+</script>

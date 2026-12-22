@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "Theme families of the ROM arenas for the map builder (design choice, not ROM). A family = maps sharing most of their textures / palettes (measured by an authoring script: library.json materials by texture hash) and one look. Tiles of one family meet each other freely; a family border is a deliberate hard edge (path, wall, water line). Only metadata: no ROM content.",
+  "families": [
+    { "id": "38", "name": "plains and grass", "maps": ["38_00", "38_01", "38_02"], "evidence": "3 maps, 6..9 textures, same palette set" },
+    { "id": "33", "name": "rock and lava cave", "maps": ["33_00", "33_01", "33_02", "12_00"], "evidence": "33_xx share 9..12 textures; 12_00 shares 5" },
+    { "id": "35", "name": "plain with traps and logs", "maps": ["35_00", "35_01", "35_02", "00_00", "00_01"], "evidence": "35_xx share 4..9; 00_00 shares 3" },
+    { "id": "36", "name": "sand and jump ramps", "maps": ["36_00", "36_01", "36_02", "09_00"], "evidence": "36_xx share 2..8; 09_00 shares 2" },
+    { "id": "32", "name": "grass and water", "maps": ["32_00", "32_01", "32_02", "02_00", "32_03", "32_04"], "evidence": "32_xx share 4..8; 02_00 shares 3" },
+    { "id": "37", "name": "snow and ice", "maps": ["37_00", "37_01", "37_02", "05_00", "05_01"], "evidence": "37_xx share 2..4; 05_00 shares 2..4" },
+    { "id": "34", "name": "stone with warps", "maps": ["34_00", "34_01", "34_02", "10_00", "10_01"], "evidence": "34_xx share their set; 10_00 shares 3" },
+    { "id": "gym-volcano", "name": "volcano", "maps": ["01_00", "01_01"], "evidence": "singleton" },
+    { "id": "gym-electric", "name": "electric floors", "maps": ["03_00", "03_01"], "evidence": "singleton" },
+    { "id": "gym-grass-traps", "name": "grass maze", "maps": ["04_00"], "evidence": "singleton" },
+    { "id": "gym-dojo", "name": "wooden dojo", "maps": ["07_00"], "evidence": "singleton, prop-heavy (partial)" },
+    { "id": "gym-desert", "name": "desert", "maps": ["08_00", "08_01"], "evidence": "singleton" },
+    { "id": "gym-dark", "name": "dark castle / stone", "maps": ["13_00", "14_00", "31_00", "30_00", "15_00", "15_01"], "evidence": "dark ground sets, no shared textures: treat as one hard-edged group; 15_00 / 15_01 joined 2026-12-05 by user decision, donors only, never a fight arena (NEVER_FIGHT in arenapick.js)" },
+    { "id": "gym-city", "name": "city / industrial", "maps": ["06_00", "16_00"], "evidence": "fight ring (06_00) + cogs and crane (16_00) merged by user decision 2026-12-05; no shared texture with any family" },
+    { "id": "gym-chrysalia", "name": "walled garden", "maps": ["11_00", "11_01"], "evidence": "two arenas, 13 textures shared with each other only (audit 2026-12-05)" }
+  ]
+}

@@ -1,0 +1,2 @@
+// Catalogue keys of the DESIGN cell effects in hash order (kept import-free so hash.ts can use it; cellfx.ts re-exports it).
+export const CELL_KIND_IDS = ['spikes', 'stealth_rock', 'toxic_spikes', 'sticky_web', 'fire_pool', 'poison_pool', 'sun_field', 'rain_field', 'sand_field', 'hail_field', 'electric_terrain', 'grassy_terrain', 'misty_terrain', 'psychic_terrain', 'mud_sport', 'water_sport', 'gravity_field'] as const;

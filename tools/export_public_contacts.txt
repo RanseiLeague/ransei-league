@@ -1,0 +1,2 @@
+# Public contact addresses allowed in exported files (the project address only; never a personal one).
+contact@ranseileague.com

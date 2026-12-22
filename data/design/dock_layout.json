@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "Dock layout: DS px in the lower dock space. Camera cluster (Zoom, Rotate, Orbit) at the left, Menu next to End Turn, Warrior / Back at the ROM places. strip = offset of the Auto / Speed column from its default place above End Turn.",
+  "buttons": {
+    "ymag": { "x": 3, "y": 165 },
+    "yswap": { "x": 34, "y": 165 },
+    "orbit": { "x": 65, "y": 165 },
+    "menu": { "x": 117, "y": 165 },
+    "end": { "x": 179, "y": 165 },
+    "warrior": { "x": 126, "y": 158 },
+    "back": { "x": 194, "y": 165 }
+  },
+  "hidden": [],
+  "strip": { "dx": 0, "dy": 0 },
+  "groups": [
+    { "name": "Camera", "ids": ["ymag", "yswap", "orbit"] },
+    { "name": "Battle", "ids": ["menu", "end"] },
+    { "name": "Unit", "ids": ["warrior", "back"] }
+  ]
+}

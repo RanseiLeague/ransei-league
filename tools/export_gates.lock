@@ -1,7 +1,7 @@
 # SHA-256 of the gate files (docs/EXPORT_TOOL_DESIGN.md 3.6). Changing this file is a deliberate commit.
 24135ea63a800e9498808dfc3f02f0ec0b516437fd0773fc1797d33bd643f590  tools/export_public.py
 1cf923e8215de45999347a2aef63554f1a899c2b20ad6a52f159afa3066ba164  tools/export_gates.py
-52a1ca2ef11f252f1c578e6a96525fe51dcdf98b576fdfc147bf36e3fc7973f9  tools/export_allowlist.txt
+6c1efd644cd13f6eecc3353da95d4466c3b46111475e49b2f02adbaa80e79b6e  tools/export_allowlist.txt
 1da9635c5473de49948c89126b6ba6c149fae16dd04836fb54920885d64fcb71  tools/export_provenance.json
 fd7324eee80d689d1e78656082041de63e92e41e9d3234e6675f133c3218e7e1  tools/export_public_contacts.txt
 64372b52f27e297ab35cfa492f5c425770a1fa403c3a0bc5212d45a1b4530a0e  tools/test_export_public.py

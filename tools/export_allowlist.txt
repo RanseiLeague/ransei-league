@@ -9,6 +9,7 @@ include code core/package.json               # build config
 include code core/build.mjs                  # build script
 include doc  README.md                       # public README (owner-approved draft, gate G8)
 include doc  core/README.md                  # engine readme (reviewed per export)
+include legal LICENSE                        # root licence file, linked from README.md (same text as site/LICENSE.txt)
 
 # ---- ROM reader in the browser
 include code builder/src/**                  # in-browser ROM reader (embeds no ROM data)

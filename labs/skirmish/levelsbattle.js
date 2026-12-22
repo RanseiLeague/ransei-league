@@ -7,6 +7,7 @@ import { resolveMoveFx, setPending } from './fxcompose.js';
 import { effectLines, ENGINE_LINES } from '../shared/movefx.js';   // ONE effect-text formatter for every surface
 import { describe as fxDescribe, SPECIAL as FX_SPECIAL } from '../design/effects_text.js';
 import { buildHint } from '../shared/devhost.js';
+import { levelsMoveData } from '../shared/movetable.js';
 
 const j = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ': HTTP ' + r.status); return r.json(); };
 
@@ -19,7 +20,7 @@ export async function loadLevelsPack(core, pack, pokemon, base = '../../') {
     const byRecord = core.parseDesignSpecies(sp), design = {};
     pokemon.forEach((p, pos) => { const d = byRecord[p.index - 1]; if (d) design[pos] = { ...d, index: pos }; });
     const romCount = pack.data.moves.length;
-    pack.data = core.withDesignMoves({ ...pack.data, design, moveKeys: core.moveKeysFromDesign(mv, pack.data.moves) }, mv, sh);   // T3 (+ authored shapes, 9.21): the early (slug) moves get MoveDefs after the ROM moves (new GameData; makeSetup reads pack.data)
+    pack.data = levelsMoveData(core, { ...pack.data, design }, mv, sh);   // T3 (+ authored shapes, 9.21): the early (slug) moves get MoveDefs after the ROM moves (new GameData; makeSetup reads pack.data)
     await loadWarriorDesign(core, pack, base);
     const rows = mv.data ?? mv, designMoves = {}, byName = {}; for (const m of rows) { if (m.rom_move) designMoves[m.rom_move] = m; byName[m.name] = m; }
     const template = Object.fromEntries((fxt.data ?? fxt).map(r => [r.move, r.template]));

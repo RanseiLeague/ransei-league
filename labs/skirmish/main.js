@@ -272,7 +272,7 @@ function initSetup() {
   $('s-start').onclick = () => startBattle();
   $('s-dex').onclick = async () => (await import('../dex/dex.js')).openDex({ data: DATA });   // in-game Dex
   $('s-src').innerHTML = pack.placeholder
-    ? `Your game data is missing (${esc(pack.missing.join(', '))}). Go to the Set up page and build it again.`
+    ? `Your game data is missing (${esc(pack.missing.join(', '))}). Go to the Setup page and build it again.`
     : `Using ${esc(pack.source)}.`;
   const badge = pack.placeholder ? 'Placeholder stats' : `Real data (partial: ${book ? 'warlord items' : 'warlords missing'})`;
   const dbg = debugOn();   // data-status badge only in debug mode (brief 8: not on the game screen)

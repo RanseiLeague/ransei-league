@@ -10,6 +10,7 @@ import { tw } from './flow.js';
 import { buildHint } from '../shared/devhost.js';
 import { ensureTypeEff } from './typechart.js';
 import { reportAbandon } from './telemetry.js';
+import { levelsMoveData } from '../shared/movetable.js';
 
 /** Single-player runs always use the levels rules (design choice, not ROM). The flag is passed explicitly so this works whether or not core makes Levels the default. */
 /** DIFFICULTY (core/src/difficulty.ts): the three notches, their one-line descriptions (neutral wording) and the last choice, remembered per browser. Normal = today's game. */
@@ -42,7 +43,8 @@ export async function loadLevelsData() {
     S.D.levels = { design: core.parseDesignSpecies(sp), learnsets: core.parseLearnsets(ls), evolutions: core.parseEvolutionRules(ev), damagingMoves: core.parseDamagingMoves(mv), moveTypes: core.parseMoveTypes(mv), tms: core.parseTmShelf(ls) };   // no cfg override: core LEVELS_DEFAULTS applies (gold multiplier GOLD_MULT_DESIGN = 2x, a fixed design value; the Debug knob was removed 2026-12-21)   // damagingMoves: the starter pool excludes species with no attack at the start level (Ralts), 9.8
     core.applyGenVPrices?.(S.D.items);   // Gen V shop prices (core GENV_PRICES, design choice)
     S.designMoves = Object.fromEntries((mv.data ?? mv).map(m => [m.id, m]));
-    const lvData = core.withDesignMoves({ ...S.bdata, moveKeys: core.moveKeysFromDesign(mv, S.bdata.moves) }, mv); S.lvMoves = lvData.moves; S.lvMoveKeys = lvData.moveKeys ?? {};   // lvMoveKeys: design slug -> MoveDef id (telemetry reports a unit's known moves as these numbers)   // the MoveDefs the Levels battle uses (Gen V type / power / accuracy on ROM moves): what every move display must show (romMoveShown)
+    const sh = await j('../../data/design/shapes.json').catch(() => ({ data: [] }));
+    const lvData = levelsMoveData(core, S.bdata, mv, sh); S.lvMoves = lvData.moves; S.lvMoveKeys = lvData.moveKeys ?? {};   // lvMoveKeys: design slug -> MoveDef id (telemetry reports a unit's known moves as these numbers)   // the MoveDefs the Levels battle uses (Gen V type / power / accuracy on ROM moves): what every move display must show (romMoveShown)
     // WARRIORS: passive table (RunData.passives: warrior record id -> passive id, for the run-side text and the army screen) and the reworked skill texts (skill id -> our wording; unchanged skills keep the ROM text)
     const wp = await j('../../data/design/warrior_passives.json').catch(() => null), ws = await j('../../data/design/warrior_skills.json').catch(() => null);
     const ir = await j('../../data/design/items.json').catch(() => null);   // ITEM RULES: items switched off by the user never appear in a shop, reward or event

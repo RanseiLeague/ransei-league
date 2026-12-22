@@ -334,7 +334,8 @@ SECRETS = [
     (re.compile(r'\bUA-\d{4,}-\d+\b'), 'Google Analytics UA id'),
     (re.compile(r'\bGTM-[A-Z0-9]{5,}\b'), 'Google Tag Manager id'),
     (re.compile(r'discord(?:app)?\.com/api/webhooks/\d+'), 'Discord webhook'),
-    (re.compile(r'discord\.gg/[A-Za-z0-9]+|discord\.com/invite/[A-Za-z0-9]+'), 'Discord invite'),
+    # one invite is public on purpose (the project's own server, linked from the site pages; owner approval 2026-12-22); every other invite is still refused
+    (re.compile(r'discord\.gg/(?!Hw4bvV99Tr(?![A-Za-z0-9_-]))[A-Za-z0-9]+|discord\.com/invite/[A-Za-z0-9]+'), 'Discord invite'),
     (re.compile(r'[A-Za-z0-9-]+\.pages\.dev\b'), 'pages.dev staging URL'),
     (re.compile(r'(?:account|zone)[_ -]?(?:id)?["\']?\s*[:=]\s*["\']?[0-9a-f]{32}\b', re.I), 'Cloudflare account/zone id'),
     (re.compile(r'(?<![0-9A-Za-z])\+\d{1,3}[ .-]?\(?\d{2,4}\)?[ .-]?\d{3,4}[ .-]?\d{3,4}(?![0-9A-Za-z])'), 'phone number'),

@@ -10,7 +10,7 @@ import { SETTINGS, TABS } from './settingsdef.js';
 
 const WINDOWS = [[800, 560], [999, 700], [1000, 599], [1000, 600], [1280, 720], [1600, 900], [1920, 1080], [2560, 1440]];
 test('the roles are the decided set; caption is deleted', () => {
-  assert.deepEqual(ROLE_NAMES.sort(), ['body', 'button', 'chip', 'choice', 'heading', 'heroButton', 'label', 'mapLabel', 'tip', 'title'].sort());
+  assert.deepEqual(ROLE_NAMES.sort(), ['body', 'button', 'chip', 'choice', 'heading', 'heroButton', 'label', 'mapLabel', 'tip', 'title', 'wordmark'].sort());
 });
 test('decided sizes (user, 2026-12-21): button 28, heroButton 42, body 22, choice 22, mapLabel 22 full / 11 compact', () => {
   assert.equal(roleSpec('button', 1600, 900).h, 28); assert.equal(roleSpec('button', 800, 560).h, 28);
@@ -25,7 +25,7 @@ test('layout classes: full from 1000 x 600, compact below', () => {
 });
 for (const [w, h] of WINDOWS) test(`every role on ${w}x${h}: whole k, inside the clamp, no violation`, () => {
   for (const r of ROLE_NAMES) {
-    const s = roleSpec(r, w, h); assert.ok(Number.isInteger(s.k) && s.k >= 1, `${r} integer`); assert.ok(s.h >= MIN_GLYPH_CSS && s.h <= MAX_GLYPH_CSS, `${r} row ${s.h} in clamp`);
+    const s = roleSpec(r, w, h); assert.ok(Number.isInteger(s.k) && s.k >= 1, `${r} integer`); assert.ok(s.h >= MIN_GLYPH_CSS && s.h <= (ROLES[r].clamp ?? MAX_GLYPH_CSS), `${r} row ${s.h} in clamp`);
     assert.deepEqual(violations({ role: r, k: s.k, small: s.small }, w, h), [], r);
     const L = ladder(r, w, h), [ff, fk] = ROLES[r].floor; assert.deepEqual(L[0], s, r + ' ladder starts at the role');
     assert.ok(L.at(-1).h >= CELL[ff] * fk || L.length === 1, r + ' ladder ends at or above the floor');

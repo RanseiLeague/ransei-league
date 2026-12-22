@@ -73,7 +73,21 @@
   .splash{width:max-content;max-width:96vw;display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 4px;filter:drop-shadow(0 4px 0 #000a);animation:splashIn .7s cubic-bezier(.2,.9,.3,1) both}
   @keyframes splashIn{from{opacity:0;transform:translateY(-24px) scale(.96)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.splash{animation:none}}
-  .menu{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+  .menu{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+  /* TITLE SCENE "Rivals" (titlescene.js; design choice, not ROM): two slashes and two warlords with a partner each, fixed behind the menu. Sprites: whole-number scales set by titlescene.js, never smoothed. */
+  .rv-back{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .rv-slash{position:absolute;top:-10%;bottom:-10%;width:44%;transform:skewX(-9deg);animation:rvFade .5s both}
+  .rv-slash.rv-l{left:-9%;background:linear-gradient(180deg,#2b4fa8ee,#101a3aee);border-right:8px solid #ffd86a}
+  .rv-slash.rv-r{right:-9%;background:linear-gradient(180deg,#8a2430ee,#2a0c14ee);border-left:8px solid #ffd86a}
+  .rv-side{position:absolute;bottom:0;display:flex;align-items:flex-end;animation:rvFromL .7s .1s cubic-bezier(.2,.9,.3,1) both}
+  .rv-side.rv-l{left:0}.rv-side.rv-r{right:0;flex-direction:row-reverse;animation-name:rvFromR}
+  .rv-px{display:block;height:auto;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #0008)}
+  .rv-lord{--frac:.8;--wfrac:.36}.rv-mon{--frac:.45;--wfrac:.26;margin:0 -70px;position:relative;z-index:1}
+  @media (max-width:999px),(max-height:599px){.rv-lord{--frac:.4;--wfrac:.24}.rv-mon{display:none}}
+  @keyframes rvFade{from{opacity:0}}
+  @keyframes rvFromL{from{opacity:0;transform:translateX(-60%)}}
+  @keyframes rvFromR{from{opacity:0;transform:translateX(60%)}}
+  @media (prefers-reduced-motion:reduce){.rv-slash,.rv-side{animation:none}}
   .dsbtn:focus-visible{outline:none}
 </style><link rel="stylesheet" href="mapui.css">
 <!-- bare `three` for the Dex move animation (labs/dex/moveanim.js, loaded in this page); same pin as dex/skirmish pages. make_site.py swaps the CDN for the vendored copy. sp_lint checks every bare import reachable from main.js is mapped here. -->

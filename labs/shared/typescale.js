@@ -22,6 +22,7 @@ export const ROLES = {
   choice:   { full: ['small', 2],   compact: ['small', 2],   floor: ['small', 2],   max: 3, use: 'option / choice rows (Settings, tabs, toggles); plates are sized to the labels' },
   mapLabel: { full: ['small', 2],   compact: ['small', 1],   floor: ['small', 1],   max: 2, use: 'text drawn on a map (node plates, markers)' },
   tip:      { full: ['small', 2],   compact: ['small', 2],   floor: ['small', 2],   max: 3, use: 'Tip bodies' },
+  wordmark: { full: ['regular', 6], compact: ['regular', 4], floor: ['regular', 3], max: 6, clamp: 84, use: 'the game name on the title screen only' },   // user decision 2026-12-22 (picked with the title concept)
   chip:     { full: ['small', 1],   compact: ['small', 1],   floor: ['small', 1],   max: 2, use: "the 'i' glyph and badges; never carries words" },
 };
 export const ROLE_NAMES = Object.keys(ROLES);
@@ -57,7 +58,7 @@ export function fit(role, str, maxCss, widthDs, w, h) {
 export function violations(el, w, h) {
   const out = [], cell = CELL[el.small ? 'small' : 'regular'];
   if (!Number.isInteger(el.k) || el.k < 1) out.push('non-integer scale ' + el.k);
-  if (cell * el.k < MIN_GLYPH_CSS || cell * el.k > MAX_GLYPH_CSS) out.push(`out of clamp: ${cell * el.k} px row (${MIN_GLYPH_CSS}-${MAX_GLYPH_CSS})`);
+  if (cell * el.k < MIN_GLYPH_CSS || cell * el.k > (ROLES[el.role]?.clamp ?? MAX_GLYPH_CSS)) out.push(`out of clamp: ${cell * el.k} px row (${MIN_GLYPH_CSS}-${ROLES[el.role]?.clamp ?? MAX_GLYPH_CSS})`);
   if (el.role) {
     if (!ROLES[el.role]) out.push('unknown role ' + el.role);
     else if (!ladder(el.role, w, h).some(s => s.small === !!el.small && s.k === el.k)) { const s = roleSpec(el.role, w, h); out.push(`role mismatch: ${el.role} is ${s.small ? 'small' : 'regular'} x${s.k}, drawn ${el.small ? 'small' : 'regular'} x${el.k}`); }   // a lower rung of the ladder is a legal fit() step down

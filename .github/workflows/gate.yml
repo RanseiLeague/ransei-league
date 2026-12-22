@@ -32,6 +32,7 @@ jobs:
       - name: Path, type, size, secrets, closure, keyed name scan, tests (no ROM data here)
         env:
           GATE_KEY: ${{ secrets.GATE_KEY }}
+          PYTHONDONTWRITEBYTECODE: '1'
         run: python3 tools/public_gate/run.py
   canary:
     runs-on: ubuntu-latest

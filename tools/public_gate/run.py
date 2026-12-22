@@ -7,6 +7,7 @@ E6 (hashes against ROM-derived data) cannot run here; the local tool does it bef
 """
 from __future__ import annotations
 import json, os, subprocess, sys
+sys.dont_write_bytecode = True   # the gate checks that the tree is clean: it must not dirty it with __pycache__ itself
 
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); ROOT = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS); sys.path.insert(0, HERE)

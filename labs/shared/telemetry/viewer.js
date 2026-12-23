@@ -25,7 +25,7 @@ export async function askOptIn({ tele, dsChoice, showExample }) {
   let pick = null, cur = 'no';
   const again = tele.enabled(), text = again ? AGAIN_TEXT : PROMPT_TEXT, options = again ? AGAIN_OPTIONS : PROMPT_OPTIONS;
   for (let guard = 0; guard < 10; guard++) {
-    pick = await dsChoice(text, options, cur, EXAMPLE_BUTTON);
+    pick = await dsChoice(text, options, cur, EXAMPLE_BUTTON, { text: 'body' });   // a paragraph, not a title
     if (!pick?.side) break;
     cur = pick.cur;   // the selection is unchanged when the question comes back
     try { await showExample(); } catch { /* the viewer failing must not block the question */ }

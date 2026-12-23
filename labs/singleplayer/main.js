@@ -1,6 +1,7 @@
 // Single-player lab (SP-2): screens over the run engine (core/src/run.ts). The UI holds NO game rules: every number below comes from the engine
 // (newRun / pickStarter / pickWarrior / starterLink / runJumpTo ...) or the decoded ROM tables.
 // DS look: ROM background (uiart bg_usual_lo), DS blue window palette (Tip PANELS.blue), the game's own fonts for all text, type icons / big art / portraits from the ROM.
+import { waitForPackServer } from './packserver.js';
 import '../shared/touchGuard.js';
 import '../shared/sound/boot.js';
 import { GENDER_FILL, genderChar } from '../shared/gender.js';
@@ -150,16 +151,13 @@ export async function loadAll() {
     throw e;
   }
 }
-/** Published site only: the pack is served by the service worker. A page opened without its control (first visit, a hard reload on iOS) would fetch _out/ from the network and 404: wait for control, else reload once. */
-async function waitForPackServer() {
-  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || !('serviceWorker' in navigator) || navigator.serviceWorker.controller) return;
+/** Shown while the page waits for the service worker (packserver.js). */
+function packNote() {
   const note = document.createElement('div'); note.textContent = 'Preparing offline data...'; note.dataset.dsFontOk = 'pre-boot note: the ROM font is not loaded yet'; note.style.cssText = 'position:fixed;left:0;right:0;top:40%;text-align:center;color:#fff;font:14px monospace'; document.body.append(note);
-  try { await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise(r => { navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); setTimeout(r, 2500); }); } catch {}
-  note.remove();
-  if (!navigator.serviceWorker.controller) { let again = false; try { again = sessionStorage.getItem('cq.swReload') === '1'; sessionStorage.setItem('cq.swReload', '1'); } catch {} if (!again) location.reload(); }
+  return () => note.remove();
 }
 async function boot() {
-  await waitForPackServer();
+  await waitForPackServer(packNote);
   await loadAll();
   if (params.get('stress')) (await import('./stress.js')).applyStress(S);
   window.__sp = S;

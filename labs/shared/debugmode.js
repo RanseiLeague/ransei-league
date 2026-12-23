@@ -59,32 +59,32 @@ async function tag() {
 }
 
 /** DS choice window (same panel as dsConfirm): a question, one latched DS button per option (label, text), the chosen option's text under them, Confirm / Back.
- *  opts: [{id,label,text}], initial: id, side: optional { label } = one extra button beside the choices (never selectable, never changes Confirm): pressing it closes the window and resolves { side: true, cur } (cur = the highlighted id) so the caller can do its thing and ask again with initial = cur. Resolves the chosen id on Confirm, null on Back / Esc. Keys: Left / Right / Up / Down pick, Enter / Z confirm, Esc / Backspace / X back (pad buttons arrive as the same keys). */
-export async function dsChoice(q, opts, initial, side = null) {
+ *  opts: [{id,label,text}], initial: id, side: optional { label } = one extra button beside the choices (never selectable, never changes Confirm): pressing it closes the window and resolves { side: true, cur } (cur = the highlighted id) so the caller can do its thing and ask again with initial = cur. style: { text } = the role of the question and option text, 'title' (default, a one-line question) or 'body' (a paragraph). The window never draws below scale 2 (dsButton frames do not), is never wider than the viewport (the side button moves to its own row) and scrolls when taller. Resolves the chosen id on Confirm, null on Back / Esc. Keys: Left / Right / Up / Down pick, Enter / Z confirm, Esc / Backspace / X back (pad buttons arrive as the same keys). */
+export async function dsChoice(q, opts, initial, side = null, { text: role = 'title' } = {}) {
   if (dlg || !cfg.root) return null;
-  const a = await load(), k = Math.max(1, cfg.k()), BWD = l => buttonWidthAt(l, k), OW = Math.max(55, ...opts.map(o => BWD(o.label)), ...(side ? [BWD(side.label)] : [])), GAP = 8, SGAP = 16;   // option / side plates are as wide as the longest measured label (the window grows with them)
-  const rowW = opts.length * OW + (opts.length - 1) * GAP + (side ? SGAP + OW : 0), OKW = Math.max(62, BWD('Confirm')), BKW = Math.max(55, BWD('Back')), WIN = Math.max(256, rowW + 32, OKW + BKW + 40); let done, cur = opts.some(o => o.id === initial) ? initial : opts[0].id;
+  const a = await load(), k = Math.max(2, cfg.k()), font = role === 'title' ? a.font : a.small, LH = role === 'title' ? 14 : 12, BWD = l => buttonWidthAt(l, k), OW = Math.max(55, ...opts.map(o => BWD(o.label)), ...(side ? [BWD(side.label)] : [])), GAP = 8, SGAP = 16;   // option / side plates are as wide as the longest measured label (the window grows with them)
+  const rowW = opts.length * OW + (opts.length - 1) * GAP + (side ? SGAP + OW : 0), OKW = Math.max(62, BWD('Confirm')), BKW = Math.max(55, BWD('Back')), MAXW = Math.floor((innerWidth - 16) / k), WIN = Math.min(MAXW, Math.max(256, rowW + 32, OKW + BKW + 40)), stack = !!side && rowW > WIN - 16; let done, cur = opts.some(o => o.id === initial) ? initial : opts[0].id;
   const result = new Promise(r => { done = r; });
   const wrap = dlg = document.createElement('div'); wrap.setAttribute('role', 'alertdialog'); wrap.setAttribute('aria-label', q);
-  wrap.style.cssText = 'position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center';
-  const ql = wrapRuns(a.font, q, (WIN - 32)).lines, dl = Math.max(...opts.map(o => wrapRuns(a.font, o.text, (WIN - 32)).lines.length));
-  const yOpt = 8 + ql.length * 14 + 2, yDesc = yOpt + 28, yBtn = yDesc + dl * 14 + 6, H = yBtn + 22 + 8;
-  const box = document.createElement('div'); box.style.cssText = `position:relative;width:${WIN * k}px;height:${H * k}px;max-width:100vw`;
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;overflow:auto';
+  const ql = wrapRuns(font, q, (WIN - 32)).lines, dl = Math.max(...opts.map(o => wrapRuns(font, o.text, (WIN - 32)).lines.length));
+  const yOpt = 8 + ql.length * LH + 2, ySide = stack ? yOpt + 26 : yOpt, yDesc = ySide + 28, yBtn = yDesc + dl * LH + 6, H = Math.min(yBtn + 30, Math.max(yBtn + 26, Math.floor(innerHeight / k)));   // the bottom margin gives way (8 to 4 DS px) before the window has to scroll
+  const box = document.createElement('div'); box.style.cssText = `position:relative;width:${WIN * k}px;height:${H * k}px;margin:auto;flex:none`;
   const c = document.createElement('canvas'); c.width = WIN * k; c.height = H * k; c.style.cssText = 'display:block;image-rendering:pixelated;width:100%;height:100%';
   const ctx = c.getContext('2d'), ph = a.cmn.cells[20][3] || 47; ctx.imageSmoothingEnabled = false;
-  ctx.save(); ctx.scale(1, H / ph); a.cmn.draw(ctx, 20, 0, 0, k); ctx.restore();
-  ql.forEach((l, i) => drawRole(ctx, a.font, 'title', l, WIN / 2, 8 + i * 14, k, { align: 'c', fill: '#3c3c3c', halo: '#dfd7d7', box: [16, WIN - 16] }));
-  const dc = document.createElement('canvas'); dc.width = WIN * k; dc.height = dl * 14 * k; dc.style.cssText = `position:absolute;left:0;top:${yDesc * k}px;width:100%;height:${dl * 14 * k}px;image-rendering:pixelated;pointer-events:none`;
+  ctx.save(); ctx.scale(WIN / (a.cmn.cells[20][2] || 256), H / ph); a.cmn.draw(ctx, 20, 0, 0, k); ctx.restore();
+  ql.forEach((l, i) => drawRole(ctx, font, role, l, WIN / 2, 8 + i * LH, k, { align: 'c', fill: '#3c3c3c', halo: '#dfd7d7', box: [16, WIN - 16] }));
+  const dc = document.createElement('canvas'); dc.width = WIN * k; dc.height = dl * LH * k; dc.style.cssText = `position:absolute;left:0;top:${yDesc * k}px;width:100%;height:${dl * LH * k}px;image-rendering:pixelated;pointer-events:none`;
   const close = v => { document.removeEventListener('keydown', onKey, true); wrap.remove(); dlg = null; done(v); };
-  const x0 = Math.round((WIN - (opts.length * OW + (opts.length - 1) * GAP + (side ? SGAP + OW : 0))) / 2);
+  const x0 = Math.round((WIN - (stack ? rowW - SGAP - OW : rowW)) / 2);
   const row = [], place = (b, x, y) => { b.style.position = 'absolute'; b.style.left = x * k + 'px'; b.style.top = y * k + 'px'; return b; };
   const paint = () => {
     row.forEach(b => b.remove()); row.length = 0;
     opts.forEach((o, i) => { const b = place(dsButton(o.label, () => { cur = o.id; paint(); b.focus(); }, { k, w: OW, on: o.id === cur }), x0 + i * (OW + GAP), yOpt); b.setAttribute('aria-pressed', String(o.id === cur)); b.dataset.choice = o.id; row.push(b); box.append(b); });
     const x = dc.getContext('2d'); x.clearRect(0, 0, dc.width, dc.height);
-    wrapRuns(a.font, opts.find(o => o.id === cur).text, (WIN - 32)).lines.forEach((l, i) => drawRole(x, a.font, 'title', l, WIN / 2, i * 14, k, { align: 'c', fill: '#3c3c3c', halo: '#dfd7d7', box: [16, WIN - 16] }));
+    wrapRuns(font, opts.find(o => o.id === cur).text, (WIN - 32)).lines.forEach((l, i) => drawRole(x, font, role, l, WIN / 2, i * LH, k, { align: 'c', fill: '#3c3c3c', halo: '#dfd7d7', box: [16, WIN - 16] }));
   };
-  const sideBtn = side ? place(dsButton(side.label, () => close({ side: true, cur }), { k, w: OW }), x0 + opts.length * (OW + GAP) - GAP + SGAP, yOpt) : null; if (sideBtn) box.append(sideBtn);
+  const sideBtn = side ? place(dsButton(side.label, () => close({ side: true, cur }), { k, w: OW }), stack ? Math.round((WIN - OW) / 2) : x0 + opts.length * (OW + GAP) - GAP + SGAP, ySide) : null; if (sideBtn) box.append(sideBtn);
   const ok = place(dsButton('Confirm', () => close(cur), { k, w: OKW }), Math.round((WIN - OKW - BKW - 16) / 2), yBtn), back = place(dsButton('Back', () => close(null), { k, w: BKW }), Math.round((WIN - OKW - BKW - 16) / 2) + OKW + 16, yBtn);
   box.append(c, dc, ok, back); wrap.append(box); document.body.append(wrap); paint();
   const step = d => { const i = opts.findIndex(o => o.id === cur); cur = opts[(i + d + opts.length) % opts.length].id; paint(); };
@@ -104,7 +104,7 @@ async function ask() { const next = !debugOn(); if (await dsConfirm(next ? 'TOGG
 /** DS confirm window (replaces window.confirm, which draws in the system font): resolves true on Yes, false on No / Esc. Same window as the debug toggle; default highlight = No. Needs installDebugMode({ root }). */
 export async function dsConfirm(q) {
   if (dlg || !cfg.root) return false;
-  const a = await load(), k = Math.max(1, cfg.k()); let done;
+  const a = await load(), k = Math.max(2, cfg.k()); let done;
   const result = new Promise(r => { done = r; });
   const wrap = dlg = document.createElement('div'); wrap.setAttribute('role', 'alertdialog'); wrap.setAttribute('aria-label', q);
   wrap.style.cssText = 'position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center';

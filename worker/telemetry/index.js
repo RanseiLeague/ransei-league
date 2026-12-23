@@ -1,4 +1,4 @@
-// Telemetry endpoint: POST /t/v1 (same origin; accepts schema v1 and v2 events: the version is in the body, not the path). docs/TELEMETRY_PROPOSAL.md section 3, docs/DEPLOY.md section 11.
+// Telemetry endpoint: POST /t/v1 (same origin; accepts schema v1, v2 and v3 events: the version is in the body, not the path). docs/TELEMETRY_PROPOSAL.md section 3, docs/DEPLOY.md section 11.
 // Privacy rules enforced here and by worker/telemetry/test_worker.mjs: never reads CF-Connecting-IP / X-Forwarded-For / any IP, sets no cookie, logs nothing
 // (no console.*), stores only the validated event + the server's UTC day. EVERY reply to /t/* is an empty 204: no detail leaks, the player never sees a difference.
 import { validate, MAX_BYTES_BY_VERSION } from './schema.js';
@@ -32,7 +32,7 @@ async function readCapped(request) {
   try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(all), n }; } catch (e) { return null; }
 }
 
-// v1 events keep the v1 statement (no `km` column), so they are stored even before migrate_v2.sql ran; v2 events need the `km` column (run migrate_v2.sql BEFORE deploying a Worker that receives v2).
+// v1 events keep the v1 statement (no `km` column), so they are stored even before migrate_v2.sql ran; v2 and v3 events need the `km` column (run migrate_v2.sql BEFORE deploying a Worker that receives them). v3 adds nothing to the table: `sp` is inside `battles`.
 const INSERT = `INSERT OR IGNORE INTO runs (run, day, v, build, pack, diff, rules, end, warriors, battles)
   SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10
   WHERE (SELECT total FROM meta WHERE id = 1) < ?11 AND (SELECT day_count FROM meta WHERE id = 1) < ?12`;
@@ -47,7 +47,7 @@ export async function store(event, day, env, now) {
   const db = env.DB;
   const res = await db.batch([
     db.prepare('UPDATE meta SET day = ?1, day_count = 0 WHERE id = 1 AND day <> ?1').bind(day),
-    event.v === 2
+    event.v >= 2
       ? db.prepare(INSERT2).bind(event.run, day, event.v, event.build, event.pack, event.diff, event.rules, event.end, event.warriors, JSON.stringify(event.battles), maxRows, dayCap, JSON.stringify(event.km))
       : db.prepare(INSERT).bind(event.run, day, event.v, event.build, event.pack, event.diff, event.rules, event.end, event.warriors, JSON.stringify(event.battles), maxRows, dayCap),
     db.prepare('UPDATE meta SET total = total + changes(), day_count = day_count + changes() WHERE id = 1'),

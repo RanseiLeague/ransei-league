@@ -31,7 +31,7 @@ export function reportBattle(run, request, result) {
   try {
     if (!reportable(run) || !run.levels || !tele.enabled()) return;
     const sp = S.D.species, kind = kindOf(request.kind);
-    tele.battle({ kind, slot: request.stage, won: !!result.won, turns: result.turns ?? 1, army: request.player.map(u => ({ level: u.level ?? 1, types: sp[u.species]?.types ?? [] })), moves: result.moveStats }, { diff: run.difficulty ?? 'normal', rules: 'levels' });
+    tele.battle({ kind, slot: request.stage, won: !!result.won, turns: result.turns ?? 1, army: request.player.map(u => ({ level: u.level ?? 1, types: sp[u.species]?.types ?? [], species: u.species })), moves: result.moveStats }, { diff: run.difficulty ?? 'normal', rules: 'levels' });
     if (run.status === 'won' || (run.status === 'lost' && !retryAvailable(S.battleStart, run))) tele.finish(run.status, run.warriors?.length ?? 0, knownOf(run));   // a loss with Retry on offer stays open: the run may go on
   } catch { /* telemetry never breaks the game */ }
 }
@@ -48,7 +48,7 @@ export function startTelemetry() {
 
 /** The window 'View what will be sent' (title, Settings). */
 export const openViewer = k => openPanel({ k }, 'What will be sent', c => viewerBody({ tele, el, ink, k: c.k }));
-/** First title screen: the one-time question (No preselected). */
+/** Title screen: the question (No preselected), once; once more for a player who said Yes before species were added. */
 export async function maybeAsk(k) {
-  try { if (tele.asked()) return; await askOptIn({ tele, dsChoice, showExample: () => new Promise(res => { const ov = openViewer(k); const obs = new MutationObserver(() => { if (!ov.isConnected) { obs.disconnect(); res(); } }); obs.observe(document.body, { childList: true }); }) }); } catch { /* ignore */ }
+  try { if (!tele.needsAsk()) return; await askOptIn({ tele, dsChoice, showExample: () => new Promise(res => { const ov = openViewer(k); const obs = new MutationObserver(() => { if (!ov.isConnected) { obs.disconnect(); res(); } }); obs.observe(document.body, { childList: true }); }) }); } catch { /* ignore */ }
 }

@@ -7,7 +7,7 @@ import { SCHEMA, validateEvent, buildEvent, battleEntry, moveList, knownMoves, s
 import { createTelemetry } from './control.js';
 import { readPending, savePending, clearPending } from './pending.js';
 import { sendEvent } from './send.js';
-import { askOptIn, PROMPT_OPTIONS, PROMPT_TEXT, plainLines } from './viewer.js';
+import { askOptIn, PROMPT_OPTIONS, PROMPT_TEXT, AGAIN_TEXT, plainLines } from './viewer.js';
 import { OPTIN_KEY, PENDING_KEY, ENDPOINT, MAX_BYTES } from './config.js';
 import { byId, readSetting } from '../settingsdef.js';
 
@@ -39,7 +39,7 @@ test('the sample event and a built event validate; the Worker validator agrees (
 test('validator rejects every kind of bad field', () => {
   const ok = sampleEvent(), bad = f => { const e = structuredClone(ok); f(e); return validateEvent(e).ok; };
   assert.equal(bad(() => {}), true);
-  for (const f of [e => { e.v = 3; }, e => { delete e.km; }, e => { delete e.battles[0].mv; }, e => { e.km = [[1, 1]]; }, e => { e.km = [['tackle']]; }, e => { e.km = [[1024]]; }, e => { e.battles[0].mv = [[1, 2, 3, 4]]; }, e => { e.battles[0].mv = [[5, 1, 1, 1], [5, 1, 1, 1]]; }, e => { e.battles[0].mv = [['x', 1, 1, 1]]; }, e => { e.battles[0].mv = [[1, 1, 1, 100000]]; }, e => { e.battles[0].mv = Array.from({ length: 25 }, (_, i) => [i, 1, 1, 1]); }, e => { e.extra = 1; }, e => { e.run = 'xyz'; }, e => { e.run = 'A'.repeat(32); }, e => { e.build = 'v1'; }, e => { e.pack = 0; }, e => { e.diff = 'insane'; }, e => { e.rules = 'x'; },
+  for (const f of [e => { e.v = 4; }, e => { e.v = 2; }, e => { delete e.battles[0].sp; }, e => { e.battles[0].sp = [1, 2]; }, e => { e.battles[0].sp = [1, 2, "x"]; }, e => { e.battles[0].sp = [1, 2, 1024]; }, e => { delete e.km; }, e => { delete e.battles[0].mv; }, e => { e.km = [[1, 1]]; }, e => { e.km = [['tackle']]; }, e => { e.km = [[1024]]; }, e => { e.battles[0].mv = [[1, 2, 3, 4]]; }, e => { e.battles[0].mv = [[5, 1, 1, 1], [5, 1, 1, 1]]; }, e => { e.battles[0].mv = [['x', 1, 1, 1]]; }, e => { e.battles[0].mv = [[1, 1, 1, 100000]]; }, e => { e.battles[0].mv = Array.from({ length: 25 }, (_, i) => [i, 1, 1, 1]); }, e => { e.extra = 1; }, e => { e.run = 'xyz'; }, e => { e.run = 'A'.repeat(32); }, e => { e.build = 'v1'; }, e => { e.pack = 0; }, e => { e.diff = 'insane'; }, e => { e.rules = 'x'; },
     e => { e.end = 'quit'; }, e => { e.warriors = -1; }, e => { e.battles[0].k = 'wild'; }, e => { e.battles[0].name = 'x'; }, e => { e.battles[0].r = 'draw'; }, e => { e.battles[0].t = 0; }, e => { e.battles[0].t = 301; },
     e => { e.battles[0].n = 7; }, e => { e.battles[0].lv = [0, 5, 5]; }, e => { e.battles[0].lv = [101, 5, 5]; }, e => { e.battles[0].lv = [5, 5]; }, e => { e.battles[0].ty = [1, 2]; }, e => { e.battles[0].ty[0] = 'fire'; },
     e => { e.battles = new Array(121).fill(e.battles[0]); }, e => { e.battles[3].r = 'loss'; }]) assert.equal(bad(f), false, String(f));
@@ -72,7 +72,7 @@ test('battle entry: levels clamped, type counts per type, army capped at 6', () 
 });
 
 test('serialize: at most 16 KB, the oldest battles go first, ASCII bytes; viewLines join to the same bytes', () => {
-  const big = { ...sampleEvent(), end: 'lost', battles: Array.from({ length: 120 }, (_, i) => battleEntry(bat('trainer', i % 12, i % 7 !== 0, 20 + (i % 50), 6))) };
+  const big = { ...sampleEvent(), end: 'lost', battles: Array.from({ length: 120 }, (_, i) => ({ ...battleEntry(bat('trainer', i % 12, i % 7 !== 0, 20 + (i % 50), 6)), sp: [1, 2, 3, 4, 5, 6] })) };
   big.battles[119].r = 'loss';
   const text = serialize(big); assert.ok(text.length <= MAX_BYTES, String(text.length)); assert.equal(Buffer.byteLength(text), text.length);
   assert.ok(validateEvent(JSON.parse(text)).ok);
@@ -201,8 +201,8 @@ test('v1 records saved by an older page still validate, serialize at their 16 KB
 
 test('size: typical v2 run is small, the largest valid run is trimmed (oldest battles first) to fit 32 KB', () => {
   const mv = n => Array.from({ length: n }, (_, i) => [i * 40, 1500, 1500, 90000]);
-  const mkb = (i, n) => ({ ...battleEntry(bat('trainer', i % 12, true, 20, 6)), mv: mv(n) });
-  const typical = { ...sampleEvent(), battles: Array.from({ length: 40 }, (_, i) => ({ ...battleEntry(bat('trainer', i % 12, true, 12, 4)), mv: [[3, 4, 3, 120], [17, 5, 5, 210], [40, 2, 2, 60], [99, 3, 2, 80], [101, 1, 1, 30], [160, 2, 1, 44]] })) };
+  const mkb = (i, n) => ({ ...battleEntry(bat('trainer', i % 12, true, 20, 6)), mv: mv(n), sp: [1, 2, 3, 4, 5, 6] });
+  const typical = { ...sampleEvent(), battles: Array.from({ length: 40 }, (_, i) => ({ ...battleEntry(bat('trainer', i % 12, true, 12, 4)), mv: [[3, 4, 3, 120], [17, 5, 5, 210], [40, 2, 2, 60], [99, 3, 2, 80], [101, 1, 1, 30], [160, 2, 1, 44]], sp: [1, 40, 133, 202] })) };
   const tl = serialize(typical).length; assert.ok(tl > 6000 && tl < 16384, 'typical 40-battle run ' + tl);
   const worst = { ...sampleEvent(), battles: Array.from({ length: 120 }, (_, i) => mkb(i, 24)) };
   assert.ok(validateEvent(worst).ok);
@@ -212,9 +212,37 @@ test('size: typical v2 run is small, the largest valid run is trimmed (oldest ba
 test('viewer: plain words list every move number with use / hit / damage, and the exact text is unchanged', () => {
   const ev = sampleEvent(), lines = plainLines(ev);
   assert.match(lines[0], /Moves known at the end: unit 1: 5, 22, 40, 87; unit 2: 9, 33, 61;/);
-  assert.match(lines[1], /^Battle 1: trainer 0, won in 6 turns, 3 units\. move 5: used 4, hit 4, damage 52; move 22: used 3, hit 2, damage 31\.$/);
+  assert.match(lines[1], /^Battle 1: trainer 0, won in 6 turns, 3 units: Pokémon 1 level 5, Pokémon 4 level 5, Pokémon 7 level 4\. move 5: used 4, hit 4, damage 52; move 22: used 3, hit 2, damage 31\.$/);
   assert.equal(lines.length, 1 + ev.battles.length);
   assert.ok(plainLines({ v: 1, battles: [{ k: 'gym', s: 1, r: 'loss', t: 3, n: 2 }] })[0].endsWith('2 units.'));
   assert.equal(viewLines(ev).join(''), serialize(ev));
-  assert.match(PROMPT_TEXT, /which moves were used/); assert.ok(!/[A-Za-z]{4,}/.test(lines[1].replace(/Battle|trainer|used|damage|move|won|turns|units|hit|lost|champion|gym|elite|event|No/g, '')), 'only numbers and the closed words');
+  assert.match(PROMPT_TEXT, /which moves were used/); assert.ok(!/[A-Za-z]{4,}/.test(lines[1].replace(/Pokémon|level|Battle|trainer|used|damage|move|won|turns|units|hit|lost|champion|gym|elite|event|No/g, '')), 'only numbers and the closed words');
+});
+
+const mons = n => Array.from({ length: n }, (_, i) => ({ level: 10 + i, types: [0], species: 40 - i }));
+const monBattle = { kind: 'gym', slot: 0, won: true, turns: 5, army: mons(3) };
+
+test('v3: species numbers go with the levels, only after a Yes to the wording that names them', async () => {
+  const { f, t, st } = mk(); t.setEnabled(true);
+  t.battle(monBattle, INFO); t.finish('won', 1); await tick();
+  const ev = JSON.parse(f.calls[0].o.body); assert.equal(ev.v, 3); assert.deepEqual(ev.battles[0].sp, [40, 39, 38]); assert.deepEqual(ev.battles[0].lv, [10, 11, 12]);
+  const { validate } = await import('../../../worker/telemetry/schema.js').catch(() => ({})); if (validate) assert.deepEqual(validate(ev).event, ev);
+  // On since before species: no consent key, so the report stays v2 and the question is asked again
+  st.m.delete('conquest.telemetry.consent'); st.setItem('conquest.telemetry.asked', '1');
+  assert.equal(t.needsAsk(), true);
+  t.battle(monBattle, INFO); t.finish('won', 1); await tick();
+  const old = JSON.parse(f.calls[1].o.body); assert.equal(old.v, 2); assert.equal('sp' in old.battles[0], false);
+});
+
+test('v3: who is asked, and what the second question does', async () => {
+  const ask = async (setup, answer) => { const { t, st } = mk(); setup(st); const seen = [];
+    if (!t.needsAsk()) return { t, seen };
+    await askOptIn({ tele: t, dsChoice: async text => { seen.push(text); return answer; }, showExample: async () => {} }); return { t, seen, st }; };
+  const oldYes = st => { st.setItem(OPTIN_KEY, '1'); st.setItem('conquest.telemetry.asked', '1'); };
+  let x = await ask(oldYes, 'yes'); assert.deepEqual(x.seen, [AGAIN_TEXT]); assert.equal(x.t.enabled(), true); assert.equal(x.t.needsAsk(), false);
+  x = await ask(oldYes, 'no'); assert.equal(x.t.enabled(), false); assert.equal(x.t.needsAsk(), false);
+  x = await ask(st => { st.setItem(OPTIN_KEY, '0'); st.setItem('conquest.telemetry.asked', '1'); }, 'yes'); assert.deepEqual(x.seen, [], 'who said No is not asked again');
+  x = await ask(() => {}, 'yes'); assert.deepEqual(x.seen, [PROMPT_TEXT]); assert.equal(x.t.needsAsk(), false);
+  assert.match(PROMPT_TEXT, /Pokémon you used \(as numbers\)/);
+  assert.match(plainLines(sampleEvent()).join(' '), /Pokémon 1 level 5/);
 });

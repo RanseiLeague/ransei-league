@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "Telemetry schema v2 = v1 plus move numbers (docs/TELEMETRY_SCHEMA_V2.md). Shared by the Worker and the client; the client keeps an identical copy (labs/shared/telemetry/schema.v2.json) and a test fails when they differ.",
+  "note": "Telemetry schema v2 = v1 plus move numbers; v3 = v2 plus species numbers per battle, same limits (docs/TELEMETRY_SCHEMA_V2.md). Shared by the Worker and the client; the client keeps an identical copy (labs/shared/telemetry/schema.v2.json) and a test fails when they differ.",
   "diff": [
     "easy",
     "normal",
@@ -36,6 +36,7 @@
     "typeIdMax": 17,
     "buildMaxLen": 16,
     "packMax": 100000,
+    "speciesIdMax": 1023,
     "moveIdMax": 1023,
     "movesPerBattle": 24,
     "movesPerUnit": 4,

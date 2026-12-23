@@ -184,3 +184,19 @@ test('v2: no names anywhere: every string in a valid event is a closed word, a h
   const closed = new Set([...SCHEMA2.diff, ...SCHEMA2.rules, ...SCHEMA2.end, ...SCHEMA2.kinds, 'win', 'loss']);
   for (const s of strings) assert.ok(closed.has(s) || /^[0-9a-f]{32}$/.test(s) || /^\d+\.\d+\.\d+$/.test(s), s);
 });
+
+// ---------- schema v3: species numbers ----------
+const ev3 = () => { const e = ev2(); e.v = 3; e.battles[0].sp = [25, 0]; return e; };
+test('v3: stored with sp inside battles and km in its column; v2 is still stored next to it; no migration beyond km', async () => {
+  const e = ev3();
+  is204(await post(e, env)); is204(await post(ev2(), env));
+  assert.equal(rows(env), 2);
+  const stored = env.DB.raw.prepare('SELECT battles, km FROM runs WHERE run = ?').get(e.run);
+  assert.deepEqual(JSON.parse(stored.battles)[0].sp, [25, 0]); assert.deepEqual(JSON.parse(stored.km), e.km);
+});
+test('v3: sp is checked strictly and belongs to v3 only', () => {
+  const bad = (f) => { const e = ev3(); f(e); assert.equal(validate(e).ok, false); };
+  assert.equal(validate(ev3()).ok, true);
+  bad((e) => { delete e.battles[0].sp; }); bad((e) => { e.battles[0].sp = [25]; }); bad((e) => { e.battles[0].sp = [25, 'Pikachu']; });
+  bad((e) => { e.battles[0].sp = [25, 1024]; }); bad((e) => { e.battles[0].sp = [25, -1]; }); bad((e) => { e.v = 2; });
+});

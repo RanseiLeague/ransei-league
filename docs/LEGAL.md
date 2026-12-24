@@ -9,7 +9,7 @@ This project distributes only:
 1. **Original code**: the port engine, platform layer and tools.
 2. **A builder tool** that reads a ROM the *player* supplies and generates all game data locally on their machine.
 
-Players must provide their own legally dumped cartridge (`VPYT`, USA/Australia Rev 1). This is the same model as [emerald-3ds](https://github.com/ZallaxDev/emerald-3ds).
+Players must provide their own legally dumped cartridge (`VPYT`, USA/Australia Rev 0 or 1). This is the same model as [emerald-3ds](https://github.com/ZallaxDev/emerald-3ds).
 
 ## What is allowed in the repo
 - Code that *parses* ROM formats, and format documentation (offsets, field meanings, magic values, record sizes, algorithms such as decompression or the MSG.DAT XOR key).

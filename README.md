@@ -10,7 +10,18 @@ An unofficial, non-commercial fan-made tactics game in the style of a Nintendo D
 
 - It is a browser game that runs on your own device. This repository holds **original code, tools and documentation only**.
 - It contains **no ROM and nothing taken from the game**: no graphics, text, models, music or data. None is hosted on the site or distributed in this repository, and none ever will be.
-- You must supply **your own legally dumped ROM** of *Pokémon Conquest*, USA / Australia release, **Rev 1** (game code `VPYT`), from a cartridge you own. This project does not tell you where to get one, and asks you not to send ROM files or extracted game assets to anyone through it.
+- You must supply **your own legally dumped ROM** of *Pokémon Conquest*, USA / Australia release (game code `VPYT`), **Rev 0 or Rev 1**, from a cartridge you own. This project does not tell you where to get one, and asks you not to send ROM files or extracted game assets to anyone through it.
+
+  Accepted ROMs (the page checks what is inside the file, not its name):
+
+  ```
+  Pokémon Conquest (NTR-VPYT) (Rev. 0).nds
+  ```
+
+  ```
+  Pokemon Conquest (USA, Australia) (Rev 1) (NDSi Enhanced).nds
+  ```
+
 - When you give the page your ROM, a builder script on the page reads it and generates the game data **inside your browser**. The ROM is never uploaded. The built data stays in your browser's storage, and you can delete it at any time from the setup page.
 - It is non-commercial.
 

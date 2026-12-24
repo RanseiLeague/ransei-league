@@ -168,7 +168,8 @@ describe('ROM identification errors', () => {
     assert.equal(await code(new Uint8Array(0x300)), 'not-ds');
     assert.equal(await code(header('ABCD', 0)), 'wrong-game');
     assert.equal(await code(header('VPYJ', 0)), 'wrong-region');
-    assert.equal(await code(header('VPYT', 0)), 'wrong-revision');
+    assert.equal(await code(header('VPYT', 2)), 'wrong-revision');
+    for (const rev of [0, 1]) assert.equal(await code(header('VPYT', rev)), 'truncated');   // an accepted revision passes the header checks; this stub is shorter than any dump
     assert.equal(await code(header('VPYT', 1, 0x1000000)), 'truncated');
     assert.equal(await code(header('VPYT', 1)), 'truncated');
     try { await identifyRom(header('VPYE', 0)); } catch (e) { assert.match((e as Error).message, /VPYE/); }

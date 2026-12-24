@@ -6,16 +6,31 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** CONQUEST_ROM, else the single *.nds in _rom/ (or the project root, for older checkouts); null when absent. */
+/** The *.nds in _rom/ (or the project root, for older checkouts) with this header revision byte; null when absent. With several (dump forms of one revision), the first by name. */
+export function findRomRevision(revision: number): string | null {
+  for (const dir of [path.join(ROOT, '_rom'), ROOT]) {
+    if (!fs.existsSync(dir)) continue;
+    const found = fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.nds')).map((f) => path.join(dir, f)).filter((p) => {
+      const b = Buffer.alloc(1), fd = fs.openSync(p, 'r');
+      try { return fs.readSync(fd, b, 0, 1, 0x1e) === 1 && b[0] === revision; } finally { fs.closeSync(fd); }
+    });
+    if (found.length) return found.sort()[0];
+  }
+  return null;
+}
+
+/** All *.nds in _rom/ with this header revision byte. */
+export function romsOfRevision(revision: number): string[] {
+  const dir = path.join(ROOT, '_rom');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.nds')).map((f) => path.join(dir, f)).filter((p) => fs.readFileSync(p)[0x1e] === revision).sort();
+}
+
+/** CONQUEST_ROM, else the Rev 1 ROM (the reference for the golden tests), else Rev 0; null when absent. */
 export function findRom(): string | null {
   const env = process.env.CONQUEST_ROM;
   if (env) return fs.existsSync(env) ? env : null;
-  for (const dir of [path.join(ROOT, '_rom'), ROOT]) {
-    if (!fs.existsSync(dir)) continue;
-    const found = fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.nds'));
-    if (found.length === 1) return path.join(dir, found[0]);
-  }
-  return null;
+  return findRomRevision(1) ?? findRomRevision(0);
 }
 
 export interface Decoded { w: number; h: number; rgba: Uint8Array }

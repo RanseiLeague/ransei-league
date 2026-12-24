@@ -10,6 +10,7 @@ h1{margin:0;font-size:26px;letter-spacing:.5px}h2{margin:0 0 6px;font-size:17px;
 p{margin:6px 0}ul{margin:6px 0;padding-left:22px}li{margin:3px 0}
 a{color:var(--gold)}.cream a{color:#1c2c66}
 small,.dim{opacity:.75}code{background:#0006;padding:1px 5px;border-radius:3px;font-size:13px}
+code.romname{display:block;width:fit-content;max-width:100%;margin:4px 0;padding:4px 8px;white-space:pre;overflow-x:auto;user-select:all;-webkit-user-select:all;color:var(--ink)}
 .btn{display:inline-block;min-height:44px;font:inherit;font-weight:700;color:var(--panel);background:var(--edge);border:3px solid var(--rim);border-radius:5px;padding:7px 22px;cursor:pointer;text-decoration:none}
 .btn:hover:not(:disabled):not([aria-disabled=true]){border-color:var(--gold)}
 .btn:disabled,.btn[aria-disabled=true]{opacity:.4;cursor:not-allowed}

@@ -1,6 +1,6 @@
 export { buildPack, buildPackAll, computeContentHash, PACK_VERSION, BUILDER_VERSION, PACK_FORMAT, MANIFEST_PATH, INDEX_PATH } from './pack.ts';
 export type { Manifest, ManifestFile, BuildOptions } from './pack.ts';
-export { identifyRom, checkHeader, readHeader, RomError, KNOWN_DUMPS, CANONICAL_ROM_SHA1, EXPECTED_GAME_CODE, EXPECTED_REVISION } from './rom.ts';
+export { identifyRom, checkHeader, readHeader, RomError, KNOWN_DUMPS, canonicalSha1, EXPECTED_GAME_CODE, ACCEPTED_REVISIONS, ROM_FILE_NAMES } from './rom.ts';
 export type { RomInfo, RomErrorCode } from './rom.ts';
 export { identifyRomSource, compactRom, sourceFromFile, sourceFromBytes, sha1Stream, SKIP_DIRS } from './lazyrom.ts';
 export type { RomSource } from './lazyrom.ts';

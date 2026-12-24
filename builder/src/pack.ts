@@ -2,7 +2,7 @@
 import { fileBytes, listFiles } from './nitrofs.ts';
 import { sha256Hex } from './hash.ts';
 import { jsonBytes, strBytes } from './json.ts';
-import { identifyRom, CANONICAL_ROM_SHA1, EXPECTED_GAME_CODE, EXPECTED_REVISION } from './rom.ts';
+import { identifyRom, canonicalSha1, EXPECTED_GAME_CODE } from './rom.ts';
 import { STEPS } from './steps.ts';
 import { maybeYield } from './tick.ts';
 import type { BuildContext, OnProgress, PackFile, SectionInfo } from './types.ts';
@@ -116,11 +116,12 @@ export async function* buildPack(
   manifestFiles.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   const contentHash = await computeContentHash(PACK_VERSION, manifestFiles);
   const counts = { ...ctx.counts, files: manifestFiles.length + 1, bytes: manifestFiles.reduce((a, f) => a + f.size, 0) };
+  const revision = info?.revision ?? rom[0x1e];
   const manifest: Manifest = {
     format: PACK_FORMAT,
     packVersion: PACK_VERSION,
     builderVersion: BUILDER_VERSION,
-    rom: { gameCode: EXPECTED_GAME_CODE, revision: EXPECTED_REVISION, sha1: CANONICAL_ROM_SHA1, title: info?.title ?? 'PSL_E' },
+    rom: { gameCode: EXPECTED_GAME_CODE, revision, sha1: canonicalSha1(revision), title: info?.title ?? 'PSL_E' },
     contentHash,
     counts,
     sections: ctx.sections,

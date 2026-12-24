@@ -1,23 +1,44 @@
 // ROM identification and validation: header checks first (fast, friendly errors), SHA-1 last.
 //
-// Hashes of the expected dump are allowed in the repo. Three byte-identical-in-content
-// variants of the same dump are accepted: the full 256 MB image, the DSi-trimmed image and the
-// NDS-trimmed image (everything after the trim point is 0xFF padding in the full image).
+// Hashes of the expected dumps are allowed in the repo. Two revisions are accepted (header byte 0x1E), each as the full 256 MB image,
+// the DSi-trimmed image or the NDS-trimmed image (everything after the trim point is 0xFF padding in the full image).
+// Both revisions have the same ARM9 / overlay code and file layout, so no address differs (docs/ROM_REVISIONS.md).
 import { ascii, u16, u32 } from './bytes.ts';
 import { sha1Hex } from './hash.ts';
 
 export const EXPECTED_GAME_CODE = 'VPYT';
-export const EXPECTED_REVISION = 1;
+export const ACCEPTED_REVISIONS: readonly number[] = [0, 1];
 export const EXPECTED_TITLE = 'PSL_E';
-
-/** SHA-1 of the first `length` bytes of the expected dump (Pokemon Conquest (USA, Australia) (Rev 1)). */
-export const KNOWN_DUMPS: readonly { length: number; sha1: string; kind: 'full' | 'dsi-trimmed' | 'nds-trimmed' }[] = [
-  { length: 268435456, sha1: '308e1609929dd78dbbff4f531a2cd17f873a3778', kind: 'full' },
-  { length: 153946112, sha1: '80e69ff759263dc01795a08624374f99942a1e9b', kind: 'dsi-trimmed' },
-  { length: 153325056, sha1: '9bc65aa63e69726be2621f5bb7b7a32df206ccf2', kind: 'nds-trimmed' },
+/** File names of the accepted ROMs, as shown to players (owner-approved, 2026-12-23). Only for messages and pages: the file name is never checked. */
+export const ROM_FILE_NAMES: readonly string[] = [
+  'Pokémon Conquest (NTR-VPYT) (Rev. 0).nds',
+  'Pokemon Conquest (USA, Australia) (Rev 1) (NDSi Enhanced).nds',
 ];
-/** The pack records this one (the full-dump hash) so trimmed and full dumps give identical packs. */
-export const CANONICAL_ROM_SHA1 = KNOWN_DUMPS[0].sha1;
+/** Appended to the wrong-ROM errors; each name stays on a line of its own (the pages show those lines unwrapped). */
+const acceptedRoms = (): string => '\nAccepted ROMs:\n' + ROM_FILE_NAMES.join('\n');
+
+export type DumpKind = 'full' | 'dsi-trimmed' | 'nds-trimmed';
+
+/** SHA-1 of the first `length` bytes of each accepted dump. A revision can have several dump forms that agree in everything the builder reads
+ *  (secure area encrypted or not, DSi-only region). The first `full` entry of a revision is its canonical hash, so keep the order. */
+export const KNOWN_DUMPS: readonly { revision: number; length: number; sha1: string; kind: DumpKind }[] = [
+  { revision: 1, length: 268435456, sha1: '308e1609929dd78dbbff4f531a2cd17f873a3778', kind: 'full' },
+  { revision: 1, length: 153946112, sha1: '80e69ff759263dc01795a08624374f99942a1e9b', kind: 'dsi-trimmed' },
+  { revision: 1, length: 153325056, sha1: '9bc65aa63e69726be2621f5bb7b7a32df206ccf2', kind: 'nds-trimmed' },
+  { revision: 0, length: 268435456, sha1: 'a3ba5055e4e788a8a38d246d14ce04ea0404bce5', kind: 'full' },
+  { revision: 0, length: 153946112, sha1: '1fbae6e80ae24f41504adb37c1687e8872b40948', kind: 'dsi-trimmed' },
+  { revision: 0, length: 153325056, sha1: '8d89fee7797e5b3317b6e8d849a074bf65ca3c43', kind: 'nds-trimmed' },
+  // Rev 0, second form: secure area decrypted, DSi-only region (0x9280000..) different.
+  { revision: 0, length: 268435456, sha1: 'abebe612e7eab36dfee00e97c3c132fb2a5052d8', kind: 'full' },
+  { revision: 0, length: 153946112, sha1: '826ea3cb88f070748bc64d541793389c0c72253c', kind: 'dsi-trimmed' },
+  { revision: 0, length: 153325056, sha1: '8ee3b173a1926eb7b5f2c164b6d14ac97117399a', kind: 'nds-trimmed' },
+];
+/** The pack records the full-dump hash of its revision, so trimmed and full dumps of one revision give identical packs. */
+export const canonicalSha1 = (revision: number): string => {
+  const k = KNOWN_DUMPS.find((d) => d.revision === revision && d.kind === 'full');
+  if (!k) throw new Error('no known dump for revision ' + revision);
+  return k.sha1;
+};
 
 export type RomErrorCode =
   | 'too-small' | 'not-ds' | 'wrong-game' | 'wrong-region' | 'wrong-revision' | 'truncated' | 'bad-dump';
@@ -41,7 +62,7 @@ export interface RomInfo {
   size: number;
   /** SHA-1 of the bytes that matched a known dump (hex). */
   matchedSha1: string;
-  dumpKind: 'full' | 'dsi-trimmed' | 'nds-trimmed';
+  dumpKind: DumpKind;
 }
 
 /** CRC-16/MODBUS as used by the NDS header checksum. */
@@ -88,16 +109,15 @@ export function checkHeader(rom: Uint8Array, size: number = rom.length): HeaderI
     if (h.gameCode.startsWith('VPY')) {
       throw new RomError('wrong-region',
         `This is Pokemon Conquest, but a different release (game code ${h.gameCode}). This port needs the USA/Australia release, ` +
-        `game code ${EXPECTED_GAME_CODE}, revision ${EXPECTED_REVISION}.`);
+        `game code ${EXPECTED_GAME_CODE}, revision ${ACCEPTED_REVISIONS.join(' or ')}.` + acceptedRoms());
     }
     throw new RomError('wrong-game',
       `This ROM is "${h.title || 'unknown'}" (game code ${h.gameCode}), not Pokemon Conquest. This port needs Pokemon Conquest ` +
-      `(USA/Australia), game code ${EXPECTED_GAME_CODE}.`);
+      `(USA/Australia), game code ${EXPECTED_GAME_CODE}.` + acceptedRoms());
   }
-  if (h.revision !== EXPECTED_REVISION) {
+  if (!ACCEPTED_REVISIONS.includes(h.revision)) {
     throw new RomError('wrong-revision',
-      `This is revision ${h.revision} of Pokemon Conquest. This port needs revision ${EXPECTED_REVISION} ` +
-      '("Rev 1" in the file name).');
+      `This is revision ${h.revision} of Pokemon Conquest. This port needs revision ${ACCEPTED_REVISIONS.join(' or ')}.` + acceptedRoms());
   }
   if (size < h.usedSize) {
     throw new RomError('truncated',
@@ -117,22 +137,22 @@ export async function identifyRom(rom: Uint8Array): Promise<RomInfo> {
 export async function identifyWith(head: Uint8Array, size: number, hashPrefix: (len: number) => Promise<string>): Promise<RomInfo> {
   const rom = { length: size } as { length: number };
   const h = checkHeader(head, size);
-  const tried = new Set<number>();
   let lastLen = 0;
   let lastHash = '';
-  for (const k of KNOWN_DUMPS) {
-    if (k.length > rom.length || tried.has(k.length)) continue;
-    tried.add(k.length);
-    lastLen = k.length;
-    lastHash = await hashPrefix(k.length);
-    if (lastHash === k.sha1) {
+  const dumps = KNOWN_DUMPS.filter((d) => d.revision === h.revision);
+  for (const len of new Set(dumps.map((d) => d.length))) {
+    if (len > rom.length) continue;
+    lastLen = len;
+    lastHash = await hashPrefix(len);
+    const k = dumps.find((d) => d.length === len && d.sha1 === lastHash);
+    if (k) {
       return {
         title: h.title, gameCode: h.gameCode, maker: h.maker, revision: h.revision, unitCode: h.unitCode,
         usedSize: h.usedSize, size: rom.length, matchedSha1: k.sha1, dumpKind: k.kind,
       };
     }
   }
-  if (rom.length < KNOWN_DUMPS[2].length) {
+  if (rom.length < Math.min(...dumps.map((d) => d.length))) {
     throw new RomError('truncated', 'This ROM file is cut short (' + rom.length + ' bytes). Use the complete dump.');
   }
   throw new RomError('bad-dump',

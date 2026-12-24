@@ -1,6 +1,6 @@
 // ROM-drop page logic. Uses the project's own builder (builder/dist/builder.js): validation + in-browser build into OPFS / IndexedDB.
 // The ROM is read lazily from the File (File.slice: header, streamed SHA-1, then only the files the build needs, about 90 MB of 268) and never sent anywhere (this page makes no network request except same-origin script / json loads).
-import { identifyRomSource, compactRom, sourceFromFile, RomError, buildPack, writePack, openStore, getManifest, clearPack, requestPersistence, estimateStorage, missingForLaunch, missingForRun, missingPackFiles, PACK_VERSION, formatBuildReport, describeError, collectEnv, copyText, openAllStores, isIosWebKit, classifyPack, reloadGuard, clearReloadGuard, refreshWorker } from './builder/dist/builder.js';
+import { identifyRomSource, compactRom, sourceFromFile, RomError, buildPack, writePack, openStore, getManifest, clearPack, requestPersistence, estimateStorage, missingForLaunch, missingForRun, missingPackFiles, PACK_VERSION, formatBuildReport, describeError, collectEnv, copyText, openAllStores, isIosWebKit, classifyPack, reloadGuard, clearReloadGuard, refreshWorker, ROM_FILE_NAMES } from './builder/dist/builder.js';
 
 const $ = id => document.getElementById(id);
 const fmt = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : (n / 1e3).toFixed(0) + ' kB';
@@ -17,7 +17,16 @@ function gate() { const ok = own.checked && !INSECURE; $('pick').classList.toggl
 own.checked = window.cqShell.acknowledged(); gate();
 own.addEventListener('change', () => { if (own.checked) { window.cqShell.setAcknowledged(); } else { try { localStorage.removeItem('conquest.legalAck.v1'); } catch {} } gate(); });
 
-function fail(msg) { showReport(''); $('error').hidden = false; $('error').textContent = msg; $('rom').hidden = true; rom = null; }
+// A ROM file name in a message gets a selectable line of its own that never wraps (.romname in shell.css).
+function setMessage(el, msg) {
+  if (!ROM_FILE_NAMES.some(n => msg.includes(n))) { el.textContent = msg; return; }
+  el.replaceChildren(...msg.split('\n').map(line => {
+    const name = ROM_FILE_NAMES.includes(line), x = document.createElement(name ? 'code' : 'span');
+    x.textContent = line; x.className = name ? 'romname' : ''; if (!name) x.style.display = 'block';
+    return x;
+  }));
+}
+function fail(msg) { showReport(''); $('error').hidden = false; setMessage($('error'), msg); $('rom').hidden = true; rom = null; }
 
 // Archives and other containers are recognised by their first bytes, not by the file name (a phone may rename downloads).
 function containerKind(h) {
